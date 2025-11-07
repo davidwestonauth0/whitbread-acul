@@ -9,14 +9,10 @@ const TopBanner = () => {
           <FaLock className="icon" />
         </div>
         <div className="header-logo">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9PFq6aypx3yt3Su0_Aeep4qBXi3SRYZIkEg&s" alt="NEXT" className="logo" /> {/* Replace with your logo path */}
+          <img src="https://www.premierinn.com/content/dam/pi/websites/desktop/icons/brand/pi-logo-rest-easy.svg" alt="NEXT" className="logo" /> {/* Replace with your logo path */}
         </div>
         <div className="header-right">
           <span className="help-text">Help</span>
-          <div className="header-icons">
-            <FaShoppingBag className="icon" />
-            <span className="icon-text">0</span>
-          </div>
         </div>
       </div>
       <nav className="header-nav">

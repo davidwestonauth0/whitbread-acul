@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         nextBlack: '#00798e',
-        nextBlackBackground: '#9f78a3'
+        nextBlackBackground: '#511e62'
       },
     },
   },

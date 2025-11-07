@@ -1,4 +1,4 @@
-import { FaLock, FaShoppingBag } from 'react-icons/fa'; // For bag and user icons (assuming you have react-icons installed)
+import { FaLock } from 'react-icons/fa'; // For bag and user icons (assuming you have react-icons installed)
 import './Header.css'; // We'll create this CSS file
 
 const TopBanner = () => {

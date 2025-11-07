@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        nextBlack: '#000000',
-        nextBlackBackground: '#000000'
+        nextBlack: '#00798e',
+        nextBlackBackground: '#9f78a3'
       },
     },
   },

@@ -9,9 +9,14 @@ interface BenefitCardProps {
 }
 
 
+/**
+ * A single "benefit" card that shows an icon, title, and description.
+ * Now in a horizontal layout and typed for TSX.
+ */
 const BenefitCard: React.FC<BenefitCardProps> = ({ icon: Icon, title, children }) => (
   <div className="flex flex-row items-start text-left p-4 gap-5">
-    <div className="flex-shrink-0 p-3 bg-purple-700 rounded-full">
+    {/* Use a brighter, secondary purple for the icon background for contrast */}
+    <div className="flex-shrink-0 p-3 bg-[#6a1a9a] rounded-full">
       <Icon className="w-6 h-6 text-white" />
     </div>
     <div>
@@ -21,10 +26,14 @@ const BenefitCard: React.FC<BenefitCardProps> = ({ icon: Icon, title, children }
   </div>
 );
 
-
+/**
+ * The main promotional component.
+ * This component takes no props, so React.FC is sufficient.
+ */
 const CreateAccountPromo: React.FC = () => {
   return (
-    <div className="w-full max-w-5xl mx-auto bg-purple-800 rounded-2xl shadow-2xl p-8 md:p-12 my-8">
+    // Use the specific Premier Inn brand purple: #400069
+    <div className="w-full max-w-5xl mx-auto bg-[#400069] rounded-2xl shadow-2xl p-8 md:p-12 my-8">
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Create a free account
@@ -49,12 +58,6 @@ const CreateAccountPromo: React.FC = () => {
         </BenefitCard>
       </div>
 
-      {/* Call to Action */}
-      <div className="text-center">
-        <button className="bg-white text-purple-900 font-bold text-lg py-3 px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300 ease-in-out transform hover:-translate-y-0.5">
-          Sign Up Now
-        </button>
-      </div>
     </div>
   );
 };
@@ -73,7 +76,6 @@ export const WelcomeSection: React.FC = () => (
 
     {/* Welcome text - added mt-[30vh] to move it down */}
     <div className="p-12 left-40 mt-[30vh]">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9PFq6aypx3yt3Su0_Aeep4qBXi3SRYZIkEg&s"></img>
     <CreateAccountPromo />
     </div>
 

@@ -33,7 +33,7 @@ const BenefitCard: React.FC<BenefitCardProps> = ({ icon: Icon, title, children }
 const CreateAccountPromo: React.FC = () => {
   return (
     // Use the specific Premier Inn brand purple: #400069
-    <div className="w-full max-w-5xl mx-auto bg-[#400069] rounded-2xl shadow-2xl p-8 md:p-12 my-8">
+    <div className="w-full max-w-5xl mx-auto bg-[#511E61] rounded-2xl shadow-2xl p-8 md:p-12 my-8">
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Create a free account
@@ -73,11 +73,9 @@ export const WelcomeSection: React.FC = () => (
         </svg>
       </a>
     </div>
-
-    {/* Welcome text - added mt-[30vh] to move it down */}
-    <div className="p-12 left-40 mt-[30vh]">
     <CreateAccountPromo />
-    </div>
+    {/* Welcome text - added mt-[30vh] to move it down */}
+
 
 
   </div>

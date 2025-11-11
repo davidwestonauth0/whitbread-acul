@@ -35,7 +35,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
             <div className="w-full max-w-md">
               <div className="flex items-center">
                 <a
-                  href="https://zero.westondemos.co.uk/"
+                  href="https://hotelzero.westondemos.co.uk/"
                   className="text-black mr-4"
                 >
                   <svg

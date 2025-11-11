@@ -114,7 +114,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email or Customer Number
+              {signupIdManager.screen.texts.emailPlaceholder}
             </label>
             <input
               type="email"

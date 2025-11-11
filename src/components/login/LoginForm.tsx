@@ -109,7 +109,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
               htmlFor="email"
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              {loginIdManager.screen.texts.usernameOrEmailPlaceholder}
+              {loginIdManager.screen.texts.emailPlaceholder}
             </label>
             <input
               type="email"

@@ -40,7 +40,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
             </a>
           </div>
         <h2 className="text-1xl text-center font-bold mb-6">
-          Sign In / Register
+          {signupIdManager.screen.texts.title}
         </h2>
                 <div className="mt-4 space-y-2"></div>
                 <ErrorMessage errors={signupIdManager.transaction.errors} />
@@ -62,7 +62,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
                           </div>
                           <div className="relative flex justify-center text-sm">
                             <span className="px-2 bg-white text-gray-500">
-                              Or continue with
+                              {signupIdManager.screen.texts.separatorText}
                             </span>
                           </div>
                         </div>

@@ -24,29 +24,29 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
         "trigger-email-passwordless"
       ) as HTMLFormElement;
       form.submit();
-    }
+//     }
     //setIsLoading(false);
-    else if (
-      loginPasswordManager.untrustedData.submittedFormData["ulp-password"] &&
-      loginPasswordManager.transaction.hasErrors === false
-    ) {
-      const username = userNameRef.current?.value ?? "";
-      const password =
-        loginPasswordManager.untrustedData.submittedFormData["ulp-password"];
-
-      const rememberDevice =
-        loginPasswordManager.untrustedData.submittedFormData["ulp-remember-me"];
-      var captcha = "";
-      if (loginPasswordManager.screen.isCaptchaAvailable) {
-        captcha = (document.getElementById("captcha") as HTMLInputElement)
-          .value;
-      }
-      loginPasswordManager.login({
-        username,
-        password,
-        "ulp-remember-me": rememberDevice,
-        captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : "",
-      });
+//     else if (
+//       loginPasswordManager.untrustedData.submittedFormData["ulp-password"] &&
+//       loginPasswordManager.transaction.hasErrors === false
+//     ) {
+//       const username = userNameRef.current?.value ?? "";
+//       const password =
+//         loginPasswordManager.untrustedData.submittedFormData["ulp-password"];
+//
+//       const rememberDevice =
+//         loginPasswordManager.untrustedData.submittedFormData["ulp-remember-me"];
+//       var captcha = "";
+//       if (loginPasswordManager.screen.isCaptchaAvailable) {
+//         captcha = (document.getElementById("captcha") as HTMLInputElement)
+//           .value;
+//       }
+//       loginPasswordManager.login({
+//         username,
+//         password,
+//         "ulp-remember-me": rememberDevice,
+//         captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : "",
+//       });
     } else {
       setIsLoading(false);
     }

@@ -155,7 +155,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
       <button
         type="submit"
-        className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
         Continue
       </button>

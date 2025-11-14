@@ -42,6 +42,9 @@ export const SignupView: React.FC<SignupViewProps> = ({
         <h2 className="text-1xl text-center font-bold mb-6">
           {signupIdManager.screen.texts.title}
         </h2>
+          <p>
+            {signupIdManager.screen.texts.description}
+          </p>
                 <div className="mt-4 space-y-2"></div>
                 <ErrorMessage errors={signupIdManager.transaction.errors} />
 

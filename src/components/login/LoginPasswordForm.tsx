@@ -120,7 +120,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                 id="password"
                 disabled={isLoading}
                 autoFocus
-                autocomplete="current-password"
+                autoComplete="current-password"
                 ref={passwordRef}
                 className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               />

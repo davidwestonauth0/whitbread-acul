@@ -45,7 +45,7 @@ export const LoginEmailPasswordlessView: React.FC<
             <div className="w-full p-4 max-w-md bg-gray-100 mb-2">
 
               <p>
-                We've sent a one time passcode to <b>{loginPasswordlessEmailManager.screen.data.email}</b>.
+                We've sent a one time passcode to <b>{loginPasswordlessEmailManager.screen.data.username}</b>.
               </p>
               <div className="mt-4 space-y-2"></div>
               <p>

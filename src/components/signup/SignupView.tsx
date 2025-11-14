@@ -6,7 +6,7 @@ import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
 
 type SignupViewProps = {
-  signupIdManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  signupIdManager: any; // Replace 'any' with proper type from your auth0-acul-js library//
 };
 
 export const SignupView: React.FC<SignupViewProps> = ({

@@ -31,12 +31,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({
     setIsLoading(true);
     const email = emailRef.current?.value ?? "";
 
-        var captcha = "";
-        if (signupIdManager.screen.isCaptchaAvailable) {
-            captcha = (document.getElementById('captcha') as HTMLInputElement).value
-        }
-        signupIdManager.signup({email, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
-
+//         var captcha = "";
+//         if (signupIdManager.screen.isCaptchaAvailable) {
+//             captcha = (document.getElementById('captcha') as HTMLInputElement).value
+//         }
+//         signupIdManager.signup({email, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
+    window.location.replace("https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup&connection=email&login_hint="+email);
 
     setIsLoading(false);
   };

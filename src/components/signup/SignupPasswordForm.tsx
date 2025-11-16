@@ -13,6 +13,8 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 }) => {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
+  const rememberDeviceRef = useRef<HTMLInputElement>(null);
+
 //   const confirmPasswordRef = useRef<HTMLInputElement>(null);
 //   const firstNameRef = useRef<HTMLInputElement>(null);
 //   const lastNameRef = useRef<HTMLInputElement>(null);
@@ -50,6 +52,8 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     setIsLoading(true);
     const email = emailRef.current?.value ?? "";
     const password = passwordRef.current?.value ?? "";
+    const rememberDevice = rememberDeviceRef.current?.checked ?? false;
+
 //     const confirmPassword = confirmPasswordRef.current?.value ?? "";
 //     const firstName = firstNameRef.current?.value ?? "";
 //     const lastName = lastNameRef.current?.value ?? "";
@@ -61,7 +65,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
     if (isValidPassword) {
         //signupPasswordManager.signup({email, 'ulp-first-name': firstName, 'ulp-last-name': lastName, 'ulp-preferred-language': prefLanguage, password, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
-        signupPasswordManager.signup({email, password, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
+        signupPasswordManager.signup({email, password, "ulp-remember-me": rememberDevice, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
 
     }
     setIsLoading(false)
@@ -110,8 +114,6 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
       </div>
 
 
-
-
           <div className="mb-4">
             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
               Password
@@ -155,12 +157,51 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
         </div>
       )}
 
+
+        <div className="mb-4">
+          <label
+            htmlFor="rememberDevice"
+            className="block text-sm font-medium text-gray-700 mb-2"
+          >
+            <input
+              id="rememberDevice"
+              name="rememberDevice"
+              type="checkbox"
+              ref={rememberDeviceRef}
+              disabled={isLoading}
+              className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+            />
+            &nbsp;Stay logged in on this device?
+          </label>
+        </div>
+
+
+
+
+        <div className="mb-4">
+          <label
+            htmlFor="terms"
+            className="block text-sm font-medium text-gray-700 mb-2"
+          >
+            <input
+              id="terms"
+              name="terms"
+              type="checkbox"
+              required
+              disabled={isLoading}
+              className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+            />
+            &nbsp;I have read, understood and agree to the <a href="https://www.premierinn.com/gb/en/terms/booking-terms-and-conditions.html" target="_blank">Terms and Conditions</a> and <a href="https://www.premierinn.com/gb/en/terms/privacy-policy.html" target="_blank">Privacy Policy</a>. Find out more about <a href="https://www.premierinn.com/gb/en/terms/privacy-policy.html" target="_blank">how we use your data</a>.
+          </label>
+        </div>
+
       <button
         type="submit"
         className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
-        Continue
+        {signupPasswordManager.screen.texts.buttonText}
       </button>
+
       </form>
     </div>
     </>

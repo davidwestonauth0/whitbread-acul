@@ -135,6 +135,7 @@ export const LoginEmailPasswordlessForm: React.FC<
             </label>
           </div>
         </form>
+        {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint!=='signup' && (
 
         <div className="mt-6">
           <div className="relative">
@@ -146,10 +147,12 @@ export const LoginEmailPasswordlessForm: React.FC<
             </div>
           </div>
         </div>
+        )}
+
         <div className="mt-4 space-y-2"></div>
 
+        {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint!=='signup' && (
 
-        {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint && (
             <form method="post" id="trigger-password" data-form-secondary="true">
               <input
                 type="hidden"
@@ -168,7 +171,8 @@ export const LoginEmailPasswordlessForm: React.FC<
                 Login with your password
               </button>
             </form>
-        )}
+            )}
+
         <div className="mt-4 space-y-2"></div>
       </div>
     </>

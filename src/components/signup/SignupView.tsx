@@ -14,7 +14,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
 }) => {
 
   const handleSocialLogin = (connectionName: string) => {
-    signupIdManager.socialSignup({ connection: connectionName });
+    signupIdManager.federatedLogin({ connection: connectionName });
   };
 
   useEffect(() => {

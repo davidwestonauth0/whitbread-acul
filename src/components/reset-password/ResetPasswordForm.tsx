@@ -57,6 +57,8 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:border-gray-500 pr-16"
                 placeholder="Enter your password"
                 required
+                autoFocus
+                autoComplete="new-password"
                 ref={passwordRef}
               />
               <button

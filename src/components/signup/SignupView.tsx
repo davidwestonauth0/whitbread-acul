@@ -45,6 +45,14 @@ export const SignupView: React.FC<SignupViewProps> = ({
           <p>
             {signupIdManager.screen.texts.description}
           </p>
+                      <div style={{ textAlign : 'left' }}>
+                                        <p>
+                                        If you already have an account
+                                        <a className="text-nextBlack hover:underline" href={signupIdManager.screen.links.login}
+                                        > <u><b>login.</b></u></a> Otherwise signup below.
+                                        <br/><br/>
+                                        </p>
+                    </div>
                 <div className="mt-4 space-y-2"></div>
                 <ErrorMessage errors={signupIdManager.transaction.errors} />
 

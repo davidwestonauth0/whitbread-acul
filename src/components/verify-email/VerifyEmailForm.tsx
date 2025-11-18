@@ -58,7 +58,7 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
       )}
       <div className="mb-4">
         <p>
-          <a onClick={handleBack} className="text-nextBlack hover:underline">
+          <a onClick={handleBack} className="text-nextBlack underline bold">
             {verifyEmailManager.screen.texts.backButtonText}
           </a>
         </p>
@@ -66,7 +66,7 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
       <div className="mt-4 space-y-2"></div>
       <div className="mb-4">
         <p>
-          <a onClick={handleResend} className="text-nextBlack hover:underline">
+          <a onClick={handleResend} className="text-nextBlack underline bold">
             {verifyEmailManager.screen.texts.resendActionText}
           </a>
         </p>

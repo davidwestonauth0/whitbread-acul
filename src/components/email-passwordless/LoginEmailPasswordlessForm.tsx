@@ -149,7 +149,7 @@ export const LoginEmailPasswordlessForm: React.FC<
         <div className="mt-4 space-y-2"></div>
 
 
-        {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint=='signup' && (
+        {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint==='signup' && (
             <form method="post" id="trigger-password" data-form-secondary="true">
               <input
                 type="hidden"

@@ -118,6 +118,8 @@ export const LoginEmailPasswordlessForm: React.FC<
             {loginPasswordlessEmailManager.screen.texts.buttonText}
           </button>
           <div className="mt-4 space-y-2"></div>
+          {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint!=='signup' && (
+
           <div className="mb-4">
             <label
               htmlFor="rememberDevice"
@@ -134,6 +136,7 @@ export const LoginEmailPasswordlessForm: React.FC<
               &nbsp;Stay logged in on this device?
             </label>
           </div>
+          )}
         </form>
         {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint!=='signup' && (
 

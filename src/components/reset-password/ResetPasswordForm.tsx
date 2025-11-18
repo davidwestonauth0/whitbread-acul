@@ -71,7 +71,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
 
         <PasswordChecklist
                 rules={["minLength","lowercase","number","capital"]}
-                minLength={10}
+                minLength={resetPasswordManager.transaction.passwordPolicy.minLength}
                 value={password}
                 onChange={(isValid) => {setIsValidPassword(isValid)}}
         />

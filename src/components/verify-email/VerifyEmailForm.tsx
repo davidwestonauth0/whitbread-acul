@@ -1,5 +1,7 @@
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import AuthChallenge from "../AuthChallenge";
+import OtpInput from "react-otp-input";
+import Loader from "../Loader";
 
 type VerifyEmailFormProps = {
   verifyEmailManager: any;
@@ -8,20 +10,21 @@ type VerifyEmailFormProps = {
 export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
   verifyEmailManager,
 }) => {
-  const codeRef = useRef<HTMLInputElement>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [otp, setOtp] = useState("");
 
   const handleContinue = () => {
-    const code = codeRef.current?.value ?? "";
-    console.log("here");
-    console.log(code);
+      setIsLoading(true);
+
     var captcha = "";
     if (verifyEmailManager.screen.isCaptchaAvailable) {
       captcha = (document.getElementById("captcha") as HTMLInputElement).value;
     }
     verifyEmailManager.submitEmailChallenge({
       captcha: verifyEmailManager.screen.isCaptchaAvailable ? captcha : "",
-      code: code,
+      code: otp,
     });
+    setIsLoading(false);
   };
 
   const handleResend = () => {
@@ -34,22 +37,26 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
 
   return (
     <div className="mb-4">
-      <div className="mb-4">
-        <label
-          htmlFor="code"
-          className="block text-sm font-medium text-gray-700 mb-2"
-        >
-          {verifyEmailManager.screen.texts.placeholder}
-        </label>
-        <input
-          type="text"
-          id="code"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder={verifyEmailManager.screen.texts.placeholder}
-          required
-          ref={codeRef}
-        />
-      </div>
+      <div className="mt-4 space-y-2"></div>
+        {isLoading && (
+          <div className="flex-grow flex items-center justify-center">
+            <Loader />
+          </div>
+        )}
+
+        <div className="mt-4 space-y-2"></div>
+        <div className="mb-4">
+          <OtpInput
+            value={otp}
+            inputStyle="inputStyle"
+            inputType="number"
+            onChange={setOtp}
+            numInputs={6}
+            renderSeparator={<span></span>}
+            renderInput={(props) => <input {...props} />}
+          />
+          <div className="mt-4 space-y-2"></div>
+        </div>
 
       {verifyEmailManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
@@ -73,6 +80,7 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
       </div>
       <button
         type="submit"
+        disabled={isLoading}
         className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
         onClick={handleContinue}
       >

@@ -148,24 +148,27 @@ export const LoginEmailPasswordlessForm: React.FC<
         </div>
         <div className="mt-4 space-y-2"></div>
 
-        <form method="post" id="trigger-password" data-form-secondary="true">
-          <input
-            type="hidden"
-            name="state"
-            value={loginPasswordlessEmailManager.transaction.state}
-          ></input>
-          <input
-            type="hidden"
-            name="connection"
-            value="hotelzero"
-          ></input>
-          <button
-            type="submit"
-            className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-          >
-            Login with your password
-          </button>
-        </form>
+
+        {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint=='signup' && (
+            <form method="post" id="trigger-password" data-form-secondary="true">
+              <input
+                type="hidden"
+                name="state"
+                value={loginPasswordlessEmailManager.transaction.state}
+              ></input>
+              <input
+                type="hidden"
+                name="connection"
+                value="hotelzero"
+              ></input>
+              <button
+                type="submit"
+                className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
+              >
+                Login with your password
+              </button>
+            </form>
+        )}
         <div className="mt-4 space-y-2"></div>
       </div>
     </>

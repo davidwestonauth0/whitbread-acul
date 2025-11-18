@@ -90,7 +90,7 @@ export const RecoveryCodeChallengeView: React.FC<
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {recoveryCodeChallengeManager.screen.texts.description}
                 </button>

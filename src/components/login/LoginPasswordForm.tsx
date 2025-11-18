@@ -145,7 +145,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+              className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
             >
               {loginPasswordManager.screen.texts.buttonText}
             </button>
@@ -181,7 +181,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           <div className="mt-4 space-y-2"></div>
 
           <div className="mb-4">
-            <h2 className="text-1xl uppercase text-left font-bold mb-2">
+            <h2 className="text-1xl bold text-left font-bold mb-2">
               One Time Passcode
             </h2>
             <p>
@@ -202,7 +202,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             <input type="hidden" name="connection" value="email"></input>
             <button
               type="submit"
-              className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+              className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
             >
               Send One Time Passcode
             </button>

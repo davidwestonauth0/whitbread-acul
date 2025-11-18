@@ -82,11 +82,11 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           )}
 
     <div className="mb-4">
-        <h2 className="text-1xl uppercase text-left font-bold mb-2">Password Reset</h2>
+        <h2 className="text-1xl bold text-left font-bold mb-2">Password Reset</h2>
         <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
     </div>
       <button
-        className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
       </button>
@@ -107,13 +107,13 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
 
 
       <div className="mb-4">
-          <h2 className="text-1xl uppercase text-left font-bold mb-2">One Time Passcode</h2>
+          <h2 className="text-1xl bold text-left font-bold mb-2">One Time Passcode</h2>
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
         <button
           onClick={() => handleSendOtp()}
           type="button"
-          className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+          className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
         >
           Send One Time Passcode
         </button>

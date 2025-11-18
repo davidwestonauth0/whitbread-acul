@@ -131,7 +131,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {emailChallengeManager.screen.texts.buttonText}
                 </button>

@@ -119,7 +119,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {otpChallengeManager.screen.texts.buttonText}
                 </button>

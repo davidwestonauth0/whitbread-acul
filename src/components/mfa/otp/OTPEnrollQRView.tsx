@@ -115,7 +115,7 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {otpEnrollQRManager.screen.texts.buttonText}
                 </button>

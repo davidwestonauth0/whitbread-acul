@@ -84,7 +84,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
 
               <div className="mt-4 space-y-2">
                 <a href={loginIdManager.screen.signupLink}>
-                  <button className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300">
+                  <button className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300">
                     {loginIdManager.screen.texts.signupActionLinkText}
                   </button>
                 </a>

@@ -28,7 +28,6 @@ export const ResetPasswordEmailView: React.FC<ResetPasswordEmailViewProps> = ({
           </div>
           <h2 className="text-1xl  text-center font-bold mb-6">Help Signing In</h2>
           <div className="w-full p-4 max-w-md bg-gray-100 mb-2">
-          <p className="bold uppercase mb-2"><b>THANK YOU</b></p>
           <p>We've sent a reset link to your mobile and to your email address.</p>
           <div className="mt-4 space-y-2"></div>
           <p>Please check your inbox or text messages and <b>click the link within 30 minutes.</b></p>

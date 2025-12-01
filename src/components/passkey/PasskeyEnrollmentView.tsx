@@ -25,8 +25,6 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
       <div className="flex flex-col md:flex-row min-h-screen">
         {/* Left Panel: 40% Width */}
         <WelcomeSection
-          yellowHeaderText="Create a Passkey"
-          whiteHeaderText="to secure your IKEA account."
         />
 
         {/* Right Panel: 60% Width */}

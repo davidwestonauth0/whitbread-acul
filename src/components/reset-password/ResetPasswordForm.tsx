@@ -91,7 +91,6 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
 
       <GreenButton
         type="submit"
-        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
         Set New Password
       </GreenButton>

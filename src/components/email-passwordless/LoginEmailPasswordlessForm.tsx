@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import AuthChallenge from "../AuthChallenge";
 import OtpInput from "react-otp-input";
 import Loader from "../Loader";
+import GreenButton from "../GreenButton"; // Assuming you have this
 
 type LoginEmailPasswordlessFormProps = {
   loginPasswordlessEmailManager: any;
@@ -110,13 +111,12 @@ export const LoginEmailPasswordlessForm: React.FC<
             </div>
           )}
 
-          <button
+          <GreenButton
             type="submit"
             disabled={isLoading}
-            className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
           >
             {loginPasswordlessEmailManager.screen.texts.buttonText}
-          </button>
+          </GreenButton>
           <div className="mt-4 space-y-2"></div>
           {loginPasswordlessEmailManager.untrustedData.authorizationParams.screen_hint!=='signup' && (
 

@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 // import { AuthLinks } from "../AuthLinks";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
+import GreenButton from "../GreenButton"; // Assuming you have this
 
 type LoginFormProps = {
   loginIdManager: any;
@@ -130,13 +131,12 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
             </div>
           )}
 
-          <button
+          <GreenButton
             type="submit"
             disabled={isLoading}
-            className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
           >
             {loginIdManager.screen.texts.buttonText}
-          </button>
+          </GreenButton>
         </form>
       </div>
     </>

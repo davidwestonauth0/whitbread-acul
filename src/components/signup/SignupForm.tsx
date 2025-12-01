@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
+import GreenButton from "../GreenButton"; // Assuming you have this
+
 
 type SignupFormProps = {
   signupIdManager: any;
@@ -75,12 +77,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({
             </div>
           )}
 
-          <button
+          <GreenButton
             type="submit"
             className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
           >
             {signupIdManager.screen.texts.buttonText}
-          </button>
+          </GreenButton>
       </form>
     </div>
     </>

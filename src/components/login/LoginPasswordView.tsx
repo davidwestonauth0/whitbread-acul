@@ -5,6 +5,7 @@ import { LoginPasswordForm } from "./LoginPasswordForm";
 import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
+import WhiteButton from "../WhiteButton"; // Assuming you have this
 
 type LoginPasswordViewProps = {
   loginPasswordManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -71,9 +72,9 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
 
               <div className="mt-4 space-y-2">
                 <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
-                  <button className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300">
+                  <WhiteButton>
                     {loginPasswordManager.screen.texts.signupActionLinkText}
-                  </button>
+                  </WhiteButton>
                 </a>
               </div>
 

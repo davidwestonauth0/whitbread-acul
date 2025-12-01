@@ -3,6 +3,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import PasswordChecklist from "react-password-checklist"
 import Loader from "../Loader";
+import GreenButton from "../GreenButton"; // Assuming you have this
 
 type SignupPasswordFormProps = {
   signupPasswordManager: any;
@@ -195,12 +196,11 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           </label>
         </div>
 
-      <button
+      <GreenButton
         type="submit"
-        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
         {signupPasswordManager.screen.texts.buttonText}
-      </button>
+      </GreenButton>
 
       </form>
     </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { ErrorMessageNew } from "../ErrorMessage";
+import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
 import WhiteButton from "../WhiteButton";
 import GreenButton from "../GreenButton";

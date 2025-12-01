@@ -50,11 +50,11 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
                   />
                 )}
             <div className="mt-4 space-y-2"></div>
-              <BlackButton
+              <GreenButton
                 onClick={handleContinue}
               >
                 Enrol Passkey
-              </BlackButton>
+              </GreenButton>
               <div className="mt-4 space-y-2"></div>
               <WhiteButton
                 onClick={handleAbort}

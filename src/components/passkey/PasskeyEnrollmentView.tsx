@@ -1,5 +1,5 @@
 import React from "react";
-import { ErrorMessageNew } from "../ErrorMessageNew";
+import { ErrorMessageNew } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
 import WhiteButton from "../WhiteButton";
 import GreenButton from "../GreenButton";
@@ -45,8 +45,7 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
                     />
 
             {passkeyEnrollmentManager.transaction.hasErrors && (
-                  <ErrorMessageNew
-                    title="Error with passkey"
+                  <ErrorMessage
                     errors={passkeyEnrollmentManager.transaction.errors}
                   />
                 )}

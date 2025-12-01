@@ -4,6 +4,7 @@ import { LoginForm } from "./LoginForm";
 import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
+import WhiteButton from "../WhiteButton"; // Assuming you have this
 
 import "../../styles/mixins.scss";
 
@@ -84,9 +85,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
 
               <div className="mt-4 space-y-2">
                 <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
-                  <button className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300">
+                  <WhiteButton>
                     {loginIdManager.screen.texts.signupActionLinkText}
-                  </button>
+                  </WhiteButton>
                 </a>
               </div>
 

@@ -4,6 +4,8 @@ import React, { useRef, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this
+import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+
 
 type LoginFormProps = {
   loginIdManager: any;
@@ -106,15 +108,10 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
         <div className="mt-4 space-y-2"></div>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              {loginIdManager.screen.texts.emailPlaceholder}
-            </label>
-            <input
+            <FloatLabelInput
               type="email"
               id="email"
+              label={loginIdManager.screen.texts.emailPlaceholder}
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               required
               autoFocus

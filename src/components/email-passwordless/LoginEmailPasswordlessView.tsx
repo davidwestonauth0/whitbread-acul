@@ -2,7 +2,7 @@
 import React from "react";
 import { LoginEmailPasswordlessForm } from "./LoginEmailPasswordlessForm";
 // import { PasskeyButton } from './PasskeyButton';
-import { ErrorMessage } from "../ErrorMessage";
+import { ErrorMessageNew } from "../ErrorMessageNew";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
 
@@ -54,8 +54,8 @@ export const LoginEmailPasswordlessView: React.FC<
               </p>
             </div>
             <div className="mt-4 space-y-2"></div>
-            <ErrorMessage
-              errors={loginPasswordlessEmailManager.transaction.errors}
+            <ErrorMessageNew
+              title="Could not verify you" errors={loginPasswordlessEmailManager.transaction.errors}
             />
             <LoginEmailPasswordlessForm
               loginPasswordlessEmailManager={loginPasswordlessEmailManager}

@@ -1,7 +1,7 @@
 // components/LoginView.tsx
 import React from 'react';
 import { ResetPasswordForm } from './ResetPasswordForm';
-import { ErrorMessage } from '../ErrorMessage';
+import { ErrorMessageNew } from '../ErrorMessageNew';
 import { WelcomeSection } from '../WelcomeSection';
 import TopBanner from "../TopBanner";
 
@@ -35,7 +35,7 @@ export const ResetPasswordView: React.FC<ResetPasswordViewProps> = ({
 
 
           <div className="mt-4 space-y-2"></div>
-          <ErrorMessage errors={resetPasswordManager.transaction.errors} />
+          <ErrorMessageNew title="Could not change your password" errors={resetPasswordManager.transaction.errors} />
 
           <ResetPasswordForm
             resetPasswordManager={resetPasswordManager}

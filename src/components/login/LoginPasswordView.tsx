@@ -2,7 +2,7 @@
 import React from "react";
 import { LoginPasswordForm } from "./LoginPasswordForm";
 // import { PasskeyButton } from './PasskeyButton';
-import { ErrorMessage } from "../ErrorMessage";
+import { ErrorMessageNew } from "../ErrorMessageNew";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
 import WhiteButton from "../WhiteButton"; // Assuming you have this
@@ -62,9 +62,10 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
                 Existing Customers
               </h2>
 
-              <ErrorMessage errors={loginPasswordManager.transaction.errors} />
+              <ErrorMessageNew title="Trouble logging in?" errors={loginPasswordManager.transaction.errors} />
               <div className="mt-4 space-y-2"></div>
               <LoginPasswordForm loginPasswordManager={loginPasswordManager} />
+              <div className="mt-4 space-y-2"></div>
 
               <h2 className="text-1xl text-center font-bold mb-6">
                 New Customers

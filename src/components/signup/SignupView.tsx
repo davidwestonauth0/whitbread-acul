@@ -1,7 +1,7 @@
 // components/LoginView.tsx
 import React, { useEffect, useState } from "react";
 import { SignupForm } from "./SignupForm";
-import { ErrorMessage } from "../ErrorMessage";
+import { ErrorMessageNew } from "../ErrorMessageNew";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
 import { BenefitsSlideOut } from "./BenefitsSlideOut";
@@ -58,6 +58,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
                           See the benefits!
                         </button>
                       </p>
+                                  <div className="mt-4 space-y-2"></div>
 
                       <div style={{ textAlign : 'left' }}>
                                         <p>
@@ -68,7 +69,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
                                         </p>
                     </div>
                 <div className="mt-4 space-y-2"></div>
-                <ErrorMessage errors={signupIdManager.transaction.errors} />
+                <ErrorMessageNew title="Could not create your account" errors={signupIdManager.transaction.errors} />
 
                 <SignupForm
                   signupIdManager={signupIdManager}

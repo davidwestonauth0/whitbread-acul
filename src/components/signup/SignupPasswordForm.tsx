@@ -4,6 +4,7 @@ import AuthChallenge from "../AuthChallenge";
 import PasswordChecklist from "react-password-checklist"
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this
+import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
 
 type SignupPasswordFormProps = {
   signupPasswordManager: any;
@@ -97,15 +98,12 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-          {signupPasswordManager.screen.texts.emailPlaceholder}
-        </label>
-        <input
+        <FloatLabelInput
           type="email"
           id="email"
-          className="w-full px-3 py-2 bg-gray-100 border border-black-300 rounded-md focus:outline-none"
           placeholder={signupPasswordManager.screen.texts.emailPlaceholder}
           value={signupPasswordManager.screen.data.email}
+          label={signupPasswordManager.screen.texts.emailPlaceholder}
             onClick={emailChange}
             onFocus={emailChange}
           required
@@ -116,17 +114,14 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
 
           <div className="mb-4">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-              Password
-            </label>
             <div className="relative">
-              <input
+              <FloatLabelInput
                 type={isPasswordVisible ? "text" : "password"}
                 id="password"
                 value={password}
                 autoComplete="new-password"
+                label="Password"
                 onChange={e => setPassword(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:border-gray-500 pr-16"
                 placeholder="Enter your password"
                 autoFocus
                 required

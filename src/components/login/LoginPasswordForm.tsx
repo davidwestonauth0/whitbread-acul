@@ -6,7 +6,6 @@ import GreenButton from "../GreenButton"; // Assuming you have this
 import WhiteButton from "../WhiteButton"; // Assuming you have this
 import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
 
-
 type LoginPasswordFormProps = {
   loginPasswordManager: any;
 };
@@ -93,19 +92,13 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
         <div className="mb-4">
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                {loginPasswordManager.screen.texts.usernamePlaceholder}
-              </label>
-              <input
+              <FloatLabelInput
                 type="email"
                 id="email"
-                className="w-full px-3 py-2 bg-gray-100 border border-black-300 rounded-md focus:outline-none"
                 required
                 value={loginPasswordManager.screen.data.username}
                 disabled={isLoading}
+                label={loginPasswordManager.screen.texts.usernamePlaceholder}
                 onClick={emailChange}
                 onFocus={emailChange}
                 ref={userNameRef}

@@ -1,7 +1,6 @@
 import React from "react";
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { WelcomeSection } from "../WelcomeSection";
-import BlackButton from "../BlackButton";
 import WhiteButton from "../WhiteButton";
 import GreenButton from "../GreenButton";
 import PasskeyGuide from "./PasskeyGuide";

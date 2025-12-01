@@ -3,6 +3,7 @@ import AuthChallenge from "../AuthChallenge";
 import OtpInput from "react-otp-input";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this
+import WhiteButton from "../WhiteButton"; // Assuming you have this
 
 type LoginEmailPasswordlessFormProps = {
   loginPasswordlessEmailManager: any;
@@ -167,12 +168,11 @@ export const LoginEmailPasswordlessForm: React.FC<
                 name="connection"
                 value="hotelzero"
               ></input>
-              <button
+              <WhiteButton
                 type="submit"
-                className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
               >
                 Login with your password
-              </button>
+              </WhiteButton>
             </form>
             )}
 

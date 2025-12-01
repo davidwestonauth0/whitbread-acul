@@ -4,6 +4,7 @@ import { AuthLinks } from "../AuthLinks";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this
 import WhiteButton from "../WhiteButton"; // Assuming you have this
+import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
 
 
 type LoginPasswordFormProps = {
@@ -112,21 +113,16 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             </div>
 
             <div className="mb-4">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                {loginPasswordManager.screen.texts.passwordPlaceholder}
-              </label>
-              <input
-                type="password"
-                id="password"
-                disabled={isLoading}
-                autoFocus
-                autoComplete="current-password"
-                ref={passwordRef}
-                className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-              />
+                <FloatLabelInput
+                    id="password"
+                    label="Password" // Or {loginPasswordManager.screen.texts.passwordPlaceholder}
+                    type="password"
+                    autoFocus
+                    autoComplete="current-password"
+                    ref={passwordRef}
+                    disabled={isLoading}
+                    required
+                />
             </div>
 
             {loginPasswordManager.screen.links && (

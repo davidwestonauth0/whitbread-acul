@@ -79,7 +79,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({
 
           <GreenButton
             type="submit"
-            className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
           >
             {signupIdManager.screen.texts.buttonText}
           </GreenButton>

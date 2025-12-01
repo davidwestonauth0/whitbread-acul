@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import PasswordChecklist from "react-password-checklist"
+import GreenButton from "../GreenButton"; // Assuming you have this
 
 type ResetPasswordFormProps = {
   resetPasswordManager: any;
@@ -88,12 +89,12 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
         </div>
       )}
 
-      <button
+      <GreenButton
         type="submit"
         className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
         Set New Password
-      </button>
+      </GreenButton>
       </form>
     </div>
     </>

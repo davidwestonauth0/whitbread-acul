@@ -1,6 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
+import GreenButton from "../GreenButton"; // Assuming you have this
+import WhiteButton from "../WhiteButton"; // Assuming you have this
 
 type ResetPasswordRequestFormProps = {
   resetPasswordRequestManager: any;
@@ -85,11 +87,10 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
         <h2 className="text-1xl bold text-left font-bold mb-2">Password Reset</h2>
         <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
     </div>
-      <button
-        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
+      <GreenButton
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
-      </button>
+      </GreenButton>
 
       <div className="mt-6">
         <div className="relative">
@@ -110,13 +111,12 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           <h2 className="text-1xl bold text-left font-bold mb-2">One Time Passcode</h2>
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
-        <button
+        <WhiteButton
           onClick={() => handleSendOtp()}
           type="button"
-          className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
         >
           Send One Time Passcode
-        </button>
+        </WhiteButton>
         </form>
 
     </div>

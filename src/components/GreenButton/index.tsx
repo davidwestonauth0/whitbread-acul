@@ -1,6 +1,5 @@
 import React from 'react';
 
-// Define the interface for the component props
 interface GreenButtonProps {
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
@@ -20,11 +19,13 @@ const GreenButton: React.FC<GreenButtonProps> = ({
       onClick={onClick}
       disabled={disabled}
       className={`
+        w-full
         rounded-full
-        px-10 py-3
-        text-xl font-bold text-white
+        py-3 px-6
+        text-base font-bold text-white
         transition-all duration-200 ease-in-out
         shadow-lg
+        flex items-center justify-center
 
         /* Base Color */
         bg-[#00798E]
@@ -32,7 +33,7 @@ const GreenButton: React.FC<GreenButtonProps> = ({
         /* Interactive States */
         ${disabled
           ? 'opacity-50 cursor-not-allowed shadow-none'
-          : 'hover:bg-[#005a6a] hover:shadow-inner active:scale-95'
+          : 'hover:bg-[#005a6a] hover:shadow-inner active:scale-[0.98]'
         }
       `}
     >

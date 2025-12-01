@@ -1,7 +1,7 @@
 // components/LoginView.tsx
 import React, { useEffect } from "react";
 import { LoginForm } from "./LoginForm";
-import { ErrorMessage } from "../ErrorMessage";
+import { ErrorMessageNew } from "../ErrorMessageNew";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
 import WhiteButton from "../WhiteButton"; // Assuming you have this
@@ -74,8 +74,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
               <h2 className="text-1=1xl text-center font-bold mb-6">
                 Existing Customers
               </h2>
-
-              <ErrorMessage errors={loginIdManager.transaction.errors} />
+               <p className="text-sm text-[#484848] mb-6">Enter your email below to continue.</p>
+              <ErrorMessageNew title="Trouble logging in?" errors={loginIdManager.transaction.errors} />
 
               <LoginForm loginIdManager={loginIdManager} />
 
@@ -100,7 +100,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
                       </div>
                       <div className="relative flex justify-center text-sm">
                         <span className="px-2 bg-white text-gray-500">
-                          {loginIdManager.screen.texts.separatorText}
+                          Or continue with
                         </span>
                       </div>
                     </div>

@@ -166,7 +166,7 @@ export const LoginEmailPasswordlessForm: React.FC<
               <input
                 type="hidden"
                 name="connection"
-                value="hotelzero"
+                value="hotel-zero"
               ></input>
               <WhiteButton
                 type="submit"

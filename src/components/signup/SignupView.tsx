@@ -1,9 +1,10 @@
 // components/LoginView.tsx
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { SignupForm } from "./SignupForm";
 import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
+import { BenefitsSlideOut } from "./BenefitsSlideOut";
 
 type SignupViewProps = {
   signupIdManager: any; // Replace 'any' with proper type from your auth0-acul-js library//
@@ -13,6 +14,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
   signupIdManager,
 }) => {
 
+  const [isBenefitsOpen, setIsBenefitsOpen] = useState(false);
   const handleSocialLogin = (connectionName: string) => {
     signupIdManager.federatedSignup({ connection: connectionName });
   };
@@ -26,6 +28,10 @@ export const SignupView: React.FC<SignupViewProps> = ({
 
   return (
   <div>
+        <BenefitsSlideOut
+          isOpen={isBenefitsOpen}
+          onClose={() => setIsBenefitsOpen(false)}
+        />
   <TopBanner />
     <div className="flex min-h-screen bg-white-100">
       <WelcomeSection />
@@ -42,9 +48,17 @@ export const SignupView: React.FC<SignupViewProps> = ({
         <h2 className="text-1xl text-center font-bold mb-6">
           {signupIdManager.screen.texts.title}
         </h2>
-          <p>
-            {signupIdManager.screen.texts.description}
-          </p>
+                      <p className="text-sm text-[#484848] mb-6">
+                        Create an account today! Did we mention it's free to join?{' '}
+                        <button
+                          type="button"
+                          onClick={() => setIsBenefitsOpen(true)}
+                          className="underline hover:text-black bg-transparent border-none p-0 cursor-pointer"
+                        >
+                          See the benefits!
+                        </button>
+                      </p>
+
                       <div style={{ textAlign : 'left' }}>
                                         <p>
                                         If you already have an account

@@ -70,7 +70,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
               </h2>
 
               <div className="mt-4 space-y-2">
-                <a href={loginPasswordManager.screen.signupLink}>
+                <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
                   <button className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300">
                     {loginPasswordManager.screen.texts.signupActionLinkText}
                   </button>

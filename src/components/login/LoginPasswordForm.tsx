@@ -2,6 +2,8 @@ import React, { useRef, useEffect, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import { AuthLinks } from "../AuthLinks";
 import Loader from "../Loader";
+import GreenButton from "../GreenButton"; // Assuming you have this
+
 
 type LoginPasswordFormProps = {
   loginPasswordManager: any;
@@ -142,13 +144,13 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               </div>
             )}
 
-            <button
+            <GreenButton
               type="submit"
               disabled={isLoading}
               className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
             >
               {loginPasswordManager.screen.texts.buttonText}
-            </button>
+            </GreenButton>
             <div className="mt-4 space-y-2"></div>
             <div className="mb-4">
               <label

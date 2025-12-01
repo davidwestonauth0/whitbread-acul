@@ -3,6 +3,7 @@ import AuthChallenge from "../AuthChallenge";
 import { AuthLinks } from "../AuthLinks";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this
+import WhiteButton from "../WhiteButton"; // Assuming you have this
 
 
 type LoginPasswordFormProps = {
@@ -201,12 +202,11 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               value={loginPasswordManager.transaction.state}
             ></input>
             <input type="hidden" name="connection" value="email"></input>
-            <button
+            <WhiteButton
               type="submit"
-              className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
             >
               Send One Time Passcode
-            </button>
+            </WhiteButton>
           </form>
           <div className="mt-4 space-y-2"></div>
         </div>

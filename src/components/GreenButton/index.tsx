@@ -1,8 +1,22 @@
 import React from 'react';
 
-const GreenButton = ({ onClick, disabled = false, children = "Search" }) => {
+// Define the interface for the component props
+interface GreenButtonProps {
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean;
+  children?: React.ReactNode;
+  type?: 'button' | 'submit' | 'reset';
+}
+
+const GreenButton: React.FC<GreenButtonProps> = ({
+  onClick,
+  disabled = false,
+  children = "Search",
+  type = "button"
+}) => {
   return (
     <button
+      type={type}
       onClick={onClick}
       disabled={disabled}
       className={`
@@ -15,7 +29,7 @@ const GreenButton = ({ onClick, disabled = false, children = "Search" }) => {
         /* Base Color */
         bg-[#00798E]
 
-        /* Disabled State */
+        /* Interactive States */
         ${disabled
           ? 'opacity-50 cursor-not-allowed shadow-none'
           : 'hover:bg-[#005a6a] hover:shadow-inner active:scale-95'

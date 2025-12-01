@@ -147,7 +147,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             <GreenButton
               type="submit"
               disabled={isLoading}
-              className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
             >
               {loginPasswordManager.screen.texts.buttonText}
             </GreenButton>

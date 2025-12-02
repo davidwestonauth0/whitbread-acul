@@ -192,7 +192,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
               </div>
               <div className="mt-4 space-y-2"></div>
               {voiceChallengeManager.screen.data.showLinkSms && (
-                <div style={{ textAlign: "center" }}>
+                <div >
                   <a
                     onClick={handleSwitchToSms}
                     style={isLoading ? { pointerEvents: "none" } : {}}

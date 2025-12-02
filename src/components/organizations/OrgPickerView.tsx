@@ -8,15 +8,21 @@ import TopBanner from "../TopBanner";
 
 type OrgPickerViewProps = {
   orgPickerManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (organization: string) => void;
 };
 
 export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
   orgPickerManager,
-  onContinue
 }) => {
 
+  const handleContinue = (organization: string) => {
+      const mystate=orgPickerManager.transaction.state as string
+   orgPickerManager.selectOrganization({organization, state: mystate})
+  };
 
+    const handleSkip = () => {
+        const mystate=orgPickerManager.transaction.state as string
+     orgPickerManager.selectOrganization({state: mystate})
+    };
 
   return (
     <div>
@@ -58,7 +64,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
                 return (
                   <GreenButton
                     key={org}
-                    onClick={() => onContinue(org.organizationId ?? '')}
+                    onClick={() => handleContinue(org.organizationId ?? '')}
                   >
                     {org.displayName ?? ''}
                   </GreenButton>
@@ -80,7 +86,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
                           <div className="mt-4 space-y-2">
                               <WhiteButton
-                              onClick={orgPickerManager.skipOrganizationSelection}
+                              onClick={handleSkip}
                                 >
                                 Continue with Personal Account
                               </WhiteButton>

@@ -1,6 +1,6 @@
 // components/LoginView.tsx
 import React, { useRef } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
 import PhoneInput from "react-country-phone-input";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
@@ -73,7 +73,8 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
               </h2>
               <p>{smsEnrollManager.screen.texts.description}</p>
               <div className="mt-4 space-y-2"></div>
-              <ErrorMessage errors={smsEnrollManager.transaction.errors} />
+              <ErrorMessageNew title="Could not verify you" errors={smsEnrollManager.transaction.errors} />
+
               <form onSubmit={handleSubmit}>
                 <div className="mb-4">
                   <label

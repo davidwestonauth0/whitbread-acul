@@ -1,6 +1,6 @@
 // components/LoginView.tsx
 import React, { useRef, useState } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
@@ -121,7 +121,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
               <h2 className="text-1xl text-center font-bold mb-6">
                 {smsChallengeManager.screen.texts.title}
               </h2>
-              <ErrorMessage errors={smsChallengeManager.transaction.errors} />
+              <ErrorMessageNew title="Could not verify you" errors={smsChallengeManager.transaction.errors} />
               <p>{smsChallengeManager.screen.texts.description}&nbsp;<b>{smsChallengeManager.screen.data.phoneNumber}</b></p>
               <div className="mt-4 space-y-2"></div>
               {smsChallengeManager.user.enrolledPhoneNumbers &&

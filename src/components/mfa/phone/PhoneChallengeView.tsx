@@ -1,12 +1,11 @@
 // components/LoginView.tsx
 import React, { useState } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { WelcomeSection } from "../../WelcomeSection";
 import { type ContinueOptions } from "@auth0/auth0-acul-js/mfa-phone-challenge";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
 import GreenButton from "../../GreenButton"; // Assuming you have this
-import WhiteButton from "../../WhiteButton"; // Assuming you have this
 
 type PhoneChallengeViewProps = {
   phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -85,13 +84,13 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               <h2 className="text-1xl text-center font-bold mb-6">
                 {phoneChallengeManager.screen.texts.title}
               </h2>
-            <p>{phoneChallengeManager.screen.texts.description}</p>
+            <p>{phoneChallengeManager.screen.texts.description}&nbsp;<b>{phoneChallengeManager.screen.data.phoneNumber}</b></p>
             {isLoading && (
               <div className="flex-grow flex items-center justify-center">
                 <Loader />
               </div>
             )}
-              <ErrorMessage errors={phoneChallengeManager.transaction.errors} />
+              <ErrorMessageNew title="Could not verify you" errors={phoneChallengeManager.transaction.errors} />
               <div className="mt-4 space-y-2"></div>
               {phoneChallengeManager.user.enrolledPhoneNumbers &&
                 phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -108,19 +107,19 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
                 )}
               <div className="mt-4 space-y-2"></div>
 
-              <WhiteButton
+              <GreenButton
                 onClick={() => handleContinue("voice")}
                 disabled={isLoading}
               >
                 Receive code via a Voice call
-              </WhiteButton>
+              </GreenButton>
               <div className="mt-4 space-y-2"></div>
 
               <GreenButton
                 onClick={() => handleContinue("sms")}
                 disabled={isLoading}
               >
-                Receive code via a Voice call
+                Receive code via SMS
               </GreenButton>
 
               <div className="mt-4 space-y-2"></div>

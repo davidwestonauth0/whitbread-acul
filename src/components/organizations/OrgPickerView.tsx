@@ -2,6 +2,8 @@
 import React from 'react';
 import { WelcomeSection } from '../WelcomeSection';
 import GreenButton from '../GreenButton';
+import { ErrorMessageNew } from "../ErrorMessageNew";
+import TopBanner from "../TopBanner";
 
 type OrgPickerViewProps = {
   orgPickerManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -16,14 +18,39 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <WelcomeSection />
+    <div>
+      <TopBanner />
+      <div className="flex min-h-screen bg-white-100">
+        <WelcomeSection />
 
-      <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
-          <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">How would you like to login?</h2>
-            <p>Select the account to login with</p>
+        <div className="w-full md:w-1/2 flex flex-col p-8">
+          <div className="flex-grow flex justify-center">
+            <div className="w-full max-w-md">
+              <div className="flex items-center">
+                <a
+                  href="https://hotelzero.westondemos.co.uk/"
+                  className="text-black mr-4"
+                >
+                  <svg
+                    className="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <h2 className="text-1xl text-center font-bold mb-6">
+                How would you like to login?
+              </h2>
+              <ErrorMessageNew title="Can't login you in" errors={orgPickerManager.transaction.errors} />
+            <p>Select the business account to login with</p>
             <div className="mt-4 space-y-2"></div>
             <div className="space-y-4">
               {orgPickerManager.user.organizations?.map((org: any) => {
@@ -41,6 +68,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

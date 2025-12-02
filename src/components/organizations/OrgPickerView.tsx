@@ -21,7 +21,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
     const handleSkip = () => {
         const mystate=orgPickerManager.transaction.state as string
-     orgPickerManager.selectOrganization({state: mystate})
+     orgPickerManager.skipOrganizationSelection({state: mystate})
     };
 
   return (

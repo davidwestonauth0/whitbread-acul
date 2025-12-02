@@ -27,7 +27,7 @@ const MfaLoginOptionsScreen: React.FC = () => {
 
   /** Dynamically map factor IDs to display names */
   const factorDisplayNames: Record<FactorTypeEnum, string> = {
-    [FactorTypeEnum.PUSH_NOTIFICATION]: "Push Notification (Pulse)",
+    [FactorTypeEnum.PUSH_NOTIFICATION]: "Push Notification (Premier Inn App)",
     [FactorTypeEnum.OTP]: "One-Time Password (Google Authenticator)",
     [FactorTypeEnum.SMS]: "SMS",
     [FactorTypeEnum.EMAIL]: "Email",

@@ -4,6 +4,7 @@ import MfaLoginOptions, {
 } from "@auth0/auth0-acul-js/mfa-login-options";
 import { WelcomeSection } from "../../../components/WelcomeSection";
 import TopBanner from "../../../components/TopBanner";
+import GreenButton from "../../../components/GreenButton";
 
 /** Enum for Factor Types */
 enum FactorTypeEnum {
@@ -87,13 +88,12 @@ const MfaLoginOptionsScreen: React.FC = () => {
                 {tenant.enabledFactors?.map((factor) => {
                   const factorEnum = factor as FactorTypeEnum;
                   return (
-                    <button
+                    <GreenButton
                       key={factor}
                       onClick={() => handleFactorSelection(factorEnum)}
-                      className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                     >
                       {factorDisplayNames[factorEnum]}
-                    </button>
+                    </GreenButton>
                   );
                 })}
               </div>

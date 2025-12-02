@@ -3,6 +3,8 @@ import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this
 import WhiteButton from "../WhiteButton"; // Assuming you have this
+import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+
 
 type ResetPasswordRequestFormProps = {
   resetPasswordRequestManager: any;
@@ -55,20 +57,18 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     </div>
       <div className="mb-4">
 
-        <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
-         {resetPasswordRequestManager.screen.texts.emailPlaceholder}
-        </label>
-        <input
+
+        <FloatLabelInput
           type="text"
           id="username"
           autoFocus
+          label={resetPasswordRequestManager.screen.texts.emailPlaceholder}
         defaultValue={
           resetPasswordRequestManager.screen.data?.email ??
           resetPasswordRequestManager.screen.data?.username ??
           resetPasswordRequestManager.untrustedData.submittedFormData?.email ??
           resetPasswordRequestManager.untrustedData.submittedFormData?.username
         }
-          className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
           required
           ref={userNameRef}
         />

@@ -5,6 +5,8 @@ import PhoneInput from "react-country-phone-input";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import "react-country-phone-input/lib/style.css";
+import GreenButton from "../../GreenButton"; // Assuming you have this
+import {FloatLabelInput} from "../../FloatLabelInput"; // Assuming you have this
 
 type SMSEnrollViewProps = {
   smsEnrollManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -92,28 +94,21 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
                 </div>
 
                 <div className="mb-4">
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Phone Number
-                  </label>
-                  <input
+                  <FloatLabelInput
                     type="phone"
                     id="phone"
+                    label="Phone Number"
                     autoFocus
-                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                     required
                     ref={phoneRef}
                   />
                 </div>
 
-                <button
+                <GreenButton
                   type="submit"
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
                 >
                   Continue
-                </button>
+                </GreenButton>
               </form>
               <div className="mt-4 space-y-2"></div>
               <div>

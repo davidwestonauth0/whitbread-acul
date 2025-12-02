@@ -3,6 +3,7 @@ import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import PasswordChecklist from "react-password-checklist"
 import GreenButton from "../GreenButton"; // Assuming you have this
+import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
 
 type ResetPasswordFormProps = {
   resetPasswordManager: any;
@@ -46,11 +47,8 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
     <form onSubmit={handleSubmit}>
 
           <div className="mb-4">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-              New Password
-            </label>
             <div className="relative">
-              <input
+              <FloatLabelInput
                 type={isPasswordVisible ? "text" : "password"}
                 id="password"
                 value={password}
@@ -58,6 +56,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:border-gray-500 pr-16"
                 placeholder="Enter your password"
                 required
+                label="New Password"
                 autoFocus
                 autoComplete="new-password"
                 ref={passwordRef}

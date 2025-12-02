@@ -5,6 +5,7 @@ import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
 import OtpInput from "react-otp-input";
+import GreenButton from "../../GreenButton"; // Assuming you have this
 
 type SMSChallengeViewProps = {
   smsChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -189,13 +190,12 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                 )}
 
                 <div className="mt-4 space-y-2"></div>
-                <button
+                <GreenButton
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {smsChallengeManager.screen.texts.buttonText}
-                </button>
+                </GreenButton>
               </form>
 
               <div className="mt-4 space-y-2"></div>

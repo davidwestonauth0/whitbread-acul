@@ -3,6 +3,7 @@ import MfaBeginEnrollOptions, {
   type MfaEnrollFactorType,
 } from "@auth0/auth0-acul-js/mfa-begin-enroll-options";
 import { WelcomeSection } from "../../../components/WelcomeSection";
+import GreenButton from "../../../components/GreenButton";
 
 /** Enum for Factor Types */
 enum FactorTypeEnum {
@@ -64,13 +65,12 @@ const MfaBeginEnrollOptionsScreen: React.FC = () => {
               {tenant.enabledFactors?.map((factor) => {
                 const factorEnum = factor as FactorTypeEnum;
                 return (
-                  <button
+                  <GreenButton
                     key={factor}
                     onClick={() => handleFactorSelection(factorEnum)}
-                    className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                   >
                     {factorDisplayNames[factorEnum]}
-                  </button>
+                  </GreenButton>
                 );
               })}
             </div>

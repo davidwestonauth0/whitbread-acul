@@ -66,7 +66,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
               })}
             </div>
 
-
+<div className="mt-4 space-y-2"></div>
                                   <div className="relative flex justify-center text-sm">
                                     <span className="px-2 bg-white text-gray-500">
                                       Or

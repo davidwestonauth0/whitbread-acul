@@ -65,6 +65,8 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
                 );
               })}
             </div>
+
+
                                   <div className="relative flex justify-center text-sm">
                                     <span className="px-2 bg-white text-gray-500">
                                       Or
@@ -73,7 +75,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
                           <div className="mt-4 space-y-2">
                               <WhiteButton
-                              onClick={orgPickerManager.skipOrganizationSelection}
+                              onClick={orgPickerManager.skipOrganizationSelection()}
                                 >
                                 Continue with Personal Account
                               </WhiteButton>

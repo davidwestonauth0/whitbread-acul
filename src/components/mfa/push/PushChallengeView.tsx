@@ -1,6 +1,6 @@
 // components/LoginView.tsx
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
@@ -100,7 +100,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
             </p>
 
 
-            <ErrorMessage errors={pushChallengeManager.transaction.errors} />
+            <ErrorMessageNew title="Check your mobile app" errors={pushChallengeManager.transaction.errors} />
             <div className="mt-4 space-y-2"></div>
 
               <p>{pushChallengeManager.screen.texts.placeholder}</p>

@@ -75,7 +75,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
                           <div className="mt-4 space-y-2">
                               <WhiteButton
-                              onClick={orgPickerManager.skipOrganizationSelection()}
+                              onClick={orgPickerManager.skipOrganizationSelection}
                                 >
                                 Continue with Personal Account
                               </WhiteButton>

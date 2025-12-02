@@ -1,5 +1,5 @@
 // components/LoginView.tsx
-import React from 'react';
+import React, { useEffect } from "react";
 import { WelcomeSection } from '../WelcomeSection';
 import GreenButton from '../GreenButton';
 import WhiteButton from '../WhiteButton';

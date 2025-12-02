@@ -1,19 +1,34 @@
 // components/LoginView.tsx
-import React from "react";
+import React, { useState } from "react";
 import { LoginEmailPasswordlessForm } from "./LoginEmailPasswordlessForm";
 // import { PasskeyButton } from './PasskeyButton';
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
+import { HelpSlideOut } from './HelpSlideOut';
+
 
 type LoginEmailPasswordlessViewProps = {
   loginPasswordlessEmailManager: any; // Replace 'any' with proper type from your auth0-acul-js library
 };
 
+
+
 export const LoginEmailPasswordlessView: React.FC<
   LoginEmailPasswordlessViewProps
-> = ({ loginPasswordlessEmailManager }) => (
+> = ({ loginPasswordlessEmailManager }) => {
+      const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const handleResendHelp = () => {
+    // Logic to trigger resend via manager if needed
+    loginPasswordlessEmailManager.resendCode();
+  };
+      return (
   <div>
+        <HelpSlideOut
+          isOpen={isHelpOpen}
+          onClose={() => setIsHelpOpen(false)}
+          onResend={handleResendHelp}
+        />
     <TopBanner />
     <div className="flex min-h-screen bg-white-100">
       <WelcomeSection />
@@ -46,6 +61,12 @@ export const LoginEmailPasswordlessView: React.FC<
 
               <p>
                 We've sent a one time passcode to <b>{loginPasswordlessEmailManager.screen.data.username}</b>.
+                            <button
+                              onClick={() => setIsHelpOpen(true)}
+                              className="underline hover:text-black"
+                            >
+                              Didn’t receive a code?
+                            </button>
               </p>
               <div className="mt-4 space-y-2"></div>
               <p>
@@ -65,4 +86,5 @@ export const LoginEmailPasswordlessView: React.FC<
       </div>
     </div>
   </div>
-);
+  );
+};

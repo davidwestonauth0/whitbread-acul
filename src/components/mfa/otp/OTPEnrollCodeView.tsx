@@ -3,6 +3,8 @@ import React, { useRef } from "react";
 import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
+import GreenButton from "../../GreenButton"; // Assuming you have this
+import {FloatLabelInput} from "../../FloatLabelInput"; // Assuming you have this
 
 type OTPEnrollCodeViewProps = {
   otpEnrollCodeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -60,27 +62,21 @@ export const OTPEnrollCodeView: React.FC<OTPEnrollCodeViewProps> = ({
               <ErrorMessage errors={otpEnrollCodeManager.transaction.errors} />
               <form onSubmit={handleSubmit}>
                 <div className="mb-4">
-                  <label
-                    htmlFor="code"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    {otpEnrollCodeManager.screen.texts.placeholder}
-                  </label>
-                  <input
+                  <FloatLabelInput
                     type="code"
                     id="code"
+                    label={otpEnrollCodeManager.screen.texts.placeholder}
                     autoFocus
                     className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                     required
                     ref={codeRef}
                   />
                 </div>
-                <button
+                <GreenButton
                   type="submit"
-                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {otpEnrollCodeManager.screen.texts.buttonText}
-                </button>
+                </GreenButton>
               </form>
               <div className="mt-4 space-y-2"></div>
               <div>

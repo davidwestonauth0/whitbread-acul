@@ -207,7 +207,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                     className="text-nextBlack text-sm font-bold text-left hover:underline"
                     href="#"
                   >
-                    {smsChallengeManager.screen.texts.resendVoiceActionText}
+                    Get a voice call instead
                   </a>
                 </div>
               )}

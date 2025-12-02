@@ -15,7 +15,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 }) => {
 
       useEffect(() => {
-        if (orgPickerManager.untrustedData.authorizationParams['ext-skipOrg']) {
+        if (orgPickerManager.untrustedData && orgPickerManager.untrustedData.authorizationParams && orgPickerManager.untrustedData.authorizationParams['ext-skipOrg']) {
             handleSkip();
         }
 

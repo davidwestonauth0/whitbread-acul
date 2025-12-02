@@ -4,6 +4,7 @@ import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
+import OtpInput from "react-otp-input";
 import GreenButton from "../../GreenButton"; // Assuming you have this
 
 type VoiceChallengeViewProps = {
@@ -13,20 +14,18 @@ type VoiceChallengeViewProps = {
 export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
   voiceChallengeManager,
 }) => {
-  const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-
+  const [otp, setOtp] = useState("");
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
   ): Promise<void> => {
     e.preventDefault();
     setIsLoading(true);
-    const code = codeRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
     try {
-      await voiceChallengeManager.continue({ code, rememberDevice });
+      await voiceChallengeManager.continue({ otp, rememberDevice });
     } catch (err) {
     } finally {
       setIsLoading(false);
@@ -141,23 +140,19 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
                 )}
               <div className="mt-4 space-y-2"></div>
               <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                  <label
-                    htmlFor="code"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    One time code
-                  </label>
-                  <input
-                    type="code"
-                    id="code"
-                    autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter the code"
-                    required
-                    ref={codeRef}
-                  />
-                </div>
+                    <div className="mt-4 space-y-2"></div>
+                  <div className="mb-4">
+                    <OtpInput
+                      value={otp}
+                      inputStyle="inputStyle"
+                      inputType="number"
+                      onChange={setOtp}
+                      numInputs={6}
+                      renderSeparator={<span></span>}
+                      renderInput={(props) => <input {...props} />}
+                    />
+                    <div className="mt-4 space-y-2"></div>
+                  </div>
                 {voiceChallengeManager.screen.data.showRememberDevice && (
                   <div className="mb-4">
                     <label
@@ -185,11 +180,11 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
                 </GreenButton>
               </form>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleResendCode}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                    className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   Resend code
@@ -201,7 +196,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
                   <a
                     onClick={handleSwitchToSms}
                     style={isLoading ? { pointerEvents: "none" } : {}}
-                    className="text-nextBlack hover:underline"
+                    className="text-nextBlack text-sm font-bold text-left hover:underline"
                     href="#"
                   >
                     Send a text message instead
@@ -210,11 +205,11 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
               )}
 
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                    className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {voiceChallengeManager.screen.texts.pickAuthenticatorText}

@@ -58,17 +58,15 @@ export const SignupView: React.FC<SignupViewProps> = ({
                           the benefits!
                         </button>
                       </p>
-                                  <div className="mt-4 space-y-2"></div>
 
                       <div style={{ textAlign : 'left' }}>
-                                        <p>
+                                        <p className="text-sm text-[#484848] mb-6">
                                         If you already have an account
                                         <a className="text-nextBlack hover:underline" href={signupIdManager.screen.links.login}
                                         > <u><b>login.</b></u></a> Otherwise signup below.
                                         <br/><br/>
                                         </p>
                     </div>
-                <div className="mt-4 space-y-2"></div>
                 <ErrorMessageNew title="Could not create your account" errors={signupIdManager.transaction.errors} />
 
                 <SignupForm
@@ -88,7 +86,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
                           </div>
                           <div className="relative flex justify-center text-sm">
                             <span className="px-2 bg-white text-gray-500">
-                              {signupIdManager.screen.texts.separatorText}
+                              Or continue with
                             </span>
                           </div>
                         </div>

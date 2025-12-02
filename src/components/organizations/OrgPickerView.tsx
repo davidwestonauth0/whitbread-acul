@@ -2,6 +2,7 @@
 import React from 'react';
 import { WelcomeSection } from '../WelcomeSection';
 import GreenButton from '../GreenButton';
+import WhiteButton from '../WhiteButton';
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import TopBanner from "../TopBanner";
 
@@ -64,7 +65,20 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
                 );
               })}
             </div>
-            <div className="border-t border-gray-300 my-4" />
+                                  <div className="relative flex justify-center text-sm">
+                                    <span className="px-2 bg-white text-gray-500">
+                                      Or
+                                    </span>
+                                  </div>
+
+                          <div className="mt-4 space-y-2">
+                              <WhiteButton
+                              onClick={orgPickerManager.skipOrganizationSelection}
+                                >
+                                Continue with Personal Account
+                              </WhiteButton>
+                          </div>
+                         <div className="mt-4 space-y-2"></div>
           </div>
         </div>
       </div>

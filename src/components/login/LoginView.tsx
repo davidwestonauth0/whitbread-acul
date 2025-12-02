@@ -74,10 +74,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
               <h2 className="text-1=1xl text-center font-bold mb-6">
                 Existing Customers
               </h2>
-               <p className="text-sm text-[#484848] mb-6">Enter your email below to continue.</p>
               <ErrorMessageNew title="Trouble logging in?" errors={loginIdManager.transaction.errors} />
 
               <LoginForm loginIdManager={loginIdManager} />
+              <div className="mt-4 space-y-2"></div>
 
               <h2 className="text-1xl text-center font-bold mb-6">
                 New Customers
@@ -90,6 +90,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
                   </WhiteButton>
                 </a>
               </div>
+             <div className="mt-4 space-y-2"></div>
+
 
               {loginIdManager.transaction.alternateConnections &&
                 loginIdManager.transaction.alternateConnections.length > 0 && (

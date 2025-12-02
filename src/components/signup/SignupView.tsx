@@ -49,13 +49,13 @@ export const SignupView: React.FC<SignupViewProps> = ({
           {signupIdManager.screen.texts.title}
         </h2>
                       <p className="text-sm text-[#484848] mb-6">
-                        Create an account today! Did we mention it's free to join?{' '}
+                        Create an account for free today and enjoy{' '}
                         <button
                           type="button"
                           onClick={() => setIsBenefitsOpen(true)}
                           className="underline hover:text-black bg-transparent border-none p-0 cursor-pointer"
                         >
-                          See the benefits!
+                          the benefits!
                         </button>
                       </p>
                                   <div className="mt-4 space-y-2"></div>

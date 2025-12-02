@@ -57,7 +57,7 @@ export const BenefitsSlideOut: React.FC<BenefitsSlideOutProps> = ({ isOpen, onCl
     },
     {
       title: "Just-in-case protection",
-      desc: "We'll cover you until it's home and assembled, with just-in-case protection.",
+      desc: "We'll cover you until your stay, with just-in-case protection.",
       icon: (
         <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" strokeLinecap="round" strokeLinejoin="round"/>

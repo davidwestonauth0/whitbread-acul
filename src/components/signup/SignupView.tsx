@@ -48,7 +48,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
         <h2 className="text-1xl text-center font-bold mb-6">
           {signupIdManager.screen.texts.title}
         </h2>
-                      <p className="text-sm text-[#484848] mb-6">
+                      <p className="mb-6">
                         Create an account for free today and enjoy{' '}
                         <button
                           type="button"
@@ -60,7 +60,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
                       </p>
 
                       <div style={{ textAlign : 'left' }}>
-                                        <p className="text-sm text-[#484848] mb-6">
+                                        <p className="mb-6">
                                         If you already have an account
                                         <a className="text-nextBlack hover:underline" href={signupIdManager.screen.links.login}
                                         > <u><b>login.</b></u></a> Otherwise signup below.

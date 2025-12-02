@@ -5,6 +5,8 @@ import PhoneInput from "react-country-phone-input";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import "react-country-phone-input/lib/style.css";
+import GreenButton from "../../GreenButton"; // Assuming you have this
+import {FloatLabelInput} from "../../FloatLabelInput"; // Assuming you have this
 
 type PhoneEnrollViewProps = {
   phoneEnrollManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -100,17 +102,11 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
                 </div>
 
                 <div className="mb-4">
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Phone Number
-                  </label>
-                  <input
+                  <FloatLabelInput
                     type="phone"
                     id="phone"
                     autoFocus
-                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                    label="Phone Number"
                     placeholder="Enter your phone number"
                     required
                     ref={phoneRef}
@@ -133,12 +129,11 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
                   </div>
                 </div>
 
-                <button
+                <GreenButton
                   type="submit"
-                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   Continue
-                </button>
+                </GreenButton>
               </form>
               <div className="mt-4 space-y-2"></div>
               <div>

@@ -4,6 +4,8 @@ import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
+import WhiteButton from "../../WhiteButton"; // Assuming you have this
+
 
 type PushChallengeViewProps = {
   pushChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -151,13 +153,12 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 
             <div className="mt-4 space-y-2"></div>
 
-            <button
+            <WhiteButton
               onClick={handleEnterCodeManually}
               disabled={isLoading}
-              className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
             >
               Enter code instead
-            </button>
+            </WhiteButton>
 
               <div className="mt-4 space-y-2"></div>
               <div>

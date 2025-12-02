@@ -5,6 +5,8 @@ import { WelcomeSection } from "../../WelcomeSection";
 import { type ContinueOptions } from "@auth0/auth0-acul-js/mfa-phone-challenge";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
+import GreenButton from "../../GreenButton"; // Assuming you have this
+import WhiteButton from "../../WhiteButton"; // Assuming you have this
 
 type PhoneChallengeViewProps = {
   phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -106,22 +108,20 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
                 )}
               <div className="mt-4 space-y-2"></div>
 
-              <button
+              <WhiteButton
                 onClick={() => handleContinue("voice")}
                 disabled={isLoading}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
               >
                 Receive code via a Voice call
-              </button>
+              </WhiteButton>
               <div className="mt-4 space-y-2"></div>
 
-              <button
+              <GreenButton
                 onClick={() => handleContinue("sms")}
                 disabled={isLoading}
-                className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
               >
                 Receive code via a Voice call
-              </button>
+              </GreenButton>
 
               <div className="mt-4 space-y-2"></div>
               <div>

@@ -14,13 +14,20 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
   orgPickerManager,
 }) => {
 
+      useEffect(() => {
+        if (orgPickerManager.untrustedData.authorizationParams['ext-skipOrg']) {
+            handleSkip();
+        }
+
+      }, []);
+
   const handleContinue = (organization: string) => {
       const mystate=orgPickerManager.transaction.state as string
    orgPickerManager.selectOrganization({organization, state: mystate})
   };
 
     const handleSkip = () => {
-        const mystate=orgPickerManager.transaction.state as string
+    const mystate=orgPickerManager.transaction.state as string
      orgPickerManager.skipOrganizationSelection({state: mystate})
     };
 

@@ -88,6 +88,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
         <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
     </div>
       <GreenButton
+        type="submit"
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
       </GreenButton>

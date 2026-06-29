@@ -1,118 +1,67 @@
-// components/LoginView.tsx
 import React from "react";
 import { LoginPasswordForm } from "./LoginPasswordForm";
-// import { PasskeyButton } from './PasskeyButton';
 import { ErrorMessageNew } from "../ErrorMessageNew";
-import { WelcomeSection } from "../WelcomeSection";
-import TopBanner from "../TopBanner";
-import WhiteButton from "../WhiteButton"; // Assuming you have this
+import { ScreenLayout } from "../ScreenLayout";
+import WhiteButton from "../WhiteButton";
 
 type LoginPasswordViewProps = {
-  loginPasswordManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  loginPasswordManager: any;
 };
 
-export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
-  loginPasswordManager,
-}) => {
+export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPasswordManager }) => {
   const handleSocialLogin = async (connection: string) => {
     try {
-      await loginPasswordManager.federatedLogin({
-        connection,
-        ["ulp-test"]: "test",
-      });
+      await loginPasswordManager.federatedLogin({ connection });
     } catch (error) {
-      console.log("Social login failed. Please try again.");
+      console.error("Social login failed:", error);
     }
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
+    <ScreenLayout>
+      <h1 className="text-2xl font-bold text-gray-900 mb-1">
+        {loginPasswordManager.screen.texts.title}
+      </h1>
+      <p className="text-gray-600 mb-6">Existing customers</p>
 
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {loginPasswordManager.screen.texts.title}
-              </h2>
+      <ErrorMessageNew title="Trouble logging in?" errors={loginPasswordManager.transaction.errors} />
 
-              <h2 className="text-1=1xl text-center font-bold mb-6">
-                Existing Customers
-              </h2>
+      <LoginPasswordForm loginPasswordManager={loginPasswordManager} />
 
-              <ErrorMessageNew title="Trouble logging in?" errors={loginPasswordManager.transaction.errors} />
-              <div className="mt-4 space-y-2"></div>
-              <LoginPasswordForm loginPasswordManager={loginPasswordManager} />
-              <div className="mt-4 space-y-2"></div>
+      <div className="relative flex items-center my-6">
+        <div className="flex-1 border-t border-gray-200" />
+        <span className="px-3 text-sm text-gray-400 bg-white">New customers</span>
+        <div className="flex-1 border-t border-gray-200" />
+      </div>
 
-              <h2 className="text-1xl text-center font-bold mb-6">
-                New Customers
-              </h2>
+      <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
+        <WhiteButton>
+          {loginPasswordManager.screen.texts.signupActionLinkText}
+        </WhiteButton>
+      </a>
 
-              <div className="mt-4 space-y-2">
-                <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
-                  <WhiteButton>
-                    {loginPasswordManager.screen.texts.signupActionLinkText}
-                  </WhiteButton>
-                </a>
-              </div>
-
-              {loginPasswordManager.transaction.alternateConnections &&
-                loginPasswordManager.transaction.alternateConnections.length >
-                  0 && (
-                  <div className="mt-6">
-                    <div className="relative">
-                      <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-gray-300" />
-                      </div>
-                      <div className="relative flex justify-center text-sm">
-                        <span className="px-2 bg-white text-gray-500">
-                          {loginPasswordManager.screen.texts.separatorText}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-6 grid gap-3">
-                      {loginPasswordManager.transaction.alternateConnections.map(
-                        (connection: any) => (
-                          <button
-                            key={connection.name}
-                            onClick={() => handleSocialLogin(connection.name)}
-                            className="w-full bg-white text-blue py-2 px-4 border border-gray-300 rounded-md hover:bg-blue-700 transition duration-300"
-                          >
-                            {connection.name}
-                          </button>
-                        )
-                      )}
-                    </div>
-                  </div>
-                )}
-            </div>
+      {loginPasswordManager.transaction.alternateConnections?.length > 0 && (
+        <div className="mt-6">
+          <div className="relative flex items-center my-4">
+            <div className="flex-1 border-t border-gray-300" />
+            <span className="px-3 text-sm text-gray-500 bg-white">
+              {loginPasswordManager.screen.texts.separatorText ?? 'Or continue with'}
+            </span>
+            <div className="flex-1 border-t border-gray-300" />
+          </div>
+          <div className="space-y-2">
+            {loginPasswordManager.transaction.alternateConnections.map((connection: any) => (
+              <button
+                key={connection.name}
+                onClick={() => handleSocialLogin(connection.name)}
+                className="w-full bg-white border border-gray-300 rounded-full py-3 px-6 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                {connection.options?.displayName ?? connection.name}
+              </button>
+            ))}
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </ScreenLayout>
   );
 };

@@ -1,44 +1,26 @@
-// components/LoginView.tsx
 import React from 'react';
-import { ErrorMessage } from '../ErrorMessage';
-import { WelcomeSection } from '../WelcomeSection';
+import { ScreenLayout } from '../ScreenLayout';
+import GreenButton from '../GreenButton';
 
 type ResetPasswordSuccessViewProps = {
-  resetPasswordSuccessManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  resetPasswordSuccessManager: any;
 };
 
 export const ResetPasswordSuccessView: React.FC<ResetPasswordSuccessViewProps> = ({
   resetPasswordSuccessManager,
 }) => (
-  <div className="flex min-h-screen bg-gray-100">
-    <WelcomeSection />
-    
-    <div className="w-full md:w-1/2 flex flex-col p-8">
-      <div className="flex-grow flex items-center justify-center">
-        <div className="w-full max-w-md">
-          <h2 className="text-3xl font-bold mb-6">Your password has been changed</h2>
-          <p>You can now log in with your new password</p>
-          <div className="mt-4 space-y-2"></div>
-          <ErrorMessage errors={resetPasswordSuccessManager.transaction.errors} />
-
-                                   <div style={{ textAlign : 'center' }}>
-
-                  <a
-                      href={resetPasswordSuccessManager.screen.links.back_to_app}
-                      className="text-nextBlack hover:underline"
-                  >
-                      Login
-                  </a>
-                  </div>
-
-          <div className="mt-4 space-y-2">
-                                <div className="border-t border-gray-300 my-4" />
-
-          </div>
-
-
-        </div>
+  <ScreenLayout showBack={false}>
+    <div className="text-center py-4">
+      <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+        </svg>
       </div>
+      <h1 className="text-2xl font-bold text-gray-900 mb-3">Your password has been changed</h1>
+      <p className="text-gray-600 mb-8">You can now sign in with your new password.</p>
+      <a href={resetPasswordSuccessManager.screen.links?.back_to_app} className="block w-full">
+        <GreenButton>Sign In</GreenButton>
+      </a>
     </div>
-  </div>
+  </ScreenLayout>
 );

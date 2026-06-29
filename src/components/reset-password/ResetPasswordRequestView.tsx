@@ -1,53 +1,32 @@
-// components/LoginView.tsx
 import React from 'react';
 import { ResetPasswordRequestForm } from './ResetPasswordRequestForm';
 import { ErrorMessageNew } from '../ErrorMessageNew';
-import { WelcomeSection } from '../WelcomeSection';
-import TopBanner from "../TopBanner";
+import { ScreenLayout } from '../ScreenLayout';
 
 type ResetPasswordRequestViewProps = {
-  resetPasswordRequestManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-
+  resetPasswordRequestManager: any;
 };
 
 export const ResetPasswordRequestView: React.FC<ResetPasswordRequestViewProps> = ({
   resetPasswordRequestManager,
 }) => (
-    <div>
-    <TopBanner />
-    <div className="flex min-h-screen bg-white-100">
-    <WelcomeSection />
-    
-    <div className="w-full md:w-1/2 flex flex-col p-8">
-      <div className="flex-grow flex justify-center">
-        <div className="w-full max-w-md">
-          <div className="flex items-center">
-            <a href="https://hotelzero.westondemos.co.uk/" className="text-black mr-4">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-            </a>
-          </div>
-          <h2 className="text-1xl text-center font-bold mb-6">{resetPasswordRequestManager.screen.texts.title}</h2>
-          <ErrorMessageNew title="Could not continue" errors={resetPasswordRequestManager.transaction.errors} />
-        <div className="mt-4 space-y-2"></div>
-          <ResetPasswordRequestForm
-            resetPasswordRequestManager={resetPasswordRequestManager}
-          />
-                  <a
-                      onClick={() => resetPasswordRequestManager?.backToLogin()}
-                      className="text-nextBlack text-sm font-bold text-left hover:underline"
-                      href="#"
-                  >
-                     Go Back
-                  </a>
-
-          <div className="mt-4 space-y-2"></div>
-
-
-        </div>
-      </div>
+  <ScreenLayout>
+    <h1 className="text-2xl font-bold text-gray-900 mb-2">
+      {resetPasswordRequestManager.screen.texts.title}
+    </h1>
+    <p className="text-gray-600 mb-6">
+      Enter your email address and we'll send you a link to reset your password.
+    </p>
+    <ErrorMessageNew title="Could not continue" errors={resetPasswordRequestManager.transaction.errors} />
+    <ResetPasswordRequestForm resetPasswordRequestManager={resetPasswordRequestManager} />
+    <div className="mt-4 text-center">
+      <button
+        type="button"
+        onClick={() => resetPasswordRequestManager?.backToLogin()}
+        className="text-[#00798E] text-sm font-semibold hover:underline"
+      >
+        Back to sign in
+      </button>
     </div>
-  </div>
-    </div>
+  </ScreenLayout>
 );

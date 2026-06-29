@@ -1,24 +1,19 @@
-// components/LoginView.tsx
 import React, { useEffect } from "react";
 import { LoginForm } from "./LoginForm";
 import { ErrorMessageNew } from "../ErrorMessageNew";
-import { WelcomeSection } from "../WelcomeSection";
-import TopBanner from "../TopBanner";
-import WhiteButton from "../WhiteButton"; // Assuming you have this
-
-import "../../styles/mixins.scss";
+import { ScreenLayout } from "../ScreenLayout";
+import WhiteButton from "../WhiteButton";
 
 type LoginViewProps = {
-  loginIdManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  loginIdManager: any;
 };
 
 export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
   const handleSocialLogin = async (connection: string) => {
     try {
-      await loginIdManager.federatedLogin({ connection, ["ulp-test"]: "test" });
+      await loginIdManager.federatedLogin({ connection });
     } catch (error) {
-      console.log(error);
-      console.log("Social login failed. Please try again.");
+      console.error("Social login failed:", error);
     }
   };
 
@@ -26,111 +21,55 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
     loginIdManager.registerPasskeyAutofill("email");
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("email_override")) {
-      loginIdManager.login({
-        username: urlParams.get("email_override"),
-        captcha: "",
-      });
+      loginIdManager.login({ username: urlParams.get("email_override"), captcha: "" });
     } else if (localStorage.getItem("sendOtp")) {
-      loginIdManager.login({
-        username: localStorage.getItem("sendOtp"),
-        captcha: "",
-      });
+      loginIdManager.login({ username: localStorage.getItem("sendOtp"), captcha: "" });
     }
   }, []);
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
+    <ScreenLayout>
+      <h1 className="text-2xl font-bold text-gray-900 mb-1">
+        {loginIdManager.screen.texts.title}
+      </h1>
+      <p className="text-gray-600 mb-6">Existing customers</p>
 
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {loginIdManager.screen.texts.title}
-              </h2>
+      <ErrorMessageNew title="Trouble logging in?" errors={loginIdManager.transaction.errors} />
 
-              <h2 className="text-1=1xl text-center font-bold mb-6">
-                Existing Customers
-              </h2>
-              <ErrorMessageNew title="Trouble logging in?" errors={loginIdManager.transaction.errors} />
+      <LoginForm loginIdManager={loginIdManager} />
 
-              <LoginForm loginIdManager={loginIdManager} />
-              <div className="mt-4 space-y-2"></div>
-                                    <div className="relative flex justify-center text-sm">
-                                      <span className="px-2 bg-white text-gray-500">
+      <div className="relative flex items-center my-6">
+        <div className="flex-1 border-t border-gray-200" />
+        <span className="px-3 text-sm text-gray-400 bg-white">New customers</span>
+        <div className="flex-1 border-t border-gray-200" />
+      </div>
 
-                                      </span>
-                                    </div>
+      <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
+        <WhiteButton>
+          {loginIdManager.screen.texts.signupActionLinkText}
+        </WhiteButton>
+      </a>
 
-              <h2 className="text-1xl text-center font-bold mb-6">
-                New Customers
-              </h2>
-
-              <div className="mt-4 space-y-2">
-                <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
-                  <WhiteButton>
-                    {loginIdManager.screen.texts.signupActionLinkText}
-                  </WhiteButton>
-                </a>
-              </div>
-             <div className="mt-4 space-y-2"></div>
-
-
-              {loginIdManager.transaction.alternateConnections &&
-                loginIdManager.transaction.alternateConnections.length > 0 && (
-                  <div className="mt-6">
-                    <div className="relative">
-                      <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-gray-300" />
-                      </div>
-                      <div className="relative flex justify-center text-sm">
-                        <span className="px-2 bg-white text-gray-500">
-                          Or continue with
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-6 grid gap-3">
-                      {loginIdManager.transaction.alternateConnections.map(
-                        (connection: any) => (
-                          <button
-                            key={connection.name}
-                            onClick={() => handleSocialLogin(connection.name)}
-                            className="w-full bg-white text-blue py-2 px-4 border border-gray-300 rounded-md transition duration-300"
-                          >
-                            {connection.options.displayName}
-                          </button>
-                        )
-                      )}
-                    </div>
-                  </div>
-                )}
-            </div>
+      {loginIdManager.transaction.alternateConnections?.length > 0 && (
+        <div className="mt-6">
+          <div className="relative flex items-center my-4">
+            <div className="flex-1 border-t border-gray-300" />
+            <span className="px-3 text-sm text-gray-500 bg-white">Or continue with</span>
+            <div className="flex-1 border-t border-gray-300" />
+          </div>
+          <div className="space-y-2">
+            {loginIdManager.transaction.alternateConnections.map((connection: any) => (
+              <button
+                key={connection.name}
+                onClick={() => handleSocialLogin(connection.name)}
+                className="w-full bg-white border border-gray-300 rounded-full py-3 px-6 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                {connection.options.displayName}
+              </button>
+            ))}
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </ScreenLayout>
   );
 };

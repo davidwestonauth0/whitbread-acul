@@ -10,45 +10,21 @@ interface WhiteButtonProps {
 const WhiteButton: React.FC<WhiteButtonProps> = ({
   onClick,
   disabled = false,
-  children = "Search",
-  type = "button"
-}) => {
-  // Purple color from request
-  const purpleColor = '#511e62';
-
-  return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`
-        w-full
-        rounded-full
-        py-3 px-6
-        text-base font-bold
-        transition-all duration-200 ease-in-out
-        shadow-lg
-        flex items-center justify-center
-        border-2
-
-        /* Base Colors */
-        bg-white
-
-        /* Interactive States */
-        ${disabled
-          ? 'opacity-50 cursor-not-allowed shadow-none border-gray-400 text-gray-400'
-          : 'hover:bg-gray-50 hover:shadow-inner active:scale-[0.98]'
-        }
-      `}
-      style={{
-        // Apply dynamic colors only when not disabled
-        borderColor: disabled ? undefined : purpleColor,
-        color: disabled ? undefined : purpleColor,
-      }}
-    >
-      {children}
-    </button>
-  );
-};
+  children = 'Back',
+  type = 'button',
+}) => (
+  <button
+    type={type}
+    onClick={onClick}
+    disabled={disabled}
+    className="w-full h-10 px-4 rounded-md text-sm font-semibold border transition-colors flex items-center justify-center bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+    style={{
+      borderColor: disabled ? '#D1D5DB' : 'var(--brand-primary)',
+      color: disabled ? '#9CA3AF' : 'var(--brand-primary)',
+    }}
+  >
+    {children}
+  </button>
+);
 
 export default WhiteButton;

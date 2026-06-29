@@ -1,126 +1,111 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
-import GreenButton from "../GreenButton"; // Assuming you have this
-import WhiteButton from "../WhiteButton"; // Assuming you have this
-import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
-
+import GreenButton from "../GreenButton";
+import WhiteButton from "../WhiteButton";
+import { FloatLabelInput } from "../FloatLabelInput";
 
 type ResetPasswordRequestFormProps = {
   resetPasswordRequestManager: any;
 };
 
+function getPrefillValue(manager: any): string {
+  return (
+    manager.screen.data?.email ??
+    manager.screen.data?.username ??
+    manager.untrustedData.submittedFormData?.email ??
+    manager.untrustedData.submittedFormData?.username ??
+    manager.untrustedData.authorizationParams?.login_hint ??
+    ''
+  );
+}
+
 export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> = ({
   resetPasswordRequestManager
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState(false);
 
-    useEffect(() => {
-          setIsLoading(false);
-    }, []);
+  const prefill = getPrefillValue(resetPasswordRequestManager);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    const username = userNameRef.current?.value ?? "";
-    var captcha = "";
-    if (resetPasswordRequestManager.screen.isCaptchaAvailable) {
-        captcha = (document.getElementById('captcha') as HTMLInputElement).value
-    }
-    console.log(username);
-    resetPasswordRequestManager.resetPassword({username, captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : ""})
+    const username = userNameRef.current?.value ?? '';
+    const captcha = resetPasswordRequestManager.screen.isCaptchaAvailable
+      ? (document.getElementById('captcha') as HTMLInputElement)?.value ?? ''
+      : '';
+    resetPasswordRequestManager.resetPassword({
+      username,
+      captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : '',
+    });
   };
 
-    const handleSendOtp = async () => {
-      setIsLoading(true);
-      const username = userNameRef.current?.value ?? "";
-      if (username !== "") {
-      localStorage.setItem("sendOtp", username);
-        resetPasswordRequestManager?.backToLogin()
-        }
-    };
-
+  const handleSendOtp = async () => {
+    const username = userNameRef.current?.value ?? '';
+    if (!username) return;
+    setIsLoading(true);
+    localStorage.setItem('sendOtp', username);
+    resetPasswordRequestManager?.backToLogin();
+  };
 
   return (
-    <>
-    {isLoading && (
-      <div className="flex-grow flex items-center justify-center">
-      <Loader />
-      </div>
-
-    )}
     <div className="mb-4">
-    <form onSubmit={handleSubmit}>
-    <div className="mb-4">
-        <p>Enter your mobile number or email address and we'll help you get access to your account.</p>
-    </div>
-      <div className="mb-4">
-
+      {isLoading && (
+        <div className="flex justify-center my-4">
+          <Loader />
+        </div>
+      )}
+      <form onSubmit={handleSubmit}>
+        <p className="text-sm text-gray-600 mb-4">
+          Enter your mobile number or email address and we'll help you get access to your account.
+        </p>
 
         <FloatLabelInput
           type="text"
           id="username"
           autoFocus
           label={resetPasswordRequestManager.screen.texts.emailPlaceholder}
-        defaultValue={
-          resetPasswordRequestManager.screen.data?.email ??
-          resetPasswordRequestManager.screen.data?.username ??
-          resetPasswordRequestManager.untrustedData.submittedFormData?.email ??
-          resetPasswordRequestManager.untrustedData.submittedFormData?.username
-        }
+          defaultValue={prefill}
           required
+          disabled={isLoading}
           ref={userNameRef}
         />
 
-      </div>
-      
-          {resetPasswordRequestManager.screen.isCaptchaAvailable && (
-            <div className="mb-4">
-              <AuthChallenge
-                siteKey={resetPasswordRequestManager.screen.captcha.siteKey}
-              />
-            </div>
-          )}
-
-    <div className="mb-4">
-        <h2 className="text-1xl bold text-left font-bold mb-2">Password Reset</h2>
-        <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
-    </div>
-      <GreenButton
-        type="submit"
-      >
-        {resetPasswordRequestManager.screen.texts.buttonText}
-      </GreenButton>
-
-      <div className="mt-6">
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300" />
+        {resetPasswordRequestManager.screen.isCaptchaAvailable && (
+          <div className="mb-4">
+            <AuthChallenge siteKey={resetPasswordRequestManager.screen.captcha.siteKey} />
           </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white text-gray-500">
-             OR
-            </span>
-          </div>
-        </div>
-        </div>
-       <div className="mt-4 space-y-2"></div>
+        )}
 
+        <div className="mb-4">
+          <p className="text-sm font-semibold text-gray-800 mb-0.5">Password Reset</p>
+          <p className="text-sm text-gray-600">
+            We'll send you a link to reset your password via <strong>text message</strong> and <strong>email</strong>.
+          </p>
+        </div>
 
-      <div className="mb-4">
-          <h2 className="text-1xl bold text-left font-bold mb-2">One Time Passcode</h2>
-          <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
-      </div>
-        <WhiteButton
-          onClick={() => handleSendOtp()}
-          type="button"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
+          {resetPasswordRequestManager.screen.texts.buttonText}
+        </GreenButton>
+
+        <div className="relative flex items-center my-5">
+          <div className="flex-1 border-t border-gray-200" />
+          <span className="px-3 text-xs text-gray-400 bg-white">OR</span>
+          <div className="flex-1 border-t border-gray-200" />
+        </div>
+
+        <div className="mb-4">
+          <p className="text-sm font-semibold text-gray-800 mb-0.5">One Time Passcode</p>
+          <p className="text-sm text-gray-600">
+            We'll send you a one-time passcode via <strong>text message</strong> and <strong>email</strong> that will allow you to sign in.
+          </p>
+        </div>
+
+        <WhiteButton onClick={handleSendOtp} type="button" disabled={isLoading}>
           Send One Time Passcode
         </WhiteButton>
-        </form>
-
+      </form>
     </div>
-    </>
   );
 };

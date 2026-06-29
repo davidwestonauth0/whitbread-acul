@@ -2,53 +2,92 @@ import React, { useEffect, Suspense } from "react";
 import { getCurrentScreen } from "@auth0/auth0-acul-js";
 import "./index.css";
 
+// Auth screens
 const LoginPassword = React.lazy(() => import("./screens/LoginPassword"));
 const LoginId = React.lazy(() => import("./screens/LoginId"));
 const Login = React.lazy(() => import("./screens/Login"));
 const SignupId = React.lazy(() => import("./screens/SignupId"));
+const Signup = React.lazy(() => import("./screens/Signup"));
+const SignupPassword = React.lazy(() => import("./screens/SignupPassword"));
 const RedeemTicket = React.lazy(() => import("./screens/RedeemTicket"));
+
+// Passwordless
 const PasswordlessEmail = React.lazy(() => import("./screens/PasswordlessEmail"));
 const PasswordlessSms = React.lazy(() => import("./screens/PasswordlessSms"));
+
+// Identifier verification
 const VerifyEmail = React.lazy(() => import("./screens/VerifyEmail"));
 const VerifyPhone = React.lazy(() => import("./screens/VerifyPhone"));
+const PhoneIdentifierEnrollment = React.lazy(() => import("./screens/PhoneIdentifierEnrollment"));
+const EmailOtpChallenge = React.lazy(() => import("./screens/EmailOtpChallenge"));
+
+// Email verification
+const LoginEmailVerification = React.lazy(() => import("./screens/LoginEmailVerification"));
+const EmailVerificationResult = React.lazy(() => import("./screens/EmailVerificationResult"));
+
+// Reset password
 const ResetPassword = React.lazy(() => import("./screens/reset-password/ResetPassword"));
 const ResetPasswordRequest = React.lazy(() => import("./screens/reset-password/ResetPasswordRequest"));
 const ResetPasswordSuccess = React.lazy(() => import("./screens/reset-password/ResetPasswordSuccess"));
 const ResetPasswordEmail = React.lazy(() => import("./screens/reset-password/ResetPasswordEmail"));
 const ResetPasswordError = React.lazy(() => import("./screens/reset-password/ResetPasswordError"));
-const SignupPassword = React.lazy(() => import("./screens/SignupPassword"));
+
+// Logout
+const Logout = React.lazy(() => import("./screens/Logout"));
+const LogoutAborted = React.lazy(() => import("./screens/LogoutAborted"));
+const LogoutComplete = React.lazy(() => import("./screens/LogoutComplete"));
+
+// Organizations
 const OrgPicker = React.lazy(() => import("./screens/organizations/OrgPicker"));
 const OrgSelect = React.lazy(() => import("./screens/organizations/OrgSelect"));
 const AcceptOrgInvite = React.lazy(() => import("./screens/organizations/AcceptOrgInvite"));
+
+// Consent
+const Consent = React.lazy(() => import("./screens/Consent"));
+const CustomizedConsent = React.lazy(() => import("./screens/CustomizedConsent"));
+
+// Captcha
+const InterstitialCaptcha = React.lazy(() => import("./screens/InterstitialCaptcha"));
+
+// MFA - enroll/options
 const BeginEnrollOptions = React.lazy(() => import("./screens/mfa/BeginEnrollOptions"));
 const BrowserCapabilities = React.lazy(() => import("./screens/mfa/BrowserCapabilities"));
 const ChallengeOptions = React.lazy(() => import("./screens/mfa/ChallengeOptions"));
 const EnrollResult = React.lazy(() => import("./screens/mfa/EnrollResult"));
+
+// MFA - email
 const EmailChallenge = React.lazy(() => import("./screens/mfa/email/EmailChallenge"));
 const EmailList = React.lazy(() => import("./screens/mfa/email/EmailList"));
+
+// MFA - OTP
 const OTPChallenge = React.lazy(() => import("./screens/mfa/otp/OTPChallenge"));
 const OTPEnrollCode = React.lazy(() => import("./screens/mfa/otp/OTPEnrollCode"));
 const OTPEnrollQR = React.lazy(() => import("./screens/mfa/otp/OTPEnrollQR"));
+
+// MFA - SMS
 const SMSChallenge = React.lazy(() => import("./screens/mfa/sms/SMSChallenge"));
 const SMSList = React.lazy(() => import("./screens/mfa/sms/SMSList"));
 const SMSEnroll = React.lazy(() => import("./screens/mfa/sms/SMSEnroll"));
+const SMSCountryCodes = React.lazy(() => import("./screens/mfa/sms/SMSCountryCodes"));
+
+// MFA - voice/phone
 const VoiceChallenge = React.lazy(() => import("./screens/mfa/voice/VoiceChallenge"));
 const VoiceEnroll = React.lazy(() => import("./screens/mfa/voice/VoiceEnroll"));
 const PhoneChallenge = React.lazy(() => import("./screens/mfa/phone/PhoneChallenge"));
 const PhoneEnroll = React.lazy(() => import("./screens/mfa/phone/PhoneEnroll"));
+
+// MFA - recovery code
 const RecoveryCodeChallenge = React.lazy(() => import("./screens/mfa/recovery-code/RecoveryCodeChallenge"));
 const RecoveryCodeEnroll = React.lazy(() => import("./screens/mfa/recovery-code/RecoveryCodeEnrollment"));
-const SMSCountryCodes = React.lazy(() => import("./screens/mfa/sms/SMSCountryCodes"));
+const RecoveryCodeChallengeNewCode = React.lazy(() => import("./screens/mfa/recovery-code/RecoveryCodeChallengeNewCode"));
+
+// MFA - push
 const PushChallenge = React.lazy(() => import("./screens/mfa/push/PushChallenge"));
 const PushEnrollQR = React.lazy(() => import("./screens/mfa/push/PushEnrollQR"));
 const PushList = React.lazy(() => import("./screens/mfa/push/PushList"));
 const PushWelcome = React.lazy(() => import("./screens/mfa/push/PushWelcome"));
-const DeviceCodeActivation = React.lazy(() => import("./screens/device-code/DeviceCodeActivation"));
-const DeviceCodeActivationAllowed = React.lazy(() => import("./screens/device-code/DeviceCodeActivationAllowed"));
-const DeviceCodeActivationDenied = React.lazy(() => import("./screens/device-code/DeviceCodeActivationDenied"));
-const DeviceCodeConfirmation = React.lazy(() => import("./screens/device-code/DeviceCodeConfirmation"));
-const PasskeyEnrollment = React.lazy(() => import("./screens/passkey/PasskeyEnrollment"));
-const PasskeyEnrollmentLocal = React.lazy(() => import("./screens/passkey/PasskeyEnrollmentLocal"));
+
+// MFA - WebAuthn
 const MfaWebAuthnRoamingEnrollment = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnRoamingEnrollment"));
 const MfaWebAuthnRoamingChallenge = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnRoamingChallenge"));
 const MfaWebAuthnPlatformEnrollment = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnPlatformEnrollment"));
@@ -56,6 +95,19 @@ const MfaWebAuthnPlatformChallenge = React.lazy(() => import("./screens/mfa/weba
 const MfaWebAuthnError = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnError"));
 const MfaWebAuthnEnrollmentSuccess = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnEnrollmentSuccess"));
 const MfaWebAuthnChangeKeyNickname = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnChangeKeyNickname"));
+const MfaWebAuthnNotAvailableError = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnNotAvailableError"));
+
+// Device code
+const DeviceCodeActivation = React.lazy(() => import("./screens/device-code/DeviceCodeActivation"));
+const DeviceCodeActivationAllowed = React.lazy(() => import("./screens/device-code/DeviceCodeActivationAllowed"));
+const DeviceCodeActivationDenied = React.lazy(() => import("./screens/device-code/DeviceCodeActivationDenied"));
+const DeviceCodeConfirmation = React.lazy(() => import("./screens/device-code/DeviceCodeConfirmation"));
+
+// Passkey
+const PasskeyEnrollment = React.lazy(() => import("./screens/passkey/PasskeyEnrollment"));
+const PasskeyEnrollmentLocal = React.lazy(() => import("./screens/passkey/PasskeyEnrollmentLocal"));
+
+// Reset password MFA
 const MfaPasswordResetEmailChallenge = React.lazy(() => import("./screens/reset-password/mfa/email/EmailChallenge"));
 const MfaPasswordResetOtpChallenge = React.lazy(() => import("./screens/reset-password/mfa/otp/OTPChallenge"));
 const MfaPasswordResetPushChallenge = React.lazy(() => import("./screens/reset-password/mfa/push/PushChallenge"));
@@ -66,158 +118,125 @@ const MfaPasswordResetRecoveryCodeChallenge = React.lazy(() => import("./screens
 const MfaPasswordResetWebauthnPlatformChallenge = React.lazy(() => import("./screens/reset-password/mfa/webauthn/WebAuthnPlatformChallenge"));
 const MfaPasswordResetWebauthnRoamingChallenge = React.lazy(() => import("./screens/reset-password/mfa/webauthn/WebAuthnRoamingChallenge"));
 
+const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
+  // Auth
+  "login-id": LoginId,
+  "login": Login,
+  "signup-id": SignupId,
+  "signup": Signup,
+  "signup-password": SignupPassword,
+  "login-password": LoginPassword,
+  "redeem-ticket": RedeemTicket,
+
+  // Passwordless
+  "login-passwordless-email-code": PasswordlessEmail,
+  "login-passwordless-sms-otp": PasswordlessSms,
+
+  // Identifier verification
+  "email-identifier-challenge": VerifyEmail,
+  "phone-identifier-challenge": VerifyPhone,
+  "phone-identifier-enrollment": PhoneIdentifierEnrollment,
+  "email-otp-challenge": EmailOtpChallenge,
+
+  // Email verification
+  "login-email-verification": LoginEmailVerification,
+  "email-verification-result": EmailVerificationResult,
+
+  // Reset password
+  "reset-password": ResetPassword,
+  "reset-password-request": ResetPasswordRequest,
+  "reset-password-email": ResetPasswordEmail,
+  "reset-password-success": ResetPasswordSuccess,
+  "reset-password-error": ResetPasswordError,
+
+  // Logout
+  "logout": Logout,
+  "logout-aborted": LogoutAborted,
+  "logout-complete": LogoutComplete,
+
+  // Organizations
+  "organization-selection": OrgSelect,
+  "organization-picker": OrgPicker,
+  "accept-invitation": AcceptOrgInvite,
+
+  // Consent
+  "consent": Consent,
+  "customized-consent": CustomizedConsent,
+
+  // Captcha
+  "interstitial-captcha": InterstitialCaptcha,
+
+  // MFA
+  "mfa-detect-browser-capabilities": BrowserCapabilities,
+  "mfa-login-options": ChallengeOptions,
+  "mfa-enroll-result": EnrollResult,
+  "mfa-begin-enroll-options": BeginEnrollOptions,
+  "mfa-email-challenge": EmailChallenge,
+  "mfa-email-list": EmailList,
+  "mfa-otp-enrollment-qr": OTPEnrollQR,
+  "mfa-otp-enrollment-code": OTPEnrollCode,
+  "mfa-otp-challenge": OTPChallenge,
+  "mfa-sms-enrollment": SMSEnroll,
+  "mfa-sms-challenge": SMSChallenge,
+  "mfa-sms-list": SMSList,
+  "mfa-country-codes": SMSCountryCodes,
+  "mfa-voice-enrollment": VoiceEnroll,
+  "mfa-voice-challenge": VoiceChallenge,
+  "mfa-phone-enrollment": PhoneEnroll,
+  "mfa-phone-challenge": PhoneChallenge,
+  "mfa-recovery-code-enrollment": RecoveryCodeEnroll,
+  "mfa-recovery-code-challenge": RecoveryCodeChallenge,
+  "mfa-recovery-code-challenge-new-code": RecoveryCodeChallengeNewCode,
+  "mfa-push-welcome": PushWelcome,
+  "mfa-push-enrollment-qr": PushEnrollQR,
+  "mfa-push-challenge-push": PushChallenge,
+  "mfa-push-list": PushList,
+  "mfa-webauthn-roaming-enrollment": MfaWebAuthnRoamingEnrollment,
+  "mfa-webauthn-roaming-challenge": MfaWebAuthnRoamingChallenge,
+  "mfa-webauthn-platform-enrollment": MfaWebAuthnPlatformEnrollment,
+  "mfa-webauthn-platform-challenge": MfaWebAuthnPlatformChallenge,
+  "mfa-webauthn-error": MfaWebAuthnError,
+  "mfa-webauthn-enrollment-success": MfaWebAuthnEnrollmentSuccess,
+  "mfa-webauthn-change-key-nickname": MfaWebAuthnChangeKeyNickname,
+  "mfa-webauthn-not-available-error": MfaWebAuthnNotAvailableError,
+
+  // Device code
+  "device-code-activation-allowed": DeviceCodeActivationAllowed,
+  "device-code-activation-denied": DeviceCodeActivationDenied,
+  "device-code-activation": DeviceCodeActivation,
+  "device-code-confirmation": DeviceCodeConfirmation,
+
+  // Passkey
+  "passkey-enrollment": PasskeyEnrollment,
+  "passkey-enrollment-local": PasskeyEnrollmentLocal,
+
+  // Reset password MFA
+  "reset-password-mfa-email-challenge": MfaPasswordResetEmailChallenge,
+  "reset-password-mfa-otp-challenge": MfaPasswordResetOtpChallenge,
+  "reset-password-mfa-push-challenge-push": MfaPasswordResetPushChallenge,
+  "reset-password-mfa-sms-challenge": MfaPasswordResetSmsChallenge,
+  "reset-password-mfa-phone-challenge": MfaPasswordResetPhoneChallenge,
+  "reset-password-mfa-voice-challenge": MfaPasswordResetVoiceChallenge,
+  "reset-password-mfa-recovery-code-challenge": MfaPasswordResetRecoveryCodeChallenge,
+  "reset-password-mfa-webauthn-platform-challenge": MfaPasswordResetWebauthnPlatformChallenge,
+  "reset-password-mfa-webauthn-roaming-challenge": MfaPasswordResetWebauthnRoamingChallenge,
+};
+
 const App: React.FC = () => {
   const [screen, setScreen] = React.useState("login-id");
+
   useEffect(() => {
     const current = getCurrentScreen();
-    setScreen(current!);
+    if (current) setScreen(current);
   }, []);
 
-  const renderScreen = () => {
-    switch (screen) {
-      case "login-id":
-        return <LoginId />;
-      case "login":
-        return <Login />;
-      case "signup-id":
-        return <SignupId />;
-      case "email-identifier-challenge":
-        return <VerifyEmail />;
-      case "phone-identifier-challenge":
-        return <VerifyPhone />;
-      case "login-passwordless-email-code":
-        return <PasswordlessEmail />;
-      case "reset-password":
-        return <ResetPassword />;
-      case "reset-password-request":
-        return <ResetPasswordRequest />;
-      case "reset-password-email":
-        return <ResetPasswordEmail />;
-      case "reset-password-success":
-        return <ResetPasswordSuccess />;
-      case "reset-password-error":
-        return <ResetPasswordError />;
-      case "login-passwordless-sms-otp":
-        return <PasswordlessSms />;
-      case "signup-password":
-        return <SignupPassword />;
-      case "login-password":
-        return <LoginPassword />;
-      case "organization-selection":
-        return <OrgSelect />;
-      case "organization-picker":
-        return <OrgPicker />;
-      case "accept-invitation":
-        return <AcceptOrgInvite />;
-      case "mfa-detect-browser-capabilities":
-        return <BrowserCapabilities />;
-      case "mfa-login-options":
-        return <ChallengeOptions />;
-      case "mfa-enroll-result":
-        return <EnrollResult />;
-      case "mfa-begin-enroll-options":
-        return <BeginEnrollOptions />;
-      case "mfa-email-challenge":
-        return <EmailChallenge />;
-      case "mfa-email-list":
-        return <EmailList />;
-      case "mfa-otp-enrollment-qr":
-        return <OTPEnrollQR />;
-      case "mfa-otp-enrollment-code":
-        return <OTPEnrollCode />;
-      case "mfa-otp-challenge":
-        return <OTPChallenge />;
-      case "mfa-sms-enrollment":
-        return <SMSEnroll />;
-      case "mfa-voice-enrollment":
-        return <VoiceEnroll />;
-      case "mfa-phone-enrollment":
-        return <PhoneEnroll />;
-      case "mfa-recovery-code-enrollment":
-        return <RecoveryCodeEnroll />;
-      case "mfa-recovery-code-challenge":
-        return <RecoveryCodeChallenge />;
-      case "mfa-country-codes":
-        return <SMSCountryCodes />;
-      case "mfa-sms-challenge":
-        return <SMSChallenge />;
-      case "mfa-voice-challenge":
-        return <VoiceChallenge />;
-      case "mfa-phone-challenge":
-        return <PhoneChallenge />;
-      case "mfa-sms-list":
-        return <SMSList />;
-      case "mfa-push-welcome":
-        return <PushWelcome />;
-      case "mfa-push-enrollment-qr":
-        return <PushEnrollQR />;
-      case "mfa-push-challenge-push":
-        return <PushChallenge />;
-      case "mfa-push-list":
-        return <PushList />;
-      case "redeem-ticket":
-        return <RedeemTicket />;
-      case "device-code-activation-allowed":
-        return <DeviceCodeActivationAllowed />;
-      case "device-code-activation-denied":
-        return <DeviceCodeActivationDenied />;
-      case "device-code-activation":
-        return <DeviceCodeActivation />;
-      case "device-code-confirmation":
-        return <DeviceCodeConfirmation />;
-      case "passkey-enrollment":
-        return <PasskeyEnrollment />;
-      case "passkey-enrollment-local":
-        return <PasskeyEnrollmentLocal />;
-      case "mfa-webauthn-roaming-enrollment":
-        return <MfaWebAuthnRoamingEnrollment />;
-      case "mfa-webauthn-roaming-challenge":
-        return <MfaWebAuthnRoamingChallenge />;
-      case "mfa-webauthn-platform-enrollment":
-        return <MfaWebAuthnPlatformEnrollment />;
-      case "mfa-webauthn-platform-challenge":
-        return <MfaWebAuthnPlatformChallenge />;
-      case "mfa-webauthn-error":
-        return <MfaWebAuthnError />;
-      case "mfa-webauthn-enrollment-success":
-        return <MfaWebAuthnEnrollmentSuccess />;
-      case "mfa-webauthn-change-key-nickname":
-        return <MfaWebAuthnChangeKeyNickname />;
-      case "reset-password-mfa-email-challenge":
-        return <MfaPasswordResetEmailChallenge />;
-      case "reset-password-mfa-otp-challenge":
-        return <MfaPasswordResetOtpChallenge />;
-      case "reset-password-mfa-push-challenge-push":
-        return <MfaPasswordResetPushChallenge />;
-      case "reset-password-mfa-sms-challenge":
-        return <MfaPasswordResetSmsChallenge />;
-      case "reset-password-mfa-phone-challenge":
-        return <MfaPasswordResetPhoneChallenge />;
-      case "reset-password-mfa-voice-challenge":
-        return <MfaPasswordResetVoiceChallenge />;
-      case "reset-password-mfa-recovery-code-challenge":
-        return <MfaPasswordResetRecoveryCodeChallenge />;
-      case "reset-password-mfa-webauthn-platform-challenge":
-        return <MfaPasswordResetWebauthnPlatformChallenge />;
-      case "reset-password-mfa-webauthn-roaming-challenge":
-        return <MfaPasswordResetWebauthnRoamingChallenge />;
-      default:
-        return <LoginId />;
-    }
-  };
+  const ScreenComponent = SCREEN_MAP[screen] ?? LoginId;
 
-//   phone-identifier-challenge
-//   phone-identifier-enrollment
-
-
-// Logout
-// Logout Aborted
-// Logout Complete
-// MFA Recovery Code Challenge New Code
-// Email Verification Result
-// Login Email Verification
-
-  return <Suspense fallback={<div>Loading...</div>}>{renderScreen()}</Suspense>;
+  return (
+    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-gray-400">Loading...</div>}>
+      <ScreenComponent />
+    </Suspense>
+  );
 };
 
 export default App;

@@ -15,7 +15,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
-        if (signupIdManager.untrustedData.authorizationParams.login_hint) {
+        if (signupIdManager.untrustedData.authorizationParams?.login_hint) {
                     var email = signupIdManager.untrustedData.authorizationParams.login_hint;
                     var captcha = "";
                     if (signupIdManager.screen.isCaptchaAvailable) {

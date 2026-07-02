@@ -1,59 +1,36 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
-import GreenButton from "../GreenButton"; // Assuming you have this
-import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+import GreenButton from "../GreenButton";
+import { FloatLabelInput } from "../FloatLabelInput";
 
 type SignupFormProps = {
   signupIdManager: any;
 };
 
-export const SignupForm: React.FC<SignupFormProps> = ({
-  signupIdManager,
-}) => {
+export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
-    // useEffect(() => {
-    //     const email = signupIdManager.untrustedData.authorizationParams?.login_hint
-    //         ?? signupIdManager.untrustedData.submittedFormData?.email;
-    //     if (email) {
-    //                 var captcha = "";
-    //                 if (signupIdManager.screen.isCaptchaAvailable) {
-    //                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
-    //                 }
-    //                 signupIdManager.signup({email, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
-    //     } else {
-    //         setIsLoading(false);
-    //     }
-    // }, []);
-
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     const email = emailRef.current?.value ?? "";
-
-//         var captcha = "";
-//         if (signupIdManager.screen.isCaptchaAvailable) {
-//             captcha = (document.getElementById('captcha') as HTMLInputElement).value
-//         }
-//         signupIdManager.signup({email, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
-    window.location.replace("https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup&connection=email&login_hint="+email);
-
+    window.location.replace(
+      "https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup&connection=email&login_hint=" +
+        email
+    );
     setIsLoading(false);
   };
 
-
   return (
-          <>
-          {isLoading && (
-            <div className="flex-grow flex items-center justify-center">
-            <Loader />
-            </div>
-
-          )}
-    <div className="mb-4">
+    <>
+      {isLoading && (
+        <div className="flex-grow flex items-center justify-center">
+          <Loader />
+        </div>
+      )}
+      <div className="mb-4">
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <FloatLabelInput
@@ -63,26 +40,22 @@ export const SignupForm: React.FC<SignupFormProps> = ({
               autoFocus
               label={signupIdManager.screen.texts.emailPlaceholder}
               required
+              disabled={isLoading}
               ref={emailRef}
             />
           </div>
 
-
           {signupIdManager.screen.isCaptchaAvailable && (
             <div className="mb-4">
-              <AuthChallenge
-                siteKey={signupIdManager.screen.captcha.siteKey}
-              />
+              <AuthChallenge siteKey={signupIdManager.screen.captcha.siteKey} />
             </div>
           )}
 
-          <GreenButton
-            type="submit"
-          >
+          <GreenButton type="submit" disabled={isLoading}>
             {signupIdManager.screen.texts.buttonText}
           </GreenButton>
-      </form>
-    </div>
+        </form>
+      </div>
     </>
   );
 };

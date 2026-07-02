@@ -18,10 +18,14 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
     e.preventDefault();
     setIsLoading(true);
     const email = prefillEmail ?? emailRef.current?.value ?? "";
-    window.location.replace(
-      "https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup&connection=email&login_hint=" +
-        email
-    );
+    let captcha = "";
+    if (signupIdManager.screen.isCaptchaAvailable) {
+      captcha = (document.getElementById("captcha") as HTMLInputElement).value;
+    }
+    signupIdManager.signup({
+      email,
+      captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : "",
+    });
     setIsLoading(false);
   };
 

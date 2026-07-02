@@ -108,7 +108,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             <div className="mb-4">
                 <FloatLabelInput
                     id="password"
-                    label="Password" // Or {loginPasswordManager.screen.texts.passwordPlaceholder}
+                    label={loginPasswordManager.screen.texts?.passwordPlaceholder ?? "Password"}
                     type="password"
                     autoFocus
                     autoComplete="current-password"
@@ -154,7 +154,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                   disabled={isLoading}
                   className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
                 />
-                &nbsp;Stay logged in on this device?
+                &nbsp;{loginPasswordManager.screen.texts?.rememberDeviceText ?? 'Stay logged in on this device?'}
               </label>
             </div>
           </form>
@@ -165,7 +165,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                 <div className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">OR</span>
+                <span className="px-2 bg-white text-gray-500">{loginPasswordManager.screen.texts?.separatorText ?? 'Or continue with'}</span>
               </div>
             </div>
           </div>
@@ -173,11 +173,10 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
           <div className="mb-4">
             <h2 className="text-1xl bold text-left font-bold mb-2">
-              One Time Passcode
+              {loginPasswordManager.screen.texts?.otpSectionTitle ?? 'One Time Passcode'}
             </h2>
             <p>
-              We'll send you a one time passcode via <b>text message</b> and{" "}
-              <b>email.</b> that will allow you to sign in.
+              {loginPasswordManager.screen.texts?.otpDescription ?? "We'll send you a one time passcode via text message and email that will allow you to sign in."}
             </p>
           </div>
           <form
@@ -194,7 +193,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             <WhiteButton
               type="submit"
             >
-              Send One Time Passcode
+              {loginPasswordManager.screen.texts?.sendOtpButtonText ?? 'Send One Time Passcode'}
             </WhiteButton>
           </form>
           <div className="mt-4 space-y-2"></div>

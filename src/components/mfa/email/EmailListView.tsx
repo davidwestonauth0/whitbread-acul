@@ -21,9 +21,9 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {emailListManager.screen.texts.title}
+        {emailListManager.screen.texts?.title ?? 'Verify Your Identity'}
       </h2>
-      {emailListManager.screen.texts.description}
+      {emailListManager.screen.texts?.description ?? ''}
 
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={emailListManager.transaction.errors} />
@@ -46,7 +46,7 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
             )}
           </ul>
         ) : (
-          <p>No emails enrolled.</p>
+          <p>{emailListManager.screen.texts?.noEmailsEnrolledText ?? 'No emails enrolled.'}</p>
         )}
 
         <div className="mt-4 space-y-2"></div>
@@ -56,7 +56,7 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
             className="text-nextBlack hover:underline"
             href="#"
           >
-            Back
+            {emailListManager.screen.texts?.backActionText ?? 'Back'}
           </a>
         </div>
       </div>

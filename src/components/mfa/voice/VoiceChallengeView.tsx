@@ -95,7 +95,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
       )}
       <p>{voiceChallengeManager.screen.texts.description}</p>
       <div className="mt-4 space-y-2"></div>
-      <p>Enter the OTP quoted on the voice call</p>
+      <p>{voiceChallengeManager.screen.texts?.enterOtpText ?? 'Enter the OTP quoted on the voice call'}</p>
       <div className="mt-4 space-y-2"></div>
       {voiceChallengeManager.user.enrolledPhoneNumbers &&
         voiceChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -106,7 +106,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
               className="text-nextBlack hover:underline"
               href="#"
             >
-              Use a different phone number
+              {voiceChallengeManager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
             </a>
           </div>
         )}
@@ -159,7 +159,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
             className="text-nextBlack text-sm font-bold text-left hover:underline"
           href="#"
         >
-          Resend code
+          {voiceChallengeManager.screen.texts?.resendActionText ?? 'Resend code'}
         </a>
       </div>
       <div className="mt-4 space-y-2"></div>
@@ -171,7 +171,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
             className="text-nextBlack text-sm font-bold text-left hover:underline"
             href="#"
           >
-            Send a text message instead
+            {voiceChallengeManager.screen.texts?.switchToSmsText ?? 'Send a text message instead'}
           </a>
         </div>
       )}

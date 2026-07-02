@@ -44,7 +44,7 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
             htmlFor="qr"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Scan the QR Code
+            {otpEnrollQRManager.screen.texts?.scanQRCodeText ?? 'Scan the QR Code'}
           </label>
           {otpEnrollQRManager.screen.data.qr_code ? (
             <div className="">
@@ -55,7 +55,7 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
               />
             </div>
           ) : (
-            <p>Loading QR Code...</p>
+            <p>{otpEnrollQRManager.screen.texts?.loadingQRCodeText ?? 'Loading QR Code...'}</p>
           )}
 
           <div className="border-t border-gray-300 my-4" />
@@ -65,7 +65,7 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
               className="text-nextBlack hover:underline"
               href="#"
             >
-              Trouble Scanning
+              {otpEnrollQRManager.screen.texts?.troubleScanningText ?? 'Trouble Scanning'}
             </a>
           </div>
         </div>

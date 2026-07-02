@@ -73,10 +73,9 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
+      <h2 className="text-3xl font-bold mb-6">{pushChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <p className="mt-2 text-left text-sm text-gray-600">
-        We have sent a push notification to your Pulse App on the
-        following device:
+        {pushChallengeManager.screen.texts?.description ?? 'We have sent a push notification to your Pulse App on the following device:'}
         {deviceName && (
           <b><span className="font-medium"> ({deviceName})</span></b>
         )}
@@ -91,7 +90,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
       </div>
       <div className="mt-4 space-y-2"></div>
       <p className="text-center text-sm text-gray-500">
-        Approve the request in the Pulse App
+        {pushChallengeManager.screen.texts?.approveRequestText ?? 'Approve the request in the Pulse App'}
       </p>
 
       {showRememberDevice && (
@@ -107,7 +106,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
             htmlFor="rememberDevice"
             className="ml-2 block text-sm text-left text-gray-700"
           >
-            Remember this device?
+            {pushChallengeManager.screen.texts?.rememberDeviceText ?? 'Remember this device?'}
           </label>
         </div>
       )}
@@ -120,7 +119,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
           style={isLoading ? {pointerEvents: 'none'}: {}}
           href="#"
         >
-          Resend Notification
+          {pushChallengeManager.screen.texts?.resendActionText ?? 'Resend Notification'}
         </a>
       </div>
       <div className="mt-4 space-y-2"></div>
@@ -130,7 +129,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         disabled={isLoading}
         className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
       >
-        Enter code instead
+        {pushChallengeManager.screen.texts?.buttonText ?? 'Enter code instead'}
       </button>
 
       <div className="mt-4 space-y-2"></div>
@@ -141,7 +140,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
           style={isLoading ? {pointerEvents: 'none'}: {}}
           href="#"
         >
-          Try another method
+          {pushChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </a>
       </div>
       <div className="border-t border-gray-300 my-4" />

@@ -110,7 +110,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
       </div>
       <div className="mt-4 space-y-2"></div>
       <p className="text-center text-sm text-gray-500">
-        Approve the request in the App
+        {pushChallengeManager.screen.texts?.approveRequestText ?? 'Approve the request in the App'}
       </p>
       <div className="mt-4 space-y-2"></div>
 
@@ -138,7 +138,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         onClick={handleEnterCodeManually}
         disabled={isLoading}
       >
-        Enter code instead
+        {pushChallengeManager.screen.texts?.enterCodeInsteadText ?? 'Enter code instead'}
       </WhiteButton>
 
       <div className="mt-4 space-y-2"></div>

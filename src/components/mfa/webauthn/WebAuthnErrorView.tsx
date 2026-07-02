@@ -56,7 +56,7 @@ export const WebAuthnErrorView: React.FC<WebAuthnErrorViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {webauthnErrorManager.screen.texts.title}
+        {webauthnErrorManager.screen.texts?.title ?? 'Error'}
       </h2>
       <p>
         {webauthnErrorManager.screen.texts.description ?? 'There was an issue with your security key or built-in authenticator.'}

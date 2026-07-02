@@ -43,8 +43,8 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
-      <p>Enter the OTP from your authenticator app</p>
+      <h2 className="text-3xl font-bold mb-6">{otpChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
+      <p>{otpChallengeManager.screen.texts?.description ?? 'Enter the OTP from your authenticator app'}</p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={otpChallengeManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
@@ -53,14 +53,14 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
             htmlFor="code"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            One time code
+            {otpChallengeManager.screen.texts?.otpCodeLabel ?? 'One time code'}
           </label>
           <input
             type="code"
             id="code"
             autoFocus
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter the code"
+            placeholder={otpChallengeManager.screen.texts?.enterCodeText ?? 'Enter the code'}
             required
             ref={codeRef}
           />
@@ -71,7 +71,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
               htmlFor="rememberDevice"
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              Remember this device for 30 days?
+              {otpChallengeManager.screen.texts?.rememberDeviceText ?? 'Remember this device for 30 days?'}
             </label>
             <input
               id="rememberDevice"
@@ -87,7 +87,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {otpChallengeManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
       </form>
       <div className="mt-4 space-y-2"></div>
@@ -98,7 +98,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Try another method
+          {otpChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </a>
       </div>
       <div className="border-t border-gray-300 my-4" />

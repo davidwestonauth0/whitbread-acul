@@ -34,7 +34,7 @@ export const WebAuthnChangeKeyNicknameView: React.FC<WebAuthnChangeKeyNicknameVi
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {webauthnChangeKeyNicknameManager.screen.texts.title}
+        {webauthnChangeKeyNicknameManager.screen.texts?.title ?? 'Change Key Nickname'}
       </h2>
       <p>
           {texts.description ?? `Update the nickname for your security key. The current nickname is "${currentNickname}".`}
@@ -86,7 +86,7 @@ export const WebAuthnChangeKeyNicknameView: React.FC<WebAuthnChangeKeyNicknameVi
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Save Nickname
+          {webauthnChangeKeyNicknameManager.screen.texts?.buttonText ?? 'Save Nickname'}
         </button>
       </form>
 

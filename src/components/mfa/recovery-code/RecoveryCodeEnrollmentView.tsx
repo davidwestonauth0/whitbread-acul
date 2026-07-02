@@ -13,7 +13,7 @@ export const RecoveryCodeEnrollmentView: React.FC<
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {recoveryCodeEnrollmentManager.screen.texts.title}
+        {recoveryCodeEnrollmentManager.screen.texts?.title ?? 'Save your recovery code'}
       </h2>
 
       <div className="mt-4 space-y-2"></div>
@@ -22,7 +22,7 @@ export const RecoveryCodeEnrollmentView: React.FC<
         errors={recoveryCodeEnrollmentManager.transaction.errors}
       />
       <div className="mb-4">
-        <p>{recoveryCodeEnrollmentManager.screen.texts.description}</p>
+        <p>{recoveryCodeEnrollmentManager.screen.texts?.description ?? 'Copy or write down this recovery code and store it somewhere safe. You can use it to log in if you lose access to your authenticator app.'}</p>
         <div className="mt-4 space-y-2"></div>
         <p className="mb-6 text-center font-mono text-lg bg-gray-100 p-3 rounded">
           {recoveryCodeEnrollmentManager.screen?.data?.textCode ??
@@ -35,7 +35,7 @@ export const RecoveryCodeEnrollmentView: React.FC<
           onClick={recoveryCodeEnrollmentManager.continue({isCodeCopied: true})}
           className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
         >
-          I have saved the code
+          {recoveryCodeEnrollmentManager.screen.texts?.buttonText ?? 'I have saved the code'}
         </button>
       </div>
     </ScreenLayout>

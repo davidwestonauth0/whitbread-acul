@@ -17,7 +17,7 @@ interface ScreenLayoutProps {
 
 export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
   children,
-  showBack = true,
+  showBack = false,
   backUrl,
 }) => {
   const brand = useBrand();

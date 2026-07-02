@@ -32,7 +32,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
       <h1 className="text-2xl font-bold text-gray-900 mb-1">
         {loginIdManager.screen.texts.title}
       </h1>
-      <p className="text-gray-600 mb-6">Existing customers</p>
+      <p className="text-gray-600 mb-6">{loginIdManager.screen.texts?.description ?? 'Existing customers'}</p>
 
       <ErrorMessageNew title="Trouble logging in?" errors={loginIdManager.transaction.errors} />
 
@@ -40,7 +40,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
 
       <div className="relative flex items-center my-6">
         <div className="flex-1 border-t border-gray-200" />
-        <span className="px-3 text-sm text-gray-400 bg-white">New customers</span>
+        <span className="px-3 text-sm text-gray-400 bg-white">{loginIdManager.screen.texts?.newCustomersSeparatorText ?? 'New customers'}</span>
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
@@ -54,7 +54,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ loginIdManager }) => {
         <div className="mt-6">
           <div className="relative flex items-center my-4">
             <div className="flex-1 border-t border-gray-300" />
-            <span className="px-3 text-sm text-gray-500 bg-white">Or continue with</span>
+            <span className="px-3 text-sm text-gray-500 bg-white">{loginIdManager.screen.texts?.separatorText ?? 'Or continue with'}</span>
             <div className="flex-1 border-t border-gray-300" />
           </div>
           <div className="space-y-2">

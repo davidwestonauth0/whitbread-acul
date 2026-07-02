@@ -50,7 +50,7 @@ export const WebAuthnPlatformEnrollmentView: React.FC<WebAuthnPlatformEnrollment
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {webauthnPlatformEnrollmentManager.screen.texts.title}
+        {webauthnPlatformEnrollmentManager.screen.texts?.title ?? 'Set up Passkey'}
       </h2>
       <p>
         {texts.description ?? 'Secure your account by adding a passkey. This lets you sign in with your device\'s screen lock, like fingerprint or face ID.'}

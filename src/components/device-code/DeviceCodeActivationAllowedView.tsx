@@ -13,7 +13,7 @@ export const DeviceCodeActivationAllowedView: React.FC<DeviceCodeActivationAllow
 
   return (
     <ScreenLayout showBack={false}>
-      <h2 className="text-3xl font-bold mb-6">Device Code Activation Allowed</h2>
+      <h2 className="text-3xl font-bold mb-6">{deviceCodeActivationAllowedManager.screen.texts?.title ?? 'Device Code Activation Allowed'}</h2>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={deviceCodeActivationAllowedManager.transaction.errors} />
       <div className="mt-4 space-y-2"></div>

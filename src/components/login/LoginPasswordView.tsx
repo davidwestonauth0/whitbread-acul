@@ -22,7 +22,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPassw
       <h1 className="text-2xl font-bold text-gray-900 mb-1">
         {loginPasswordManager.screen.texts.title}
       </h1>
-      <p className="text-gray-600 mb-6">Existing customers</p>
+      <p className="text-gray-600 mb-6">{loginPasswordManager.screen.texts?.description ?? 'Existing customers'}</p>
 
       <ErrorMessageNew title="Trouble logging in?" errors={loginPasswordManager.transaction.errors} />
 
@@ -30,13 +30,13 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPassw
 
       <div className="relative flex items-center my-6">
         <div className="flex-1 border-t border-gray-200" />
-        <span className="px-3 text-sm text-gray-400 bg-white">New customers</span>
+        <span className="px-3 text-sm text-gray-400 bg-white">{loginPasswordManager.screen.texts?.signupFooterText ?? 'New customers'}</span>
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
       <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
         <WhiteButton>
-          {loginPasswordManager.screen.texts.signupActionLinkText}
+          {loginPasswordManager.screen.texts?.signupActionLinkText ?? 'Sign up'}
         </WhiteButton>
       </a>
 

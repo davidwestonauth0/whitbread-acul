@@ -22,12 +22,12 @@ export const PushListView: React.FC<PushListViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {pushListManager.screen.texts.title}
+        {pushListManager.screen.texts?.title ?? 'Select a device'}
       </h2>
-      <p>{pushListManager.screen.texts.description}</p>
+      <p>{pushListManager.screen.texts?.description ?? ''}</p>
 
       <div className="mt-4 space-y-2"></div>
-      <ErrorMessageNew title="An error occurred" errors={pushListManager.transaction.errors} />
+      <ErrorMessageNew title={pushListManager.screen.texts?.errorTitle ?? 'An error occurred'} errors={pushListManager.transaction.errors} />
       <div className="mb-4">
         {pushListManager.user.enrolledDevices ? (
           <ul className="mb-4">
@@ -47,7 +47,7 @@ export const PushListView: React.FC<PushListViewProps> = ({
             ))}
           </ul>
         ) : (
-          <p>No phone numbers enrolled.</p>
+          <p>{pushListManager.screen.texts?.noDevicesText ?? 'No phone numbers enrolled.'}</p>
         )}
 
         <div className="mt-4 space-y-2"></div>
@@ -57,7 +57,7 @@ export const PushListView: React.FC<PushListViewProps> = ({
             className="text-nextBlack hover:underline"
             href="#"
           >
-            Back
+            {pushListManager.screen.texts?.backActionText ?? 'Back'}
           </a>
         </div>
       </div>

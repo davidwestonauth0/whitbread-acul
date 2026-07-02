@@ -25,9 +25,9 @@ export const RecoveryCodeChallengeView: React.FC<
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
+      <h2 className="text-3xl font-bold mb-6">{recoveryCodeChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <p>
-        Enter your recovery code.
+        {recoveryCodeChallengeManager.screen.texts?.description ?? 'Enter your recovery code.'}
       </p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={recoveryCodeChallengeManager.transaction.errors} />
@@ -37,7 +37,7 @@ export const RecoveryCodeChallengeView: React.FC<
             htmlFor="code"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Recovery Code
+            {recoveryCodeChallengeManager.screen.texts?.recoveryCodeLabel ?? 'Recovery Code'}
           </label>
           <input
             type="code"
@@ -53,7 +53,7 @@ export const RecoveryCodeChallengeView: React.FC<
           type="submit"
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {recoveryCodeChallengeManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
       </form>
 
@@ -64,7 +64,7 @@ export const RecoveryCodeChallengeView: React.FC<
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Try another method
+          {recoveryCodeChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </a>
       </div>
       <div className="border-t border-gray-300 my-4" />

@@ -39,7 +39,7 @@ export const WebAuthnRoamingChallengeView: React.FC<WebAuthnRoamingChallengeView
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {webauthnRoamingChallengeManager.screen.texts.title}
+        {webauthnRoamingChallengeManager.screen.texts?.title ?? 'Verify Your Identity'}
       </h2>
       <p>
         {texts.description ?? 'Please insert your security key and follow the browser prompts to continue.'}

@@ -56,7 +56,7 @@ const SMSCountryCodesView: React.FC = () => {
           htmlFor="code"
           className="block text-sm font-medium text-gray-700 mb-2"
         >
-          Select country code
+          {mfaCountryCodes.screen?.texts?.selectCountryText ?? 'Select country code'}
         </label>
         <PhoneInput
           country={code}
@@ -70,7 +70,7 @@ const SMSCountryCodesView: React.FC = () => {
         onClick={handleGoBack}
         className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
       >
-        Go Back
+        {mfaCountryCodes.screen?.texts?.goBackText ?? 'Go Back'}
       </button>
     </ScreenLayout>
   );

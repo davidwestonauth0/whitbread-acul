@@ -28,22 +28,22 @@ export const LoginEmailPasswordlessView: React.FC<
           onClose={() => setIsHelpOpen(false)}
           onResend={handleResendHelp}
         />
-            <h2 className="text-xl text-center font-bold mb-6">Sign In</h2>
+            <h2 className="text-xl text-center font-bold mb-6">{loginPasswordlessEmailManager.screen.texts?.title ?? 'Sign In'}</h2>
             <div className="w-full p-4 max-w-md bg-gray-100 mb-2">
 
               <p>
-                We’ve sent a one time passcode to <b>{loginPasswordlessEmailManager.screen.data.username}</b>.
+                {loginPasswordlessEmailManager.screen.texts?.codeSentText ?? "We've sent a one time passcode to"} <b>{loginPasswordlessEmailManager.screen.data.username}</b>.
                             <button
                               onClick={() => setIsHelpOpen(true)}
                               className="underline hover:text-black"
                             >
-                              Didn’t receive a code?
+                              {loginPasswordlessEmailManager.screen.texts?.noCodeText ?? "Didn't receive a code?"}
                             </button>
               </p>
               <div className="mt-4 space-y-2"></div>
               <p>
-                Please check your inbox and{" "}
-                <b>enter the code within 30 minutes.</b>
+                {loginPasswordlessEmailManager.screen.texts?.checkInboxText ?? 'Please check your inbox and'}{" "}
+                <b>{loginPasswordlessEmailManager.screen.texts?.enterCodeText ?? 'enter the code within 30 minutes.'}</b>
               </p>
             </div>
             <div className="mt-4 space-y-2"></div>

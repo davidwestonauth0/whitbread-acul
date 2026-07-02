@@ -41,7 +41,7 @@ export const WebAuthnRoamingEnrollmentView: React.FC<WebAuthnRoamingEnrollmentVi
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {webauthnRoamingEnrollmentManager.screen.texts.title}
+        {webauthnRoamingEnrollmentManager.screen.texts?.title ?? 'Enroll Security Key'}
       </h2>
       <p>
         {texts?.description ?? 'Enroll your security key to enhance your account security.'}

@@ -85,14 +85,14 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
+      <h2 className="text-3xl font-bold mb-6">{voiceChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <ErrorMessageNew title="An error occurred" errors={voiceChallengeManager.transaction.errors} />
       <p>
-         You will receive a voice call to the number{" "}
+         {voiceChallengeManager.screen.texts?.description ?? 'You will receive a voice call to the number'}{" "}
         <b>{voiceChallengeManager.screen.data.phoneNumber}</b>
       </p>
       <div className="mt-4 space-y-2"></div>
-      <p>Enter the OTP quoted on the voice call</p>
+      <p>{voiceChallengeManager.screen.texts?.enterOtpText ?? 'Enter the OTP quoted on the voice call'}</p>
       <div className="mt-4 space-y-2"></div>
       {voiceChallengeManager.user.enrolledPhoneNumbers &&
         voiceChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -103,7 +103,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
               className="text-nextBlack hover:underline"
               href="#"
             >
-              Use a different phone number
+              {voiceChallengeManager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
             </a>
           </div>
         )}
@@ -114,14 +114,14 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
             htmlFor="code"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            One time code
+            {voiceChallengeManager.screen.texts?.codeLabel ?? 'One time code'}
           </label>
           <input
             type="code"
             id="code"
             autoFocus
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter the code"
+            placeholder={voiceChallengeManager.screen.texts?.codePlaceholder ?? 'Enter the code'}
             required
             ref={codeRef}
           />
@@ -132,7 +132,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
             htmlFor="rememberDevice"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Remember this device for 30 days?
+            {voiceChallengeManager.screen.texts?.rememberDeviceText ?? 'Remember this device for 30 days?'}
           </label>
             <input
               id="rememberDevice"
@@ -149,7 +149,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {voiceChallengeManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
       </form>
       <div className="mt-4 space-y-2"></div>
@@ -160,7 +160,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Resend code
+          {voiceChallengeManager.screen.texts?.resendActionText ?? 'Resend code'}
         </a>
       </div>
       <div className="mt-4 space-y-2"></div>
@@ -173,7 +173,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
             className="text-nextBlack hover:underline"
             href="#"
           >
-            Send a text message instead
+            {voiceChallengeManager.screen.texts?.switchToSmsText ?? 'Send a text message instead'}
           </a>
         </div>
        )}
@@ -187,7 +187,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Try another method
+          {voiceChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </a>
       </div>
       <div className="border-t border-gray-300 my-4" />

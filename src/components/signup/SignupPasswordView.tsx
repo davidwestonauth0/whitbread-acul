@@ -13,12 +13,12 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({ signupPa
       {signupPasswordManager.screen.texts.title}
     </h1>
     <p className="text-sm text-gray-600 mb-6">
-      Already have an account?{" "}
+      {signupPasswordManager.screen.texts?.footerText ?? 'Already have an account?'}{" "}
       <a
         href={signupPasswordManager.screen.links.login}
         className="text-[#00798E] font-semibold hover:underline"
       >
-        Sign in
+        {signupPasswordManager.screen.texts?.loginActionLinkText ?? 'Sign in'}
       </a>
     </p>
 
@@ -29,7 +29,7 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({ signupPa
     )}
 
     <ErrorMessageNew
-      title="Could not create your account"
+      title={signupPasswordManager.screen.texts?.errorText ?? 'Could not create your account'}
       errors={signupPasswordManager.transaction.errors}
     />
 

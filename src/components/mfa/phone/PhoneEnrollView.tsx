@@ -49,9 +49,9 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {phoneEnrollManager.screen.texts.title}
+        {phoneEnrollManager.screen.texts?.title ?? 'Secure Your Account'}
       </h2>
-      <p>{phoneEnrollManager.screen.texts.description}</p>
+      <p>{phoneEnrollManager.screen.texts?.description ?? 'Add your phone number to enable two-factor authentication.'}</p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="Could not verify you" errors={phoneEnrollManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
@@ -60,7 +60,7 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
             htmlFor="countryCode"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Country Code
+            {phoneEnrollManager.screen.texts?.countryCodeLabel ?? 'Country Code'}
           </label>
           <PhoneInput
             country={code}
@@ -78,8 +78,8 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
             type="phone"
             id="phone"
             autoFocus
-            label="Phone Number"
-            placeholder="Enter your phone number"
+            label={phoneEnrollManager.screen.texts?.phoneLabel ?? 'Phone Number'}
+            placeholder={phoneEnrollManager.screen.texts?.phonePlaceholder ?? 'Enter your phone number'}
             required
             ref={phoneRef}
           />
@@ -87,16 +87,16 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
 
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            How do you want to receive the code?
+            {phoneEnrollManager.screen.texts?.selectDeliveryMethodText ?? 'How do you want to receive the code?'}
           </label>
           <div className="flex gap-4">
             <label className="flex items-center gap-1">
               <input type="radio" value="sms" ref={smsCheckRef} />
-              Text message
+              {phoneEnrollManager.screen.texts?.smsOptionText ?? 'Text message'}
             </label>
             <label className="flex items-center gap-1">
               <input type="radio" value="voice" ref={voiceCheckRef} />
-              Voice call
+              {phoneEnrollManager.screen.texts?.voiceOptionText ?? 'Voice call'}
             </label>
           </div>
         </div>
@@ -104,7 +104,7 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
         <GreenButton
           type="submit"
         >
-          Continue
+          {phoneEnrollManager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
       </form>
       <div className="mt-4 space-y-2"></div>
@@ -114,7 +114,7 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
           className="text-nextBlack text-sm font-bold text-left hover:underline"
           href="#"
         >
-          {phoneEnrollManager.screen.texts.pickAuthenticatorText}
+          {phoneEnrollManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
         </a>
       </div>
     </ScreenLayout>

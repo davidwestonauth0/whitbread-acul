@@ -45,7 +45,7 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
           htmlFor="qr"
           className="block text-sm font-medium text-gray-700 mb-2"
         >
-          Scan the QR Code
+          {pushEnrollQRManager.screen.texts?.scanQRCodeText ?? 'Scan the QR Code'}
         </label>
         {pushEnrollQRManager.screen.data.qrCode ? (
           <div className="">
@@ -56,7 +56,7 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
             />
           </div>
         ) : (
-          <p>Loading QR Code...</p>
+          <p>{pushEnrollQRManager.screen.texts?.loadingQRCodeText ?? 'Loading QR Code...'}</p>
         )}
       </div>
 

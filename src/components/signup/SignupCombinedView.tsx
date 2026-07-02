@@ -67,7 +67,7 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
         <div className="mt-6">
           <div className="relative flex items-center my-4">
             <div className="flex-1 border-t border-gray-300" />
-            <span className="px-3 text-sm text-gray-500 bg-white">Or continue with</span>
+            <span className="px-3 text-sm text-gray-500 bg-white">{manager.screen?.texts?.separatorText ?? 'Or continue with'}</span>
             <div className="flex-1 border-t border-gray-300" />
           </div>
           <div className="space-y-2">
@@ -86,9 +86,9 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
       )}
 
       <p className="mt-6 text-sm text-center text-gray-600">
-        Already have an account?{' '}
+        {manager.screen?.texts?.footerText ?? 'Already have an account?'}{' '}
         <a href={manager.screen?.links?.login} className="text-[#00798E] font-semibold hover:underline">
-          Sign in
+          {manager.screen?.texts?.loginActionLinkText ?? 'Sign in'}
         </a>
       </p>
     </ScreenLayout>

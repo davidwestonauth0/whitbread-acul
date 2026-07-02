@@ -54,15 +54,15 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {phoneChallengeManager.screen.texts.title}
+        {phoneChallengeManager.screen.texts?.title ?? 'Verify Your Identity'}
       </h2>
-      <p>{phoneChallengeManager.screen.texts.description} <b>{phoneChallengeManager.screen.data.phoneNumber}</b></p>
+      <p>{phoneChallengeManager.screen.texts?.description ?? 'Choose how to receive your verification code'} <b>{phoneChallengeManager.screen.data.phoneNumber}</b></p>
       {isLoading && (
         <div className="flex-grow flex items-center justify-center">
           <Loader />
         </div>
       )}
-      <ErrorMessageNew title="Could not verify you" errors={phoneChallengeManager.transaction.errors} />
+      <ErrorMessageNew title={phoneChallengeManager.screen.texts?.errorTitle ?? 'Could not verify you'} errors={phoneChallengeManager.transaction.errors} />
       <div className="mt-4 space-y-2"></div>
       {phoneChallengeManager.user.enrolledPhoneNumbers &&
         phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -73,7 +73,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               className="text-nextBlack hover:underline"
               href="#"
             >
-              Use a different phone number
+              {phoneChallengeManager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
             </a>
           </div>
         )}
@@ -83,7 +83,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
         onClick={() => handleContinue("voice")}
         disabled={isLoading}
       >
-        Receive code via a Voice call
+        {phoneChallengeManager.screen.texts?.voiceCallText ?? 'Receive code via a Voice call'}
       </GreenButton>
       <div className="mt-4 space-y-2"></div>
 
@@ -91,7 +91,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
         onClick={() => handleContinue("sms")}
         disabled={isLoading}
       >
-        Receive code via SMS
+        {phoneChallengeManager.screen.texts?.smsText ?? 'Receive code via SMS'}
       </GreenButton>
 
       <div className="mt-4 space-y-2"></div>
@@ -102,7 +102,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
           className="text-nextBlack text-sm font-bold text-left hover:underline"
           href="#"
         >
-          {phoneChallengeManager.screen.texts.pickAuthenticatorText}
+          {phoneChallengeManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
         </a>
       </div>
     </ScreenLayout>

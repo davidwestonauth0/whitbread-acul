@@ -19,7 +19,7 @@ export const LoginSmsPasswordlessView: React.FC<LoginSmsPasswordlessViewProps> =
   onResend
 }) => (
   <ScreenLayout>
-    <h2 className="text-3xl font-bold mb-6">Log in</h2>
+    <h2 className="text-3xl font-bold mb-6">{loginPasswordlessSmsManager.screen.texts?.title ?? 'Log in'}</h2>
 
     <LoginSmsPasswordlessForm
       onContinue={onContinue}
@@ -42,7 +42,7 @@ export const LoginSmsPasswordlessView: React.FC<LoginSmsPasswordlessViewProps> =
       <input type='hidden' name='connection' value='WithUsername'></input>
       <a className="text-nextBlack hover:underline">
       <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
-          Login with your password
+          {loginPasswordlessSmsManager.screen.texts?.switchToPasswordActionText ?? 'Login with your password'}
       </button>
       </a>
    </form>
@@ -54,6 +54,6 @@ export const LoginSmsPasswordlessView: React.FC<LoginSmsPasswordlessViewProps> =
       />
     )}
 
-    <ErrorMessageNew title="An error occurred" errors={loginPasswordlessSmsManager.transaction.errors} />
+    <ErrorMessageNew title={loginPasswordlessSmsManager.screen.texts?.errorTitle ?? 'An error occurred'} errors={loginPasswordlessSmsManager.transaction.errors} />
   </ScreenLayout>
 );

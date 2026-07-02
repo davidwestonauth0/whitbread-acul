@@ -20,7 +20,7 @@ export const VerifyPhoneView: React.FC<VerifyPhoneViewProps> = ({
   onBack
 }) => (
   <ScreenLayout>
-    <h2 className="text-3xl font-bold mb-6">Verify your phone number</h2>
+    <h2 className="text-3xl font-bold mb-6">{verifyPhoneManager.screen.texts?.title ?? 'Verify your phone number'}</h2>
 
     <VerifyPhoneForm
       onContinue={onContinue}

@@ -13,9 +13,9 @@ export const DeviceCodeActivationDeniedView: React.FC<DeviceCodeActivationDenied
 
   return (
     <ScreenLayout showBack={false}>
-      <h2 className="text-3xl font-bold mb-6">Device Activation Denied</h2>
+      <h2 className="text-3xl font-bold mb-6">{deviceCodeActivationDeniedManager.screen.texts?.title ?? 'Device Activation Denied'}</h2>
       <p>
-        We are not able to activate your device.
+        {deviceCodeActivationDeniedManager.screen.texts?.description ?? 'We are not able to activate your device.'}
       </p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={deviceCodeActivationDeniedManager.transaction.errors} />

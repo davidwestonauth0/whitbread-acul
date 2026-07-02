@@ -117,7 +117,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
           className="text-nextBlack text-sm font-bold text-left hover:underline"
           href="#"
         >
-          {emailChallengeManager.screen.texts.resendText} {emailChallengeManager.screen.texts.title.resendActionText}
+          {emailChallengeManager.screen.texts?.resendText ?? 'Resend code'}
         </a>
       </div>
       <div className="mt-4 space-y-2"></div>

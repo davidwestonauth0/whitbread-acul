@@ -21,9 +21,9 @@ export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {pushWelcomeManager.screen.texts.title}
+        {pushWelcomeManager.screen.texts?.title ?? 'Secure your account'}
       </h2>
-      <p>{pushWelcomeManager.screen.texts.description}</p>
+      <p>{pushWelcomeManager.screen.texts?.description ?? 'Set up push notifications to verify your identity.'}</p>
       <ErrorMessageNew title="An error occurred" errors={pushWelcomeManager.transaction.errors} />
       <div className="mt-4 space-y-2"></div>
       <button
@@ -31,7 +31,7 @@ export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
         className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
         onClick={() => handleContinue()}
       >
-        Continue
+        {pushWelcomeManager.screen.texts?.buttonText ?? 'Continue'}
       </button>
 
       <div className="mt-4 space-y-2"></div>
@@ -41,7 +41,7 @@ export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Try another method
+          {pushWelcomeManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
         </a>
       </div>
     </ScreenLayout>

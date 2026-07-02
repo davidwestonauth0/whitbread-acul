@@ -36,9 +36,9 @@ export const DeviceCodeConfirmationView: React.FC<DeviceCodeConfirmationViewProp
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Device Confirmation</h2>
+      <h2 className="text-3xl font-bold mb-6">{deviceCodeConfirmationManager.screen.texts?.title ?? 'Device Confirmation'}</h2>
       <p>
-        Please confirm this is the code displayed on your device.
+        {deviceCodeConfirmationManager.screen.texts?.description ?? 'Please confirm this is the code displayed on your device.'}
       </p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={deviceCodeConfirmationManager.transaction.errors} />
@@ -48,7 +48,7 @@ export const DeviceCodeConfirmationView: React.FC<DeviceCodeConfirmationViewProp
             htmlFor="code"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Secure code
+            {deviceCodeConfirmationManager.screen.texts?.secureCodeLabel ?? 'Secure code'}
           </label>
           <input
             type="code"
@@ -64,14 +64,14 @@ export const DeviceCodeConfirmationView: React.FC<DeviceCodeConfirmationViewProp
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {deviceCodeConfirmationManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
           <button
             onClick={handleCancel}
             disabled={isLoading}
             className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
           >
-            Continue
+            {deviceCodeConfirmationManager.screen.texts?.cancelActionText ?? 'Continue'}
           </button>
       </form>
       <div className="mt-4 space-y-2"></div>

@@ -20,9 +20,9 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {smsListManager.screen.texts.title}
+        {smsListManager.screen.texts?.title ?? 'Choose a phone number'}
       </h2>
-      <p>{smsListManager.screen.texts.description}</p>
+      <p>{smsListManager.screen.texts?.description ?? ''}</p>
 
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={smsListManager.transaction.errors} />
@@ -47,7 +47,7 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
             )}
           </ul>
         ) : (
-          <p>No phone numbers enrolled.</p>
+          <p>{smsListManager.screen.texts?.noEnrolledPhonesText ?? 'No phone numbers enrolled.'}</p>
         )}
 
         <div className="mt-4 space-y-2"></div>
@@ -57,7 +57,7 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
             className="text-nextBlack hover:underline"
             href="#"
           >
-            Back
+            {smsListManager.screen.texts?.backActionText ?? 'Back'}
           </a>
         </div>
       </div>

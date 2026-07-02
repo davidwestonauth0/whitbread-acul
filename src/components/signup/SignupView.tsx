@@ -36,7 +36,7 @@ export const SignupView: React.FC<SignupViewProps> = ({ signupIdManager }) => {
           <img src={logoUrl} alt={orgName ?? ""} className="h-10 w-auto mb-4" />
         )}
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          {isOrgInvite ? "You've been invited" : signupIdManager.screen.texts.title}
+          {isOrgInvite ? "You've been invited" : (signupIdManager.screen.texts?.title ?? 'Create your account')}
         </h1>
         {isOrgInvite ? (
           <>
@@ -51,7 +51,7 @@ export const SignupView: React.FC<SignupViewProps> = ({ signupIdManager }) => {
         ) : (
           <>
             <p className="text-gray-600 mb-6">
-              Create an account for free today and enjoy{" "}
+              {signupIdManager.screen.texts?.description ?? 'Create an account for free today and enjoy'}{" "}
               <button
                 type="button"
                 onClick={() => setIsBenefitsOpen(true)}
@@ -61,9 +61,9 @@ export const SignupView: React.FC<SignupViewProps> = ({ signupIdManager }) => {
               </button>
             </p>
             <p className="text-sm text-gray-600 mb-6">
-              Already have an account?{" "}
-              <a href={signupIdManager.screen.links.login} className="text-[#00798E] font-semibold hover:underline">
-                Sign in
+              {signupIdManager.screen.texts?.footerText ?? 'Already have an account?'}{" "}
+              <a href={signupIdManager.screen.links?.login} className="text-[#00798E] font-semibold hover:underline">
+                {signupIdManager.screen.texts?.loginActionLinkText ?? 'Sign in'}
               </a>
             </p>
           </>
@@ -77,7 +77,7 @@ export const SignupView: React.FC<SignupViewProps> = ({ signupIdManager }) => {
           <div className="mt-6">
             <div className="relative flex items-center my-4">
               <div className="flex-1 border-t border-gray-300" />
-              <span className="px-3 text-sm text-gray-500 bg-white">Or continue with</span>
+              <span className="px-3 text-sm text-gray-500 bg-white">{signupIdManager.screen.texts?.separatorText ?? 'Or continue with'}</span>
               <div className="flex-1 border-t border-gray-300" />
             </div>
             <div className="space-y-2">

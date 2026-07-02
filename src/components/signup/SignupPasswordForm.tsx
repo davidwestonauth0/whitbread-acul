@@ -69,7 +69,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
             id="password"
             value={password}
             autoComplete="new-password"
-            label="Password"
+            label={signupPasswordManager.screen.texts?.passwordPlaceholder ?? "Password"}
             onChange={e => setPassword(e.target.value)}
             autoFocus
             required
@@ -81,7 +81,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
             onClick={() => setIsPasswordVisible(!isPasswordVisible)}
             className="absolute top-0 right-0 h-[calc(100%-1rem)] flex items-center px-4 text-xs font-bold text-gray-600 border-l border-gray-300 bg-gray-50 rounded-r-md hover:bg-gray-100"
           >
-            {isPasswordVisible ? "HIDE" : "SHOW"}
+            {isPasswordVisible ? (signupPasswordManager.screen.texts?.hidePasswordText ?? "HIDE") : (signupPasswordManager.screen.texts?.showPasswordText ?? "SHOW")}
           </button>
         </div>
 
@@ -110,7 +110,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
               disabled={isLoading}
               className="h-4 w-4 rounded border-gray-300"
             />
-            Stay logged in on this device?
+            {signupPasswordManager.screen.texts?.rememberMeText ?? "Stay logged in on this device?"}
           </label>
         </div>
 

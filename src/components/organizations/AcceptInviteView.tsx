@@ -40,7 +40,7 @@ export const AcceptInviteView: React.FC<AcceptInviteViewProps> = ({
       )}
       <ErrorMessageNew title="Could not accept invitation" errors={acceptInviteManager.transaction.errors} />
       <GreenButton type="button" onClick={onContinue}>
-        Accept invitation
+        {acceptInviteManager.screen.texts?.buttonText ?? 'Accept invitation'}
       </GreenButton>
     </ScreenLayout>
   );

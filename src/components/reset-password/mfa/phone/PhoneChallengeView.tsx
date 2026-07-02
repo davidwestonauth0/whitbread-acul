@@ -57,14 +57,14 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
+      <h2 className="text-3xl font-bold mb-6">{phoneChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <ErrorMessageNew title="An error occurred" errors={phoneChallengeManager.transaction.errors} />
       <p>
-         You will receive a voice call or sms the number{" "}
+        {phoneChallengeManager.screen.texts?.description ?? 'You will receive a voice call or sms the number'}{" "}
         <b>{phoneChallengeManager.screen.data.phoneNumber}</b>
       </p>
       <div className="mt-4 space-y-2"></div>
-      <p>Enter the OTP quoted on the voice call</p>
+      <p>{phoneChallengeManager.screen.texts?.enterCodeText ?? 'Enter the OTP quoted on the voice call'}</p>
       <div className="mt-4 space-y-2"></div>
       {phoneChallengeManager.user.enrolledPhoneNumbers &&
         phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -75,7 +75,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               className="text-nextBlack hover:underline"
               href="#"
             >
-              Use a different phone number
+              {phoneChallengeManager.screen.texts?.pickPhoneLinkText ?? 'Use a different phone number'}
             </a>
           </div>
         )}
@@ -87,7 +87,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Receive code via a Voice call
+          {phoneChallengeManager.screen.texts?.voiceButtonText ?? 'Receive code via a Voice call'}
         </button>
         <div className="mt-4 space-y-2"></div>
 
@@ -96,7 +96,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
         disabled={isLoading}
         className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
       >
-        Receive code via a Voice call
+        {phoneChallengeManager.screen.texts?.smsButtonText ?? 'Receive code via SMS'}
       </button>
       <div className="mt-4 space-y-2"></div>
 
@@ -110,7 +110,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Try another method
+          {phoneChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </a>
       </div>
       <div className="border-t border-gray-300 my-4" />

@@ -23,8 +23,8 @@ export const LoginAndPasswordView: React.FC<LoginAndPasswordViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">{loginManager.screen.texts.title}</h2>
-      <p>{loginManager.screen.texts.description}</p>
+      <h2 className="text-3xl font-bold mb-6">{loginManager.screen.texts?.title ?? 'Sign in'}</h2>
+      <p>{loginManager.screen.texts?.description ?? ''}</p>
       <ErrorMessageNew title="An error occurred" errors={loginManager.transaction.errors} />
 
       <LoginAndPasswordForm
@@ -46,7 +46,7 @@ export const LoginAndPasswordView: React.FC<LoginAndPasswordViewProps> = ({
               </div>
               <div className="relative flex justify-center text-sm">
                 <span className="px-2 bg-white text-gray-500">
-                  {loginManager.screen.texts.separatorText}
+                  {loginManager.screen.texts?.separatorText ?? 'Or continue with'}
                 </span>
               </div>
             </div>

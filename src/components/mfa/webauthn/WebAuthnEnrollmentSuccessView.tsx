@@ -34,7 +34,7 @@ export const WebAuthnEnrollmentSuccessView: React.FC<WebAuthnEnrollmentSuccessVi
         {texts.title}
       </h2>
       <p>
-          `Your device "{screenData.nickname}" has been successfully added to your account.`
+          {webauthnEnrollmentSuccessManager.screen.texts?.description ?? `Your device "${screenData.nickname}" has been successfully added to your account.`}
       </p>
 
 
@@ -46,7 +46,7 @@ export const WebAuthnEnrollmentSuccessView: React.FC<WebAuthnEnrollmentSuccessVi
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {webauthnEnrollmentSuccessManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
       </form>
 

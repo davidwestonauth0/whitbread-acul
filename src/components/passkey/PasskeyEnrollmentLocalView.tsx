@@ -23,7 +23,7 @@ export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProp
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Enroll Passkey</h2>
+      <h2 className="text-3xl font-bold mb-6">{passkeyEnrollmentLocalManager.screen.texts?.title ?? 'Enroll Passkey'}</h2>
       <div className="mt-4 space-y-2"></div>
 
       <ErrorMessageNew
@@ -35,14 +35,14 @@ export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProp
           onClick={handleContinue}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {passkeyEnrollmentLocalManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
         <div className="mb-4">
           <label
             htmlFor="doNotShowAgain"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Do not prompt for for this device
+            {passkeyEnrollmentLocalManager.screen.texts?.doNotShowAgainText ?? 'Do not prompt for for this device'}
           </label>
           <input
             id="doNotShowAgain"
@@ -56,7 +56,7 @@ export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProp
           onClick={handleAbort}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Cancel
+          {passkeyEnrollmentLocalManager.screen.texts?.cancelActionText ?? 'Cancel'}
         </button>
       </form>
 

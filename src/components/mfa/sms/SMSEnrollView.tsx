@@ -41,9 +41,9 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {smsEnrollManager.screen.texts.title}
+        {smsEnrollManager.screen.texts?.title ?? 'Set Up SMS Authentication'}
       </h2>
-      <p>{smsEnrollManager.screen.texts.description}</p>
+      <p>{smsEnrollManager.screen.texts?.description ?? 'Enter your phone number to receive a verification code.'}</p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="Could not verify you" errors={smsEnrollManager.transaction.errors} />
 
@@ -80,7 +80,7 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
         <GreenButton
           type="submit"
         >
-          Continue
+          {smsEnrollManager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
       </form>
       <div className="mt-4 space-y-2"></div>
@@ -90,7 +90,7 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
           className="text-nextBlack text-sm font-bold text-left hover:underline"
           href="#"
         >
-          {smsEnrollManager.screen.texts.pickAuthenticatorText}
+          {smsEnrollManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
         </a>
       </div>
     </ScreenLayout>

@@ -39,7 +39,7 @@ export const WebAuthnPlatformChallengeView: React.FC<WebAuthnPlatformChallengeVi
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {webauthnPlatformChallengeManager.screen.texts.title}
+        {texts.title ?? 'Verify Your Identity'}
       </h2>
       <p>
         {texts.description ?? 'Please use your device\'s screen lock (fingerprint, face, PIN) or a connected security key to continue.'}

@@ -33,10 +33,10 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        How would you like to login?
+        {orgPickerManager.screen.texts?.title ?? 'How would you like to login?'}
       </h2>
       <ErrorMessageNew title="Can't login you in" errors={orgPickerManager.transaction.errors} />
-      <p>Select the business account to login with</p>
+      <p>{orgPickerManager.screen.texts?.description ?? 'Select the business account to login with'}</p>
       <div className="mt-4 space-y-2"></div>
       <div className="space-y-4">
         {orgPickerManager.user.organizations?.map((org: any) => {
@@ -58,14 +58,14 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
         </div>
         <div className="relative flex justify-center text-sm">
           <span className="px-2 bg-white text-gray-500">
-            Or
+            {orgPickerManager.screen.texts?.separatorText ?? 'Or'}
           </span>
         </div>
       </div>
 
       <div className="mt-4 space-y-2">
         <WhiteButton onClick={handleSkip}>
-          Continue with Personal Account
+          {orgPickerManager.screen.texts?.skipActionText ?? 'Continue with Personal Account'}
         </WhiteButton>
       </div>
       <div className="mt-4 space-y-2"></div>

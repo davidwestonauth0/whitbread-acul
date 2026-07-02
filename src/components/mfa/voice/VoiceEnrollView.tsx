@@ -35,9 +35,9 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-xl text-center font-bold mb-6">
-        {voiceEnrollManager.screen.texts.title}
+        {voiceEnrollManager.screen.texts?.title ?? 'Enroll Voice'}
       </h2>
-      <p>{voiceEnrollManager.screen.texts.description}</p>
+      <p>{voiceEnrollManager.screen.texts?.description ?? 'Enter your phone number to enroll voice authentication.'}</p>
       <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={voiceEnrollManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
@@ -46,7 +46,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
             htmlFor="countryCode"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Country Code
+            {voiceEnrollManager.screen.texts?.countryCodeLabel ?? 'Country Code'}
           </label>
           <PhoneInput
             country={code}
@@ -64,7 +64,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
             htmlFor="phone"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Phone Number
+            {voiceEnrollManager.screen.texts?.phoneNumberLabel ?? 'Phone Number'}
           </label>
           <input
             type="phone"
@@ -80,7 +80,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
           type="submit"
           className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
         >
-          {voiceEnrollManager.screen.texts.buttonText}
+          {voiceEnrollManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
       </form>
       <div className="mt-4 space-y-2"></div>
@@ -90,7 +90,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          {voiceEnrollManager.screen.texts.pickAuthenticatorText}
+          {voiceEnrollManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
         </a>
       </div>
     </ScreenLayout>

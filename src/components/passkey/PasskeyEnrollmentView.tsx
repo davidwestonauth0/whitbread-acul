@@ -24,7 +24,7 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
     <ScreenLayout>
       {/* 1. Instruction Text */}
       <p className="block font-bold mb-6 text-[0.95rem] text-[#484848]">
-        Create a Passkey to make it even easier to login next time
+        {passkeyEnrollmentManager.screen.texts?.description ?? 'Create a Passkey to make it even easier to login next time'}
       </p>
 
       <PasskeyGuide />
@@ -37,11 +37,11 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
       )}
       <div className="mt-4 space-y-2"></div>
       <GreenButton onClick={handleContinue}>
-        Enrol Passkey
+        {passkeyEnrollmentManager.screen.texts?.buttonText ?? 'Enrol Passkey'}
       </GreenButton>
       <div className="mt-4 space-y-2"></div>
       <WhiteButton onClick={handleAbort}>
-        Skip
+        {passkeyEnrollmentManager.screen.texts?.skipText ?? 'Skip'}
       </WhiteButton>
     </ScreenLayout>
   );

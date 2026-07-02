@@ -88,10 +88,10 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
+      <h2 className="text-3xl font-bold mb-6">{smsChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <ErrorMessageNew title="An error occurred" errors={smsChallengeManager.transaction.errors} />
       <p>
-        We have sent a one time code to the number{" "}
+        {smsChallengeManager.screen.texts?.description ?? 'We have sent a one time code to the number'}{" "}
         <b>{smsChallengeManager.screen.data.phoneNumber}</b>
       </p>
       <div className="mt-4 space-y-2"></div>
@@ -104,7 +104,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
               className="text-nextBlack hover:underline"
               href="#"
             >
-              Use a different phone number
+              {smsChallengeManager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
             </a>
           </div>
         )}
@@ -115,14 +115,14 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
             htmlFor="code"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            One time code
+            {smsChallengeManager.screen.texts?.codeLabel ?? 'One time code'}
           </label>
           <input
             type="code"
             id="code"
             autoFocus
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter the code"
+            placeholder={smsChallengeManager.screen.texts?.codePlaceholder ?? 'Enter the code'}
             required
             ref={codeRef}
           />
@@ -133,7 +133,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
             htmlFor="rememberDevice"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Remember this device for 30 days?
+            {smsChallengeManager.screen.texts?.rememberDeviceText ?? 'Remember this device for 30 days?'}
           </label>
             <input
               id="rememberDevice"
@@ -150,7 +150,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           disabled={isLoading}
           className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
-          Continue
+          {smsChallengeManager.screen.texts?.buttonText ?? 'Continue'}
         </button>
       </form>
       <div className="mt-4 space-y-2"></div>
@@ -161,7 +161,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Resend code
+          {smsChallengeManager.screen.texts?.resendActionText ?? 'Resend code'}
         </a>
       </div>
       <div className="mt-4 space-y-2"></div>
@@ -174,7 +174,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
             className="text-nextBlack hover:underline"
             href="#"
           >
-            Get a call instead
+            {smsChallengeManager.screen.texts?.voiceActionText ?? 'Get a call instead'}
           </a>
         </div>
        )}
@@ -188,7 +188,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           className="text-nextBlack hover:underline"
           href="#"
         >
-          Try another method
+          {smsChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </a>
       </div>
       <div className="border-t border-gray-300 my-4" />

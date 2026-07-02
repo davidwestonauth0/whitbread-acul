@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { FloatLabelInput } from "../../FloatLabelInput";
-import { GreenButton } from "../../GreenButton";
+import { FloatLabelInput } from "../FloatLabelInput";
+import GreenButton from "../GreenButton";
 
 type LoginSmsPasswordlessFormProps = {
   onContinue: (username: string, otp: string, captcha: string) => void;
@@ -40,6 +40,7 @@ export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> =
           type="phone"
           id="phone"
           label="Enter your phone"
+          defaultValue={username}
           ref={usernameRef}
           required
           readOnly

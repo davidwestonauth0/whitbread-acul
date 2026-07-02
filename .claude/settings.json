@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i '' 's|import { GreenButton } from \"../GreenButton\"|import GreenButton from \"../GreenButton\"|' /Users/david.weston/Documents/whitbread-acul/src/components/login/LoginAndPasswordForm.tsx)",
+      "Bash(sed -i '' 's|import { FloatLabelInput } from \"../../FloatLabelInput\"|import { FloatLabelInput } from \"../FloatLabelInput\"|' /Users/david.weston/Documents/whitbread-acul/src/components/login/LoginAndPasswordForm.tsx)",
+      "Bash(sed -i '' 's|import { FloatLabelInput } from \"../../FloatLabelInput\"|import { FloatLabelInput } from \"../FloatLabelInput\"|; *)",
+      "Bash(sed -i '' 's|import { GreenButton } from \"../GreenButton\"|import GreenButton from \"../GreenButton\"|' /Users/david.weston/Documents/whitbread-acul/src/components/verify-email/VerifyEmailForm.tsx /Users/david.weston/Documents/whitbread-acul/src/components/verify-phone/VerifyPhoneForm.tsx)"
+    ]
+  }
+}

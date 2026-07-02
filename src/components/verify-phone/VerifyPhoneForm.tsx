@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { GreenButton } from '../GreenButton';
+import GreenButton from '../GreenButton';
 import { FloatLabelInput } from '../FloatLabelInput';
 
 type VerifyPhoneFormProps = {

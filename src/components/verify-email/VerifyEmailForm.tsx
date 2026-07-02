@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import OtpInput from "react-otp-input";
 import Loader from "../Loader";
-import { GreenButton } from "../GreenButton";
+import GreenButton from "../GreenButton";
 
 type VerifyEmailFormProps = {
   verifyEmailManager: any;

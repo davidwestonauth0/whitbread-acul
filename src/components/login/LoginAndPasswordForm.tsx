@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import AuthChallenge from "../AuthChallenge";
-import { GreenButton } from "../GreenButton";
-import { FloatLabelInput } from "../../FloatLabelInput";
+import GreenButton from "../GreenButton";
+import { FloatLabelInput } from "../FloatLabelInput";
 
 type LoginAndPasswordFormProps = {
   loginManager: any; // Replace 'any' with proper type from your auth0-acul-js library

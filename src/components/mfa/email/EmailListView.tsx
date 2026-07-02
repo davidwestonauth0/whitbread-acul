@@ -1,7 +1,7 @@
-// components/LoginView.tsx
 import React from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
+import GreenButton from "../../GreenButton";
 
 type EmailListViewProps = {
   emailListManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -20,12 +20,11 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {emailListManager.screen.texts?.title ?? 'Verify Your Identity'}
       </h2>
-      {emailListManager.screen.texts?.description ?? ''}
+      <p className="text-gray-600 mb-6">{emailListManager.screen.texts?.description ?? ''}</p>
 
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={emailListManager.transaction.errors} />
       <div className="mb-4">
         {emailListManager.user.enrolledPhoneNumbers ? (
@@ -33,14 +32,13 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
             {emailListManager.user.enrolledPhoneNumbers?.map(
               (email: string, index: number) => (
                 <li key={index} className="py-2">
-                  <button
+                  <GreenButton
                     onClick={() =>
                       emailListManager.selectMfaEmail({ index })
                     }
-                    className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                   >
                     {email}
-                  </button>
+                  </GreenButton>
                 </li>
               )
             )}
@@ -49,15 +47,14 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
           <p>{emailListManager.screen.texts?.noEmailsEnrolledText ?? 'No emails enrolled.'}</p>
         )}
 
-        <div className="mt-4 space-y-2"></div>
         <div className="text-center">
-          <a
+          <button
+            type="button"
             onClick={handleBackAction}
-            className="text-nextBlack hover:underline"
-            href="#"
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
           >
             {emailListManager.screen.texts?.backActionText ?? 'Back'}
-          </a>
+          </button>
         </div>
       </div>
     </ScreenLayout>

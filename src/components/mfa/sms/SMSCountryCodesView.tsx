@@ -2,6 +2,7 @@ import React from "react";
 import MfaCountryCodes from "@auth0/auth0-acul-js/mfa-country-codes";
 import PhoneInput from "react-country-phone-input";
 import { ScreenLayout } from "../../ScreenLayout";
+import WhiteButton from "../../WhiteButton";
 import "react-country-phone-input/lib/style.css";
 
 const SMSCountryCodesView: React.FC = () => {
@@ -47,10 +48,9 @@ const SMSCountryCodesView: React.FC = () => {
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {mfaCountryCodes.screen?.texts?.title}
       </h2>
-      <div className="mt-4 space-y-2"></div>
       <div className="mb-4">
         <label
           htmlFor="code"
@@ -66,12 +66,9 @@ const SMSCountryCodesView: React.FC = () => {
           onChange={handleCountrySelect}
         />
       </div>
-      <button
-        onClick={handleGoBack}
-        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-      >
+      <WhiteButton onClick={handleGoBack}>
         {mfaCountryCodes.screen?.texts?.goBackText ?? 'Go Back'}
-      </button>
+      </WhiteButton>
     </ScreenLayout>
   );
 };

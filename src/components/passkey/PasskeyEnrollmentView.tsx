@@ -35,11 +35,9 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
           errors={passkeyEnrollmentManager.transaction.errors}
         />
       )}
-      <div className="mt-4 space-y-2"></div>
       <GreenButton onClick={handleContinue}>
         {passkeyEnrollmentManager.screen.texts?.buttonText ?? 'Enrol Passkey'}
       </GreenButton>
-      <div className="mt-4 space-y-2"></div>
       <WhiteButton onClick={handleAbort}>
         {passkeyEnrollmentManager.screen.texts?.skipText ?? 'Skip'}
       </WhiteButton>

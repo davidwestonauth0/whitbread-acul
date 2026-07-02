@@ -1,7 +1,7 @@
-// components/LoginView.tsx
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ErrorMessageNew } from "../../../ErrorMessageNew";
 import { ScreenLayout } from "../../../ScreenLayout";
+import GreenButton from "../../../GreenButton";
 
 type PushChallengeViewProps = {
   pushChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -88,7 +88,6 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
       <div className="flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500" />
       </div>
-      <div className="mt-4 space-y-2"></div>
       <p className="text-center text-sm text-gray-500">
         {pushChallengeManager.screen.texts?.approveRequestText ?? 'Approve the request in the Pulse App'}
       </p>
@@ -111,39 +110,31 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         </div>
       )}
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleResend}
-          className="text-nextBlack hover:underline"
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {pushChallengeManager.screen.texts?.resendActionText ?? 'Resend Notification'}
-        </a>
+        </button>
       </div>
-      <div className="mt-4 space-y-2"></div>
 
-      <button
-        onClick={handleEnterCodeManually}
-        disabled={isLoading}
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-      >
+      <GreenButton onClick={handleEnterCodeManually} disabled={isLoading}>
         {pushChallengeManager.screen.texts?.buttonText ?? 'Enter code instead'}
-      </button>
+      </GreenButton>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack hover:underline"
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {pushChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
-        </a>
+        </button>
       </div>
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

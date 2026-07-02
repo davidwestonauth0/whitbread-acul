@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useEffect, useRef, useCallback } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
@@ -34,11 +33,10 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {pushEnrollQRManager.screen.texts.title}
       </h2>
-      <p>{pushEnrollQRManager.screen.texts.description}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{pushEnrollQRManager.screen.texts.description}</p>
       <ErrorMessageNew title="An error occurred" errors={pushEnrollQRManager.transaction.errors} />
       <div className="mb-4">
         <label
@@ -64,15 +62,14 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
           <input type="hidden" name="state" value={pushEnrollQRManager.transaction.state} />
       </form>
 
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {pushEnrollQRManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

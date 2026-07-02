@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
@@ -90,26 +89,24 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {smsChallengeManager.screen.texts.title}
       </h2>
       <ErrorMessageNew title="Could not verify you" errors={smsChallengeManager.transaction.errors} />
-      <p>{smsChallengeManager.screen.texts.description} <b>{smsChallengeManager.screen.data.phoneNumber}</b></p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{smsChallengeManager.screen.texts.description} <b>{smsChallengeManager.screen.data.phoneNumber}</b></p>
       {smsChallengeManager.user.enrolledPhoneNumbers &&
         smsChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
           <div>
-            <a
+            <button
+              type="button"
               onClick={handlePickPhone}
-              style={isLoading ? { pointerEvents: "none" } : {}}
-              className="text-nextBlack hover:underline"
-              href="#"
+              disabled={isLoading}
+              className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
             >
               {smsChallengeManager.screen.texts.editText}
-            </a>
+            </button>
           </div>
         )}
-      <div className="mt-4 space-y-2"></div>
         {isLoading && (
           <div className="flex-grow flex items-center justify-center">
             <Loader />
@@ -117,29 +114,30 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
         )}
       <form onSubmit={handleSubmit}>
           <p>{smsChallengeManager.screen.texts.placeholder}</p>
-            <div className="mt-4 space-y-2"></div>
             <div>
-              <a
+              <button
+                type="button"
                 onClick={handleResendCode}
-                style={isLoading ? { pointerEvents: "none" } : {}}
-                className="text-nextBlack text-sm font-bold text-left hover:underline"
-                href="#"
+                disabled={isLoading}
+                className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
               >
                 {smsChallengeManager.screen.texts.resendText} {smsChallengeManager.screen.texts.resendActionText}
-              </a>
+              </button>
             </div>
-            <div className="mt-4 space-y-2"></div>
           <div className="mb-4">
             <OtpInput
               value={otp}
-              inputStyle="inputStyle"
-              inputType="number"
               onChange={setOtp}
               numInputs={6}
-              renderSeparator={<span></span>}
-              renderInput={(props) => <input {...props} />}
+              inputType="number"
+              renderInput={(props) => (
+                <input
+                  {...props}
+                  className="!w-12 h-12 text-center border border-gray-300 rounded-lg text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:border-[var(--brand-primary)]"
+                />
+              )}
+              containerStyle={{ display: "flex", gap: "12px" }}
             />
-            <div className="mt-4 space-y-2"></div>
           </div>
 
         {smsChallengeManager.screen.data.showRememberDevice && (
@@ -161,39 +159,36 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           </div>
         )}
 
-        <div className="mt-4 space-y-2"></div>
         <GreenButton
           type="submit"
-          disabled={isLoading}
+          disabled={isLoading || otp.length < 6}
         >
           {smsChallengeManager.screen.texts.buttonText}
         </GreenButton>
       </form>
 
-      <div className="mt-4 space-y-2"></div>
       {smsChallengeManager.screen.data.showLinkVoice && (
         <div>
-          <a
+          <button
+            type="button"
             onClick={handleSwitchToVoice}
-            style={isLoading ? { pointerEvents: "none" } : {}}
-            className="text-nextBlack text-sm font-bold text-left hover:underline"
-            href="#"
+            disabled={isLoading}
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
           >
             {smsChallengeManager.screen.texts?.getACallText ?? 'Get a voice call instead'}
-          </a>
+          </button>
         </div>
       )}
 
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {smsChallengeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

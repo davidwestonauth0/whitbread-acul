@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import Loader from "../../Loader";
@@ -44,11 +43,10 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {otpChallengeManager.screen.texts.title}
       </h2>
-      <p>{otpChallengeManager.screen.texts.description}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{otpChallengeManager.screen.texts.description}</p>
       {isLoading && (
         <div className="flex-grow flex items-center justify-center">
           <Loader />
@@ -92,16 +90,15 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
           {otpChallengeManager.screen.texts.buttonText}
         </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {otpChallengeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

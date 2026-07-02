@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React from 'react';
 import { VerifyPhoneForm } from './VerifyPhoneForm';
 // import { PasskeyButton } from './PasskeyButton';
@@ -27,8 +26,6 @@ export const VerifyPhoneView: React.FC<VerifyPhoneViewProps> = ({
       onBack={onBack}
       onResend={onResend}
     />
-
-    <div className="border-t border-gray-300 my-4" />
 
     <ErrorMessageNew title="An error occurred" errors={verifyPhoneManager.transaction.errors} />
   </ScreenLayout>

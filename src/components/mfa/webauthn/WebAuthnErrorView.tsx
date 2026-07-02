@@ -1,6 +1,6 @@
-// components/LoginView.tsx
 import React, { useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
+import GreenButton from "../../GreenButton";
 import { ScreenLayout } from "../../ScreenLayout";
 
 type WebAuthnErrorViewProps = {
@@ -55,13 +55,12 @@ export const WebAuthnErrorView: React.FC<WebAuthnErrorViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {webauthnErrorManager.screen.texts?.title ?? 'Error'}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
         {webauthnErrorManager.screen.texts.description ?? 'There was an issue with your security key or built-in authenticator.'}
       </p>
-      <div className="mt-4 space-y-2"></div>
       {webauthnErrorManager.screen.data && (
         <div className="bg-red-50 p-3 rounded-md border border-red-200 text-sm text-red-700">
           <p><strong>Error Type:</strong> {webauthnErrorManager.screen.data.errorType}</p>
@@ -69,53 +68,44 @@ export const WebAuthnErrorView: React.FC<WebAuthnErrorViewProps> = ({
         </div>
       )}
 
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={webauthnErrorManager.transaction.errors} />
       <form onSubmit={handleTryAgain}>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {webauthnErrorManager.screen.texts.tryAgainButtonText ?? 'Try Again'}
-        </button>
+        </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {webauthnErrorManager.screen.texts.tryAnotherMethodButtonText ?? 'Try Another Method'}
-        </a>
+        </button>
       </div>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleUsePassword}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {webauthnErrorManager.screen.texts.usePasswordButtonText ?? 'Use Password Instead'}
-        </a>
+        </button>
       </div>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleNoThanks}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {webauthnErrorManager.screen.texts.noThanksButtonText ?? 'No Thanks / Decline'}
-        </a>
+        </button>
       </div>
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

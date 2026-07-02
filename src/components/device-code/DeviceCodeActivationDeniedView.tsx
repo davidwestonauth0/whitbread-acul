@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React from "react";
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { ScreenLayout } from "../ScreenLayout";
@@ -13,15 +12,11 @@ export const DeviceCodeActivationDeniedView: React.FC<DeviceCodeActivationDenied
 
   return (
     <ScreenLayout showBack={false}>
-      <h2 className="text-3xl font-bold mb-6">{deviceCodeActivationDeniedManager.screen.texts?.title ?? 'Device Activation Denied'}</h2>
-      <p>
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">{deviceCodeActivationDeniedManager.screen.texts?.title ?? 'Device Activation Denied'}</h2>
+      <p className="text-gray-600 mb-6">
         {deviceCodeActivationDeniedManager.screen.texts?.description ?? 'We are not able to activate your device.'}
       </p>
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={deviceCodeActivationDeniedManager.transaction.errors} />
-      <div className="mt-4 space-y-2"></div>
-
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

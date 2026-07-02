@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
@@ -19,12 +18,11 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {smsListManager.screen.texts?.title ?? 'Choose a phone number'}
       </h2>
-      <p>{smsListManager.screen.texts?.description ?? ''}</p>
+      <p className="text-gray-600 mb-6">{smsListManager.screen.texts?.description ?? ''}</p>
 
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={smsListManager.transaction.errors} />
       <div className="mb-4">
         {smsListManager.user.enrolledPhoneNumbers ? (
@@ -38,7 +36,7 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
                         index: item.id,
                       })
                     }
-                    className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                    className="bg-blue-500 text-white font-bold py-2 px-4 rounded"
                   >
                     {item.phoneNumber}
                   </button>
@@ -50,15 +48,14 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
           <p>{smsListManager.screen.texts?.noEnrolledPhonesText ?? 'No phone numbers enrolled.'}</p>
         )}
 
-        <div className="mt-4 space-y-2"></div>
         <div className="text-center">
-          <a
+          <button
+            type="button"
             onClick={handleBackAction}
-            className="text-nextBlack hover:underline"
-            href="#"
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
           >
             {smsListManager.screen.texts?.backActionText ?? 'Back'}
-          </a>
+          </button>
         </div>
       </div>
     </ScreenLayout>

@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { ScreenLayout } from "../ScreenLayout";
+import GreenButton from "../GreenButton";
 
 type PasskeyEnrollmentLocalViewProps = {
   passkeyEnrollmentLocalManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -24,19 +25,14 @@ export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProp
   return (
     <ScreenLayout>
       <h2 className="text-3xl font-bold mb-6">{passkeyEnrollmentLocalManager.screen.texts?.title ?? 'Enroll Passkey'}</h2>
-      <div className="mt-4 space-y-2"></div>
-
       <ErrorMessageNew
         title="An error occurred"
         errors={passkeyEnrollmentLocalManager.transaction.errors}
       />
       <form>
-        <button
-          onClick={handleContinue}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton onClick={handleContinue}>
           {passkeyEnrollmentLocalManager.screen.texts?.buttonText ?? 'Continue'}
-        </button>
+        </GreenButton>
         <div className="mb-4">
           <label
             htmlFor="doNotShowAgain"
@@ -52,15 +48,11 @@ export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProp
             className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
           />
         </div>
-        <button
-          onClick={handleAbort}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton onClick={handleAbort}>
           {passkeyEnrollmentLocalManager.screen.texts?.cancelActionText ?? 'Cancel'}
-        </button>
+        </GreenButton>
       </form>
 
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

@@ -1,6 +1,6 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
+import GreenButton from "../../GreenButton";
 import Loader from "../../Loader";
 import { ScreenLayout } from "../../ScreenLayout";
 
@@ -28,11 +28,10 @@ export const RecoveryCodeChallengeView: React.FC<
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {recoveryCodeChallengeManager.screen.texts.title}
       </h2>
-      <p>{recoveryCodeChallengeManager.screen.texts.description}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{recoveryCodeChallengeManager.screen.texts.description}</p>
       <ErrorMessageNew
         title="An error occurred"
         errors={recoveryCodeChallengeManager.transaction.errors}
@@ -60,24 +59,20 @@ export const RecoveryCodeChallengeView: React.FC<
             ref={codeRef}
           />
         </div>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {recoveryCodeChallengeManager.screen.texts.description}
-        </button>
+        </GreenButton>
       </form>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {recoveryCodeChallengeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

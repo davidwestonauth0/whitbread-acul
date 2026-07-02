@@ -1,6 +1,6 @@
-// components/LoginView.tsx
 import React, { useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
+import GreenButton from "../../GreenButton";
 import { ScreenLayout } from "../../ScreenLayout";
 
 type WebAuthnEnrollmentSuccessViewProps = {
@@ -30,28 +30,19 @@ export const WebAuthnEnrollmentSuccessView: React.FC<WebAuthnEnrollmentSuccessVi
 
   return (
     <ScreenLayout showBack={false}>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {texts.title}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
           {webauthnEnrollmentSuccessManager.screen.texts?.description ?? `Your device "${screenData.nickname}" has been successfully added to your account.`}
       </p>
 
-
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={webauthnEnrollmentSuccessManager.transaction.errors} />
       <form onSubmit={handleContinue}>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {webauthnEnrollmentSuccessManager.screen.texts?.buttonText ?? 'Continue'}
-        </button>
+        </GreenButton>
       </form>
-
-
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

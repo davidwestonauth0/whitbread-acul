@@ -1,7 +1,8 @@
-// components/LoginView.tsx
 import React, { useState, ChangeEvent } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
+import GreenButton from "../../GreenButton";
+import { FloatLabelInput } from "../../FloatLabelInput";
 
 type WebAuthnChangeKeyNicknameViewProps = {
   webauthnChangeKeyNicknameManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -33,66 +34,43 @@ export const WebAuthnChangeKeyNicknameView: React.FC<WebAuthnChangeKeyNicknameVi
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {webauthnChangeKeyNicknameManager.screen.texts?.title ?? 'Change Key Nickname'}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
           {texts.description ?? `Update the nickname for your security key. The current nickname is "${currentNickname}".`}
       </p>
-      <div className="mt-4 space-y-2"></div>
-
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={webauthnChangeKeyNicknameManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
 
         <div className="mb-4">
-          <label
-            htmlFor="current-nickname"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {texts.currentNicknameLabel ?? 'Current Nickname'}
-          </label>
-          <input
-            id="current-nickname"
+          <FloatLabelInput
             type="text"
+            id="current-nickname"
+            label={texts.currentNicknameLabel ?? 'Current Nickname'}
             value={currentNickname}
-            disabled
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            readOnly
+            disabled={true}
           />
         </div>
 
         <div className="mb-4">
-          <label
-            htmlFor="code"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {texts.newNicknameLabel ?? 'New Nickname'}
-          </label>
-          <input
-            id="new-nickname"
-            name="nickname" // Important for form submission if not using JS for everything
+          <FloatLabelInput
             type="text"
+            id="new-nickname"
+            label={texts.newNicknameLabel ?? 'New Nickname'}
             value={newNickname}
             onChange={handleNicknameChange}
             autoFocus
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder={texts.newNicknamePlaceholder ?? 'Enter new nickname'}
             required
+            disabled={isLoading}
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {webauthnChangeKeyNicknameManager.screen.texts?.buttonText ?? 'Save Nickname'}
-        </button>
+        </GreenButton>
       </form>
-
-
-
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

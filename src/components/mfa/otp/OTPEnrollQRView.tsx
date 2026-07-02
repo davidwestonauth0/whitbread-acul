@@ -1,7 +1,8 @@
-// components/LoginView.tsx
 import React, { useRef } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
+import GreenButton from "../../GreenButton";
+import { FloatLabelInput } from "../../FloatLabelInput";
 
 type OTPEnrollQRViewProps = {
   otpEnrollQRManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -32,11 +33,10 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {otpEnrollQRManager.screen.texts.title}
       </h2>
-      <p>{otpEnrollQRManager.screen.texts.description}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{otpEnrollQRManager.screen.texts.description}</p>
       <ErrorMessageNew title="An error occurred" errors={otpEnrollQRManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -60,47 +60,37 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
 
           <div className="border-t border-gray-300 my-4" />
           <div className="text-center">
-            <a
+            <button
+              type="button"
               onClick={handleToggleView}
-              className="text-nextBlack hover:underline"
-              href="#"
+              className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
             >
               {otpEnrollQRManager.screen.texts?.troubleScanningText ?? 'Trouble Scanning'}
-            </a>
+            </button>
           </div>
         </div>
         <div className="mb-4">
-          <label
-            htmlFor="code"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {otpEnrollQRManager.screen.texts.placeholder}
-          </label>
-          <input
-            type="code"
+          <FloatLabelInput
+            type="text"
             id="code"
-            autoFocus
-            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-            required
+            label={otpEnrollQRManager.screen.texts.placeholder}
             ref={codeRef}
+            required
+            autoFocus
           />
         </div>
-        <button
-          type="submit"
-          className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-        >
+        <GreenButton type="submit">
           {otpEnrollQRManager.screen.texts.buttonText}
-        </button>
+        </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {otpEnrollQRManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

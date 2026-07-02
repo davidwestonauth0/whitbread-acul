@@ -1,9 +1,9 @@
-// components/LoginView.tsx
 import React, { useRef } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import PhoneInput from "react-country-phone-input";
 import "react-country-phone-input/lib/style.css";
 import { ScreenLayout } from "../../ScreenLayout";
+import GreenButton from "../../GreenButton";
 
 type VoiceEnrollViewProps = {
   voiceEnrollManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -34,11 +34,10 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {voiceEnrollManager.screen.texts?.title ?? 'Enroll Voice'}
       </h2>
-      <p>{voiceEnrollManager.screen.texts?.description ?? 'Enter your phone number to enroll voice authentication.'}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{voiceEnrollManager.screen.texts?.description ?? 'Enter your phone number to enroll voice authentication.'}</p>
       <ErrorMessageNew title="An error occurred" errors={voiceEnrollManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -76,22 +75,18 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
           />
         </div>
 
-        <button
-          type="submit"
-          className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-        >
+        <GreenButton type="submit">
           {voiceEnrollManager.screen.texts?.buttonText ?? 'Continue'}
-        </button>
+        </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack hover:underline"
-          href="#"
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {voiceEnrollManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

@@ -105,7 +105,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
         </div>
       )}
       <div className="mb-4">
-        <div className="mt-4 space-y-2"></div>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <FloatLabelInput
@@ -121,7 +120,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
           </div>
 
 
-          <div className="mt-4 space-y-2"></div>
           {loginIdManager.screen.isCaptchaAvailable && (
             <div className="mb-4">
               <AuthChallenge siteKey={loginIdManager.screen.captcha.siteKey} />

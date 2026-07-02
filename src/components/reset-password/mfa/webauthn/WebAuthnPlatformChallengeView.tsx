@@ -1,7 +1,7 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../../ErrorMessageNew";
 import { ScreenLayout } from "../../../ScreenLayout";
+import GreenButton from "../../../GreenButton";
 
 type WebAuthnPlatformChallengeViewProps = {
   webauthnPlatformChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -41,49 +41,42 @@ export const WebAuthnPlatformChallengeView: React.FC<WebAuthnPlatformChallengeVi
       <h2 className="text-3xl font-bold mb-6">
           {texts.title ?? 'Verify Your Identity'}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
         {texts.description ?? 'Please use your device\'s screen lock (fingerprint, face, PIN) or a connected security key to continue.'}
       </p>
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={webauthnPlatformChallengeManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         {webauthnPlatformChallengeManager.screen.data.showRememberDevice && (
         <div className="mb-4">
           <label
             htmlFor="rememberDevice"
-            className="block text-sm font-medium text-gray-700 mb-2"
+            className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"
           >
-            {texts.rememberMeText ?? 'Remember this device for 30 days?'}
-          </label>
             <input
               id="rememberDevice"
               name="rememberDevice"
               type="checkbox"
               ref={rememberDeviceRef}
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              className="h-4 w-4 rounded border-gray-300"
             />
+            {texts.rememberMeText ?? 'Remember this device for 30 days?'}
+          </label>
         </div>
         )}
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {(texts.buttonText ?? 'Verify with Device')}
-        </button>
+        </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {texts.pickAuthenticatorText ?? 'Try Another Method'}
-        </a>
+        </button>
       </div>
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

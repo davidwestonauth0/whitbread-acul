@@ -1,7 +1,7 @@
-// components/LoginView.tsx
 import React, { useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
+import GreenButton from "../../GreenButton";
 
 type WebAuthnPlatformEnrollmentViewProps = {
   webauthnPlatformEnrollmentManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -49,50 +49,44 @@ export const WebAuthnPlatformEnrollmentView: React.FC<WebAuthnPlatformEnrollment
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {webauthnPlatformEnrollmentManager.screen.texts?.title ?? 'Set up Passkey'}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
         {texts.description ?? 'Secure your account by adding a passkey. This lets you sign in with your device\'s screen lock, like fingerprint or face ID.'}
       </p>
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={webauthnPlatformEnrollmentManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
 
-        <button
+        <GreenButton
           type="submit"
           disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
           {(texts.buttonText ?? 'Enroll Passkey')}
-        </button>
+        </GreenButton>
       </form>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleSnoozeDevice}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {texts.snoozeEnrollmentButtonText ?? 'Remind Me Later'}
-        </a>
+        </button>
       </div>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleRefuseDevice}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {texts.refuseEnrollmentButtonText ?? 'Not on This Device'}
-        </a>
+        </button>
       </div>
-
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

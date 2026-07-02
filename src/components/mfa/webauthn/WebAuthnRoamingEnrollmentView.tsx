@@ -1,7 +1,7 @@
-// components/LoginView.tsx
 import React, { useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
+import GreenButton from "../../GreenButton";
 
 type WebAuthnRoamingEnrollmentViewProps = {
   webauthnRoamingEnrollmentManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -40,38 +40,29 @@ export const WebAuthnRoamingEnrollmentView: React.FC<WebAuthnRoamingEnrollmentVi
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {webauthnRoamingEnrollmentManager.screen.texts?.title ?? 'Enroll Security Key'}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
         {texts?.description ?? 'Enroll your security key to enhance your account security.'}
       </p>
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={webauthnRoamingEnrollmentManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
-
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {texts?.buttonText ?? 'Enroll Security Key'}
-        </button>
+        </GreenButton>
       </form>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {texts?.tryAnotherMethodText ?? 'Try Another Method'}
-        </a>
+        </button>
       </div>
-
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

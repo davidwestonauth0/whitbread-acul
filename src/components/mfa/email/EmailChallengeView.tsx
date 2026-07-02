@@ -1,6 +1,6 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
+import GreenButton from "../../GreenButton";
 import Loader from "../../Loader";
 import { ScreenLayout } from "../../ScreenLayout";
 
@@ -53,13 +53,12 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {emailChallengeManager.screen.texts.title}
       </h2>
-      <p>
+      <p className="text-gray-600 mb-6">
         {emailChallengeManager.screen.texts.description} <b>{emailChallengeManager.screen.data.email}</b>
       </p>
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={emailChallengeManager.transaction.errors} />
         {isLoading && (
           <div className="flex-grow flex items-center justify-center">
@@ -101,35 +100,29 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
             </label>
           </div>
         )}
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {emailChallengeManager.screen.texts.buttonText}
-        </button>
+        </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleResendCode}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {emailChallengeManager.screen.texts?.resendText ?? 'Resend code'}
-        </a>
+        </button>
       </div>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {emailChallengeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useRef } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import PhoneInput from "react-country-phone-input";
@@ -48,11 +47,10 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {phoneEnrollManager.screen.texts?.title ?? 'Secure Your Account'}
       </h2>
-      <p>{phoneEnrollManager.screen.texts?.description ?? 'Add your phone number to enable two-factor authentication.'}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{phoneEnrollManager.screen.texts?.description ?? 'Add your phone number to enable two-factor authentication.'}</p>
       <ErrorMessageNew title="Could not verify you" errors={phoneEnrollManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -107,15 +105,14 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
           {phoneEnrollManager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {phoneEnrollManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

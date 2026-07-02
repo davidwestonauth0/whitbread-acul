@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useRef } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import GreenButton from "../../GreenButton"; // Assuming you have this
@@ -26,11 +25,10 @@ export const OTPEnrollCodeView: React.FC<OTPEnrollCodeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {otpEnrollCodeManager.screen.texts.title}
       </h2>
-      <p>{otpEnrollCodeManager.screen.texts.description}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{otpEnrollCodeManager.screen.texts.description}</p>
       <ErrorMessageNew title="An error occurred" errors={otpEnrollCodeManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -50,15 +48,15 @@ export const OTPEnrollCodeView: React.FC<OTPEnrollCodeViewProps> = ({
           {otpEnrollCodeManager.screen.texts.buttonText}
         </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={false}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {otpEnrollCodeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
@@ -76,29 +75,26 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {pushChallengeManager.screen.texts.title}
       </h2>
-      <p className="mt-2 text-left text-sm text-gray-600">
+      <p className="text-gray-600 mb-6">
         {pushChallengeManager.screen.texts.description} <b>{deviceName}</b>
       </p>
 
       <ErrorMessageNew title="Check your mobile app" errors={pushChallengeManager.transaction.errors} />
-      <div className="mt-4 space-y-2"></div>
 
       <p>{pushChallengeManager.screen.texts.placeholder}</p>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleResend}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {pushChallengeManager.screen.texts.resendText} {pushChallengeManager.screen.texts.resendActionText}
-        </a>
+        </button>
       </div>
-      <div className="mt-4 space-y-2"></div>
 
       {isLoading && (
         <div className="flex-grow flex items-center justify-center">
@@ -108,11 +104,9 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
       <div className="flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500" />
       </div>
-      <div className="mt-4 space-y-2"></div>
       <p className="text-center text-sm text-gray-500">
         {pushChallengeManager.screen.texts?.approveRequestText ?? 'Approve the request in the App'}
       </p>
-      <div className="mt-4 space-y-2"></div>
 
       {showRememberDevice && (
         <div className="mb-4">
@@ -132,7 +126,6 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         </div>
       )}
 
-      <div className="mt-4 space-y-2"></div>
 
       <WhiteButton
         onClick={handleEnterCodeManually}
@@ -141,16 +134,15 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         {pushChallengeManager.screen.texts?.enterCodeInsteadText ?? 'Enter code instead'}
       </WhiteButton>
 
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-          className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {pushChallengeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

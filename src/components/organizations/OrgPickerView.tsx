@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useEffect } from "react";
 import GreenButton from '../GreenButton';
 import WhiteButton from '../WhiteButton';
@@ -32,12 +31,11 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {orgPickerManager.screen.texts?.title ?? 'How would you like to login?'}
       </h2>
       <ErrorMessageNew title="Can't login you in" errors={orgPickerManager.transaction.errors} />
-      <p>{orgPickerManager.screen.texts?.description ?? 'Select the business account to login with'}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{orgPickerManager.screen.texts?.description ?? 'Select the business account to login with'}</p>
       <div className="space-y-4">
         {orgPickerManager.user.organizations?.map((org: any) => {
           return (
@@ -51,7 +49,6 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
         })}
       </div>
 
-      <div className="mt-4 space-y-2"></div>
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
           <div className="w-full border-t border-gray-300" />
@@ -68,7 +65,6 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
           {orgPickerManager.screen.texts?.skipActionText ?? 'Continue with Personal Account'}
         </WhiteButton>
       </div>
-      <div className="mt-4 space-y-2"></div>
     </ScreenLayout>
   );
 };

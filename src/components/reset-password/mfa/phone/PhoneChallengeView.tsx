@@ -1,7 +1,7 @@
-// components/LoginView.tsx
 import React, { useState } from "react";
 import { ErrorMessageNew } from "../../../ErrorMessageNew";
 import { ScreenLayout } from "../../../ScreenLayout";
+import GreenButton from "../../../GreenButton";
 import { type ContinueOptions } from '@auth0/auth0-acul-js/mfa-phone-challenge';
 
 
@@ -59,61 +59,49 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
     <ScreenLayout>
       <h2 className="text-3xl font-bold mb-6">{phoneChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <ErrorMessageNew title="An error occurred" errors={phoneChallengeManager.transaction.errors} />
-      <p>
+      <p className="text-gray-600 mb-6">
         {phoneChallengeManager.screen.texts?.description ?? 'You will receive a voice call or sms the number'}{" "}
         <b>{phoneChallengeManager.screen.data.phoneNumber}</b>
       </p>
-      <div className="mt-4 space-y-2"></div>
-      <p>{phoneChallengeManager.screen.texts?.enterCodeText ?? 'Enter the OTP quoted on the voice call'}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{phoneChallengeManager.screen.texts?.enterCodeText ?? 'Enter the OTP quoted on the voice call'}</p>
       {phoneChallengeManager.user.enrolledPhoneNumbers &&
         phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
           <div>
-            <a
+            <button
+              type="button"
               onClick={handlePickPhone}
-              style={isLoading ? {pointerEvents: 'none'}: {}}
-              className="text-nextBlack hover:underline"
-              href="#"
+              disabled={isLoading}
+              className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
             >
               {phoneChallengeManager.screen.texts?.pickPhoneLinkText ?? 'Use a different phone number'}
-            </a>
+            </button>
           </div>
         )}
-      <div className="mt-4 space-y-2"></div>
 
-
-        <button
+        <GreenButton
           onClick={() => handleContinue('voice')}
           disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
         >
           {phoneChallengeManager.screen.texts?.voiceButtonText ?? 'Receive code via a Voice call'}
-        </button>
-        <div className="mt-4 space-y-2"></div>
+        </GreenButton>
 
-      <button
+      <GreenButton
         onClick={() => handleContinue('sms')}
         disabled={isLoading}
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
       >
         {phoneChallengeManager.screen.texts?.smsButtonText ?? 'Receive code via SMS'}
-      </button>
-      <div className="mt-4 space-y-2"></div>
+      </GreenButton>
 
-
-
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {phoneChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
-        </a>
+        </button>
       </div>
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

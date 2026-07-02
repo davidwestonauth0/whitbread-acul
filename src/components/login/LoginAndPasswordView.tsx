@@ -1,10 +1,10 @@
-// components/LoginView.tsx
 import React from "react";
 import { LoginAndPasswordForm } from "./LoginAndPasswordForm";
 // import { PasskeyButton } from './PasskeyButton';
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { AuthLinks } from "../AuthLinks";
 import { ScreenLayout } from "../ScreenLayout";
+import WhiteButton from "../WhiteButton";
 
 type LoginAndPasswordViewProps = {
   loginManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -24,7 +24,7 @@ export const LoginAndPasswordView: React.FC<LoginAndPasswordViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-3xl font-bold mb-6">{loginManager.screen.texts?.title ?? 'Sign in'}</h2>
-      <p>{loginManager.screen.texts?.description ?? ''}</p>
+      <p className="text-gray-600 mb-6">{loginManager.screen.texts?.description ?? ''}</p>
       <ErrorMessageNew title="An error occurred" errors={loginManager.transaction.errors} />
 
       <LoginAndPasswordForm
@@ -54,19 +54,17 @@ export const LoginAndPasswordView: React.FC<LoginAndPasswordViewProps> = ({
             <div className="mt-6 grid gap-3">
               {loginManager.transaction.alternateConnections.map(
                 (connection: any) => (
-                  <button
+                  <WhiteButton
                     key={connection.name}
                     onClick={() => handleSocialLogin(connection.name)}
-                    className="w-full bg-white text-blue py-2 px-4 border border-gray-300 rounded-md hover:bg-blue-700 transition duration-300"
                   >
                     {connection.name}
-                  </button>
+                  </WhiteButton>
                 )
               )}
             </div>
           </div>
         )}
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

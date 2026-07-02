@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React from 'react';
 import { LoginSmsPasswordlessForm } from './LoginSmsPasswordlessForm';
 // import { PasskeyButton } from './PasskeyButton';
@@ -30,21 +29,12 @@ export const LoginSmsPasswordlessView: React.FC<LoginSmsPasswordlessViewProps> =
       captchaImage={loginPasswordlessSmsManager.screen.captchaImage}
     />
 
-    <div className="border-t border-gray-300 my-4" />
-
-
-    <div className="mt-4 space-y-2">
-
-    </div>
-
     <form method='post' data-form-secondary='true'>
       <input type='hidden' name='state' value={loginPasswordlessSmsManager.transaction.state}></input>
       <input type='hidden' name='connection' value='WithUsername'></input>
-      <a className="text-nextBlack hover:underline">
-      <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
+      <button type='submit' id='switchConnectionButton' data-action-button-secondary='true' className="text-[#00798E] hover:underline">
           {loginPasswordlessSmsManager.screen.texts?.switchToPasswordActionText ?? 'Login with your password'}
       </button>
-      </a>
    </form>
 
 

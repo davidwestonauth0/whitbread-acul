@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import OtpInput from "react-otp-input";
 import Loader from "../Loader";
+import { GreenButton } from "../GreenButton";
 
 type VerifyEmailFormProps = {
   verifyEmailManager: any;
@@ -37,25 +38,26 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
 
   return (
     <div className="mb-4">
-      <div className="mt-4 space-y-2"></div>
         {isLoading && (
           <div className="flex-grow flex items-center justify-center">
             <Loader />
           </div>
         )}
 
-        <div className="mt-4 space-y-2"></div>
         <div className="mb-4">
           <OtpInput
             value={otp}
-            inputStyle="inputStyle"
-            inputType="number"
             onChange={setOtp}
             numInputs={6}
-            renderSeparator={<span></span>}
-            renderInput={(props) => <input {...props} />}
+            inputType="number"
+            renderInput={(props) => (
+              <input
+                {...props}
+                className="!w-12 h-12 text-center border border-gray-300 rounded-lg text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:border-[var(--brand-primary)]"
+              />
+            )}
+            containerStyle={{ display: "flex", gap: "12px" }}
           />
-          <div className="mt-4 space-y-2"></div>
         </div>
 
       {verifyEmailManager.screen.isCaptchaAvailable && (
@@ -65,27 +67,35 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
       )}
       <div className="mb-4">
         <p>
-          <a onClick={handleBack} className="text-nextBlack underline bold">
+          <button
+            type="button"
+            onClick={handleBack}
+            disabled={isLoading}
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
+          >
             {verifyEmailManager.screen.texts.backButtonText}
-          </a>
+          </button>
         </p>
       </div>
-      <div className="mt-4 space-y-2"></div>
       <div className="mb-4">
         <p>
-          <a onClick={handleResend} className="text-nextBlack underline bold">
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={isLoading}
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
+          >
             {verifyEmailManager.screen.texts.resendActionText}
-          </a>
+          </button>
         </p>
       </div>
-      <button
+      <GreenButton
         type="submit"
-        disabled={isLoading}
-        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
+        disabled={isLoading || otp.length < 6}
         onClick={handleContinue}
       >
         {verifyEmailManager.screen.texts.buttonText}
-      </button>
+      </GreenButton>
     </div>
   );
 };

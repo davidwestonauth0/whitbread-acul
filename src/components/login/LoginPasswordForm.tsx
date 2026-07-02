@@ -125,7 +125,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                 }
               />
             )}
-            <div className="mt-4 space-y-2"></div>
             {loginPasswordManager.screen.isCaptchaAvailable && (
               <div className="mb-4">
                 <AuthChallenge
@@ -140,11 +139,10 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             >
               {loginPasswordManager.screen.texts.buttonText}
             </GreenButton>
-            <div className="mt-4 space-y-2"></div>
             <div className="mb-4">
               <label
                 htmlFor="rememberDevice"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"
               >
                 <input
                   id="rememberDevice"
@@ -152,9 +150,9 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                   type="checkbox"
                   ref={rememberDeviceRef}
                   disabled={isLoading}
-                  className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                  className="h-4 w-4 rounded border-gray-300"
                 />
-                &nbsp;{loginPasswordManager.screen.texts?.rememberDeviceText ?? 'Stay logged in on this device?'}
+                {loginPasswordManager.screen.texts?.rememberDeviceText ?? 'Stay logged in on this device?'}
               </label>
             </div>
           </form>
@@ -169,13 +167,11 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               </div>
             </div>
           </div>
-          <div className="mt-4 space-y-2"></div>
-
           <div className="mb-4">
-            <h2 className="text-1xl bold text-left font-bold mb-2">
+            <h2 className="text-xl font-bold text-left mb-2">
               {loginPasswordManager.screen.texts?.otpSectionTitle ?? 'One Time Passcode'}
             </h2>
-            <p>
+            <p className="text-gray-600 mb-6">
               {loginPasswordManager.screen.texts?.otpDescription ?? "We'll send you a one time passcode via text message and email that will allow you to sign in."}
             </p>
           </div>
@@ -196,7 +192,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               {loginPasswordManager.screen.texts?.sendOtpButtonText ?? 'Send One Time Passcode'}
             </WhiteButton>
           </form>
-          <div className="mt-4 space-y-2"></div>
         </div>
       </div>
     </>

@@ -1,4 +1,3 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
@@ -84,7 +83,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {voiceChallengeManager.screen.texts.title}
       </h2>
       <ErrorMessageNew title="An error occurred" errors={voiceChallengeManager.transaction.errors} />
@@ -93,37 +92,36 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
           <Loader />
         </div>
       )}
-      <p>{voiceChallengeManager.screen.texts.description}</p>
-      <div className="mt-4 space-y-2"></div>
+      <p className="text-gray-600 mb-6">{voiceChallengeManager.screen.texts.description}</p>
       <p>{voiceChallengeManager.screen.texts?.enterOtpText ?? 'Enter the OTP quoted on the voice call'}</p>
-      <div className="mt-4 space-y-2"></div>
       {voiceChallengeManager.user.enrolledPhoneNumbers &&
         voiceChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
           <div>
-            <a
+            <button
+              type="button"
               onClick={handlePickPhone}
-              style={isLoading ? { pointerEvents: "none" } : {}}
-              className="text-nextBlack hover:underline"
-              href="#"
+              disabled={isLoading}
+              className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
             >
               {voiceChallengeManager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
-            </a>
+            </button>
           </div>
         )}
-      <div className="mt-4 space-y-2"></div>
       <form onSubmit={handleSubmit}>
-            <div className="mt-4 space-y-2"></div>
           <div className="mb-4">
             <OtpInput
               value={otp}
-              inputStyle="inputStyle"
-              inputType="number"
               onChange={setOtp}
               numInputs={6}
-              renderSeparator={<span></span>}
-              renderInput={(props) => <input {...props} />}
+              inputType="number"
+              renderInput={(props) => (
+                <input
+                  {...props}
+                  className="!w-12 h-12 text-center border border-gray-300 rounded-lg text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:border-[var(--brand-primary)]"
+                />
+              )}
+              containerStyle={{ display: "flex", gap: "12px" }}
             />
-            <div className="mt-4 space-y-2"></div>
           </div>
         {voiceChallengeManager.screen.data.showRememberDevice && (
           <div className="mb-4">
@@ -146,46 +144,43 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
 
         <GreenButton
           type="submit"
-          disabled={isLoading}
+          disabled={isLoading || otp.length < 6}
         >
           {voiceChallengeManager.screen.texts.buttonText}
         </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleResendCode}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-            className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {voiceChallengeManager.screen.texts?.resendActionText ?? 'Resend code'}
-        </a>
+        </button>
       </div>
-      <div className="mt-4 space-y-2"></div>
       {voiceChallengeManager.screen.data.showLinkSms && (
         <div>
-          <a
+          <button
+            type="button"
             onClick={handleSwitchToSms}
-            style={isLoading ? { pointerEvents: "none" } : {}}
-            className="text-nextBlack text-sm font-bold text-left hover:underline"
-            href="#"
+            disabled={isLoading}
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
           >
             {voiceChallengeManager.screen.texts?.switchToSmsText ?? 'Send a text message instead'}
-          </a>
+          </button>
         </div>
       )}
 
-      <div className="mt-4 space-y-2"></div>
       <div>
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? { pointerEvents: "none" } : {}}
-            className="text-nextBlack text-sm font-bold text-left hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {voiceChallengeManager.screen.texts.pickAuthenticatorText}
-        </a>
+        </button>
       </div>
     </ScreenLayout>
   );

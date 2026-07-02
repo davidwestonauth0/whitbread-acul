@@ -1,4 +1,6 @@
 import React, { useRef } from 'react';
+import { FloatLabelInput } from "../../FloatLabelInput";
+import { GreenButton } from "../../GreenButton";
 
 type LoginSmsPasswordlessFormProps = {
   onContinue: (username: string, otp: string, captcha: string) => void;
@@ -34,19 +36,18 @@ export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> =
         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
           Email
         </label>
-        <input
+        <FloatLabelInput
           type="phone"
           id="phone"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Enter your phone"
-          value={username}
-          disabled
-          required
+          label="Enter your phone"
           ref={usernameRef}
+          required
+          readOnly
+          disabled={true}
         />
         <a
             href={editLink}
-            className="text-nextBlack hover:underline"
+            className="text-[#00798E] hover:underline"
         >
             Edit
         </a>
@@ -56,20 +57,22 @@ export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> =
         <label htmlFor="code" className="block text-sm font-medium text-gray-700 mb-2">
           Code
         </label>
-        <input
+        <FloatLabelInput
           type="text"
           id="code"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Enter your code"
-          required
+          label="Enter your code"
           ref={codeRef}
+          required
         />
-        <p><a
+        <p>
+          <button
+            type="button"
             onClick={onResend}
-            className="text-nextBlack hover:underline"
-        >
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
+          >
             Resend
-        </a></p>
+          </button>
+        </p>
       </div>
       {isCaptchaAvailable && (
         <div className="mb-4 p-4 bg-gray-200 rounded-md flex items-center justify-center">
@@ -83,13 +86,9 @@ export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> =
         </div>
       )}
 
-      <button
-        type="submit"
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        onClick={handleSubmit}
-      >
+      <GreenButton onClick={handleSubmit}>
         Continue
-      </button>
+      </GreenButton>
     </div>
   );
 };

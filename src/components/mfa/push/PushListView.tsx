@@ -1,6 +1,6 @@
-// components/LoginView.tsx
 import React from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
+import GreenButton from "../../GreenButton";
 import { ScreenLayout } from "../../ScreenLayout";
 
 type PushListViewProps = {
@@ -21,28 +21,26 @@ export const PushListView: React.FC<PushListViewProps> = ({
 
   return (
     <ScreenLayout>
-      <h2 className="text-xl text-center font-bold mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
         {pushListManager.screen.texts?.title ?? 'Select a device'}
       </h2>
-      <p>{pushListManager.screen.texts?.description ?? ''}</p>
+      <p className="text-gray-600 mb-6">{pushListManager.screen.texts?.description ?? ''}</p>
 
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title={pushListManager.screen.texts?.errorTitle ?? 'An error occurred'} errors={pushListManager.transaction.errors} />
       <div className="mb-4">
         {pushListManager.user.enrolledDevices ? (
           <ul className="mb-4">
             {pushListManager.user.enrolledDevices?.map((item: any) => (
               <li key={item.index} className="py-2">
-                <button
+                <GreenButton
                   onClick={() =>
                     pushListManager.selectMfaPushDevice({
                       deviceIndex: item.index,
                     })
                   }
-                  className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                 >
                   {item.device}
-                </button>
+                </GreenButton>
               </li>
             ))}
           </ul>
@@ -50,15 +48,15 @@ export const PushListView: React.FC<PushListViewProps> = ({
           <p>{pushListManager.screen.texts?.noDevicesText ?? 'No phone numbers enrolled.'}</p>
         )}
 
-        <div className="mt-4 space-y-2"></div>
         <div className="text-center">
-          <a
+          <button
+            type="button"
             onClick={handleBackAction}
-            className="text-nextBlack hover:underline"
-            href="#"
+            disabled={false}
+            className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
           >
             {pushListManager.screen.texts?.backActionText ?? 'Back'}
-          </a>
+          </button>
         </div>
       </div>
     </ScreenLayout>

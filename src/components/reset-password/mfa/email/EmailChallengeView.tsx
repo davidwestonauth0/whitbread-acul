@@ -1,7 +1,8 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../../ErrorMessageNew";
 import { ScreenLayout } from "../../../ScreenLayout";
+import GreenButton from "../../../GreenButton";
+import { FloatLabelInput } from "../../../FloatLabelInput";
 
 type EmailChallengeViewProps = {
   emailChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -59,74 +60,57 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
         {emailChallengeManager.screen.texts?.description ?? 'We have sent a one time code to the email'}{" "}
         <b>{emailChallengeManager.screen.data.email}</b>
       </p>
-      <div className="mt-4 space-y-2"></div>
       <ErrorMessageNew title="An error occurred" errors={emailChallengeManager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
-          <label
-            htmlFor="code"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {emailChallengeManager.screen.texts?.codeLabel ?? 'One time code'}
-          </label>
-          <input
-            type="code"
+          <FloatLabelInput
+            type="text"
             id="code"
-            autoFocus
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder={emailChallengeManager.screen.texts?.enterCodePlaceholder ?? 'Enter the code'}
-            required
+            label={emailChallengeManager.screen.texts?.codeLabel ?? 'One time code'}
             ref={codeRef}
+            required
+            autoFocus
+            disabled={isLoading}
           />
         </div>
         {emailChallengeManager.screen.data.showRememberDevice && (
         <div className="mb-4">
-          <label
-            htmlFor="rememberDevice"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {emailChallengeManager.screen.texts?.rememberDeviceText ?? 'Remember this device for 30 days?'}
-          </label>
+          <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
             <input
               id="rememberDevice"
               name="rememberDevice"
               type="checkbox"
               ref={rememberDeviceRef}
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              className="h-4 w-4 rounded border-gray-300"
             />
+            {emailChallengeManager.screen.texts?.rememberDeviceText ?? 'Remember this device for 30 days?'}
+          </label>
         </div>
         )}
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        <GreenButton type="submit" disabled={isLoading}>
           {emailChallengeManager.screen.texts?.buttonText ?? 'Continue'}
-        </button>
+        </GreenButton>
       </form>
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleResendCode}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {emailChallengeManager.screen.texts?.resendActionText ?? 'Resend code'}
-        </a>
+        </button>
       </div>
-      <div className="mt-4 space-y-2"></div>
       <div className="text-center">
-        <a
+        <button
+          type="button"
           onClick={handleTryAnotherMethod}
-          style={isLoading ? {pointerEvents: 'none'}: {}}
-          className="text-nextBlack hover:underline"
-          href="#"
+          disabled={isLoading}
+          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
           {emailChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
-        </a>
+        </button>
       </div>
-      <div className="border-t border-gray-300 my-4" />
     </ScreenLayout>
   );
 };

@@ -1,8 +1,7 @@
 // components/LoginView.tsx
 import React from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
+import { ScreenLayout } from "../../ScreenLayout";
 
 type PushWelcomeViewProps = {
   pushWelcomeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -20,62 +19,31 @@ export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {pushWelcomeManager.screen.texts.title}
+      </h2>
+      <p>{pushWelcomeManager.screen.texts.description}</p>
+      <ErrorMessageNew title="An error occurred" errors={pushWelcomeManager.transaction.errors} />
+      <div className="mt-4 space-y-2"></div>
+      <button
+        type="submit"
+        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
+        onClick={() => handleContinue()}
+      >
+        Continue
+      </button>
 
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {pushWelcomeManager.screen.texts.title}
-              </h2>
-              <p>{pushWelcomeManager.screen.texts.description}</p>
-              <ErrorMessage errors={pushWelcomeManager.transaction.errors} />
-              <div className="mt-4 space-y-2"></div>
-              <button
-                type="submit"
-                className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-                onClick={() => handleContinue()}
-              >
-                Continue
-              </button>
-
-              <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  className="text-nextBlack hover:underline"
-                  href="#"
-                >
-                  Try another method
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="mt-4 space-y-2"></div>
+      <div className="text-center">
+        <a
+          onClick={handleTryAnotherMethod}
+          className="text-nextBlack hover:underline"
+          href="#"
+        >
+          Try another method
+        </a>
       </div>
-    </div>
+    </ScreenLayout>
   );
 };

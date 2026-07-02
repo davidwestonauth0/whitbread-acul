@@ -1,8 +1,7 @@
 // components/LoginView.tsx
 import React from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
+import { ScreenLayout } from "../../ScreenLayout";
 
 type EmailListViewProps = {
   emailListManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -20,78 +19,47 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {emailListManager.screen.texts.title}
+      </h2>
+      {emailListManager.screen.texts.description}
 
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+      <div className="mt-4 space-y-2"></div>
+      <ErrorMessageNew title="An error occurred" errors={emailListManager.transaction.errors} />
+      <div className="mb-4">
+        {emailListManager.user.enrolledPhoneNumbers ? (
+          <ul className="mb-4">
+            {emailListManager.user.enrolledPhoneNumbers?.map(
+              (email: string, index: number) => (
+                <li key={index} className="py-2">
+                  <button
+                    onClick={() =>
+                      emailListManager.selectMfaEmail({ index })
+                    }
+                    className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {emailListManager.screen.texts.title}
-              </h2>
-              {emailListManager.screen.texts.description}
+                    {email}
+                  </button>
+                </li>
+              )
+            )}
+          </ul>
+        ) : (
+          <p>No emails enrolled.</p>
+        )}
 
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessage errors={emailListManager.transaction.errors} />
-              <div className="mb-4">
-                {emailListManager.user.enrolledPhoneNumbers ? (
-                  <ul className="mb-4">
-                    {emailListManager.user.enrolledPhoneNumbers?.map(
-                      (email: string, index: number) => (
-                        <li key={index} className="py-2">
-                          <button
-                            onClick={() =>
-                              emailListManager.selectMfaEmail({ index })
-                            }
-                            className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-                          >
-                            {email}
-                          </button>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                ) : (
-                  <p>No emails enrolled.</p>
-                )}
-
-                <div className="mt-4 space-y-2"></div>
-                <div style={{ textAlign: "center" }}>
-                  <a
-                    onClick={handleBackAction}
-                    className="text-nextBlack hover:underline"
-                    href="#"
-                  >
-                    Back
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="mt-4 space-y-2"></div>
+        <div className="text-center">
+          <a
+            onClick={handleBackAction}
+            className="text-nextBlack hover:underline"
+            href="#"
+          >
+            Back
+          </a>
         </div>
       </div>
-    </div>
+    </ScreenLayout>
   );
 };

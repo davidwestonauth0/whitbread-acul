@@ -22,29 +22,52 @@ export const SignupView: React.FC<SignupViewProps> = ({ signupIdManager }) => {
     }
   }, []);
 
+  const org = signupIdManager.organization;
+  const orgName = org?.displayName ?? org?.name;
+  const logoUrl = org?.branding?.logoUrl;
+  const inviter = signupIdManager.screen.data?.inviter;
+  const isOrgInvite = !!orgName;
+
   return (
     <>
       <BenefitsSlideOut isOpen={isBenefitsOpen} onClose={() => setIsBenefitsOpen(false)} />
       <ScreenLayout>
+        {logoUrl && (
+          <img src={logoUrl} alt={orgName ?? ""} className="h-10 w-auto mb-4" />
+        )}
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          {signupIdManager.screen.texts.title}
+          {isOrgInvite ? "You've been invited" : signupIdManager.screen.texts.title}
         </h1>
-        <p className="text-gray-600 mb-6">
-          Create an account for free today and enjoy{" "}
-          <button
-            type="button"
-            onClick={() => setIsBenefitsOpen(true)}
-            className="text-[#00798E] font-semibold underline hover:no-underline bg-transparent border-none p-0 cursor-pointer"
-          >
-            the benefits!
-          </button>
-        </p>
-        <p className="text-sm text-gray-600 mb-6">
-          Already have an account?{" "}
-          <a href={signupIdManager.screen.links.login} className="text-[#00798E] font-semibold hover:underline">
-            Sign in
-          </a>
-        </p>
+        {isOrgInvite ? (
+          <>
+            <p className="text-gray-600 mb-1">
+              to join <span className="font-semibold">{orgName}</span>
+            </p>
+            {inviter && (
+              <p className="text-sm text-gray-500 mb-6">Invited by {inviter}</p>
+            )}
+            {!inviter && <div className="mb-6" />}
+          </>
+        ) : (
+          <>
+            <p className="text-gray-600 mb-6">
+              Create an account for free today and enjoy{" "}
+              <button
+                type="button"
+                onClick={() => setIsBenefitsOpen(true)}
+                className="text-[#00798E] font-semibold underline hover:no-underline bg-transparent border-none p-0 cursor-pointer"
+              >
+                the benefits!
+              </button>
+            </p>
+            <p className="text-sm text-gray-600 mb-6">
+              Already have an account?{" "}
+              <a href={signupIdManager.screen.links.login} className="text-[#00798E] font-semibold hover:underline">
+                Sign in
+              </a>
+            </p>
+          </>
+        )}
 
         <ErrorMessageNew title="Could not create your account" errors={signupIdManager.transaction.errors} />
 

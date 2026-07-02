@@ -30,32 +30,27 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
           <Loader />
         </div>
       )}
-      <div className="mb-4">
-        <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit}>
+        <FloatLabelInput
+          type="email"
+          id="email"
+          autoFocus
+          label={signupIdManager.screen.texts.emailPlaceholder}
+          required
+          disabled={isLoading}
+          ref={emailRef}
+        />
+
+        {signupIdManager.screen.isCaptchaAvailable && (
           <div className="mb-4">
-            <FloatLabelInput
-              type="email"
-              id="email"
-              className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-              autoFocus
-              label={signupIdManager.screen.texts.emailPlaceholder}
-              required
-              disabled={isLoading}
-              ref={emailRef}
-            />
+            <AuthChallenge siteKey={signupIdManager.screen.captcha.siteKey} />
           </div>
+        )}
 
-          {signupIdManager.screen.isCaptchaAvailable && (
-            <div className="mb-4">
-              <AuthChallenge siteKey={signupIdManager.screen.captcha.siteKey} />
-            </div>
-          )}
-
-          <GreenButton type="submit" disabled={isLoading}>
-            {signupIdManager.screen.texts.buttonText}
-          </GreenButton>
-        </form>
-      </div>
+        <GreenButton type="submit" disabled={isLoading}>
+          {signupIdManager.screen.texts.buttonText}
+        </GreenButton>
+      </form>
     </>
   );
 };

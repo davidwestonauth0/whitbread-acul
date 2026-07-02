@@ -1,6 +1,6 @@
 // components/LoginView.tsx
 import React from 'react';
-import { WelcomeSection } from '../WelcomeSection';
+import { ScreenLayout } from '../ScreenLayout';
 
 type RedeemTicketViewProps = {
   onContinue: () => void;
@@ -13,18 +13,8 @@ export const RedeemTicketView: React.FC<RedeemTicketViewProps> = ({
   onContinue()
 
   return (
-  <div className="flex min-h-screen bg-gray-100">
-    <WelcomeSection />
-    
-    <div className="w-full md:w-1/2 flex flex-col p-8">
-      <div className="flex-grow flex items-center justify-center">
-        <div className="w-full max-w-md">
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-);
+    <ScreenLayout showBack={false}>
+      <></>
+    </ScreenLayout>
+  );
 };

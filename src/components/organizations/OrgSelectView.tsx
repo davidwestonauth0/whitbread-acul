@@ -1,8 +1,8 @@
 
 // components/LoginView.tsx
 import React, { useRef } from 'react';
-import { ErrorMessage } from '../ErrorMessage';
-import { WelcomeSection } from '../WelcomeSection';
+import { ErrorMessageNew } from '../ErrorMessageNew';
+import { ScreenLayout } from '../ScreenLayout';
 
 type OrgSelectViewProps = {
   orgSelectManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -21,18 +21,13 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({
        };
 
    return (
-  <div className="flex min-h-screen bg-gray-100">
-    <WelcomeSection />
-
-    <div className="w-full md:w-1/2 flex flex-col p-8">
-      <div className="flex-grow flex items-center justify-center">
-        <div className="w-full max-w-md">
+  <ScreenLayout>
           <h2 className="text-3xl font-bold mb-6">Organization Name</h2>
           <p>Enter organization name</p>
                             <div className="mt-4 space-y-2"></div>
 
         <div className="mt-4 space-y-2"></div>
-        <ErrorMessage errors={orgSelectManager.transaction.errors} />
+        <ErrorMessageNew title="An error occurred" errors={orgSelectManager.transaction.errors} />
         <form onSubmit={handleSubmit}>
         <div className="mb-4">
           <label htmlFor="code" className="block text-sm font-medium text-gray-700 mb-2">
@@ -60,9 +55,6 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({
 
 
 
-        </div>
-      </div>
-    </div>
-  </div>
+  </ScreenLayout>
 );
 };

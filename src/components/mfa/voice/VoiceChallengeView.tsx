@@ -1,8 +1,7 @@
 // components/LoginView.tsx
 import React, { useRef, useState } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
+import { ScreenLayout } from "../../ScreenLayout";
 import Loader from "../../Loader";
 import OtpInput from "react-otp-input";
 import GreenButton from "../../GreenButton"; // Assuming you have this
@@ -84,141 +83,110 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {voiceChallengeManager.screen.texts.title}
-              </h2>
-              <ErrorMessage errors={voiceChallengeManager.transaction.errors} />
-              {isLoading && (
-                <div className="flex-grow flex items-center justify-center">
-                  <Loader />
-                </div>
-              )}
-              <p>{voiceChallengeManager.screen.texts.description}</p>
-              <div className="mt-4 space-y-2"></div>
-              <p>Enter the OTP quoted on the voice call</p>
-              <div className="mt-4 space-y-2"></div>
-              {voiceChallengeManager.user.enrolledPhoneNumbers &&
-                voiceChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
-                  <div style={{ textAlign: "left" }}>
-                    <a
-                      onClick={handlePickPhone}
-                      style={isLoading ? { pointerEvents: "none" } : {}}
-                      className="text-nextBlack hover:underline"
-                      href="#"
-                    >
-                      Use a different phone number
-                    </a>
-                  </div>
-                )}
-              <div className="mt-4 space-y-2"></div>
-              <form onSubmit={handleSubmit}>
-                    <div className="mt-4 space-y-2"></div>
-                  <div className="mb-4">
-                    <OtpInput
-                      value={otp}
-                      inputStyle="inputStyle"
-                      inputType="number"
-                      onChange={setOtp}
-                      numInputs={6}
-                      renderSeparator={<span></span>}
-                      renderInput={(props) => <input {...props} />}
-                    />
-                    <div className="mt-4 space-y-2"></div>
-                  </div>
-                {voiceChallengeManager.screen.data.showRememberDevice && (
-                  <div className="mb-4">
-                    <label
-                      htmlFor="rememberDevice"
-                      className="block text-sm font-medium text-gray-700 mb-2"
-                    >
-                      <input
-                        id="rememberDevice"
-                        name="rememberDevice"
-                        type="checkbox"
-                        ref={rememberDeviceRef}
-                        disabled={isLoading}
-                        className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-                      />
-                      &nbsp;{voiceChallengeManager.screen.texts.rememberMeText}
-                    </label>
-                  </div>
-                )}
-
-                <GreenButton
-                  type="submit"
-                  disabled={isLoading}
-                >
-                  {voiceChallengeManager.screen.texts.buttonText}
-                </GreenButton>
-              </form>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleResendCode}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                    className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  Resend code
-                </a>
-              </div>
-              <div className="mt-4 space-y-2"></div>
-              {voiceChallengeManager.screen.data.showLinkSms && (
-                <div >
-                  <a
-                    onClick={handleSwitchToSms}
-                    style={isLoading ? { pointerEvents: "none" } : {}}
-                    className="text-nextBlack text-sm font-bold text-left hover:underline"
-                    href="#"
-                  >
-                    Send a text message instead
-                  </a>
-                </div>
-              )}
-
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                    className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {voiceChallengeManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {voiceChallengeManager.screen.texts.title}
+      </h2>
+      <ErrorMessageNew title="An error occurred" errors={voiceChallengeManager.transaction.errors} />
+      {isLoading && (
+        <div className="flex-grow flex items-center justify-center">
+          <Loader />
         </div>
+      )}
+      <p>{voiceChallengeManager.screen.texts.description}</p>
+      <div className="mt-4 space-y-2"></div>
+      <p>Enter the OTP quoted on the voice call</p>
+      <div className="mt-4 space-y-2"></div>
+      {voiceChallengeManager.user.enrolledPhoneNumbers &&
+        voiceChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
+          <div>
+            <a
+              onClick={handlePickPhone}
+              style={isLoading ? { pointerEvents: "none" } : {}}
+              className="text-nextBlack hover:underline"
+              href="#"
+            >
+              Use a different phone number
+            </a>
+          </div>
+        )}
+      <div className="mt-4 space-y-2"></div>
+      <form onSubmit={handleSubmit}>
+            <div className="mt-4 space-y-2"></div>
+          <div className="mb-4">
+            <OtpInput
+              value={otp}
+              inputStyle="inputStyle"
+              inputType="number"
+              onChange={setOtp}
+              numInputs={6}
+              renderSeparator={<span></span>}
+              renderInput={(props) => <input {...props} />}
+            />
+            <div className="mt-4 space-y-2"></div>
+          </div>
+        {voiceChallengeManager.screen.data.showRememberDevice && (
+          <div className="mb-4">
+            <label
+              htmlFor="rememberDevice"
+              className="flex items-center gap-2 text-sm font-medium text-gray-700"
+            >
+              <input
+                id="rememberDevice"
+                name="rememberDevice"
+                type="checkbox"
+                ref={rememberDeviceRef}
+                disabled={isLoading}
+                className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+              />
+              {voiceChallengeManager.screen.texts.rememberMeText}
+            </label>
+          </div>
+        )}
+
+        <GreenButton
+          type="submit"
+          disabled={isLoading}
+        >
+          {voiceChallengeManager.screen.texts.buttonText}
+        </GreenButton>
+      </form>
+      <div className="mt-4 space-y-2"></div>
+      <div>
+        <a
+          onClick={handleResendCode}
+          style={isLoading ? { pointerEvents: "none" } : {}}
+            className="text-nextBlack text-sm font-bold text-left hover:underline"
+          href="#"
+        >
+          Resend code
+        </a>
       </div>
-    </div>
+      <div className="mt-4 space-y-2"></div>
+      {voiceChallengeManager.screen.data.showLinkSms && (
+        <div>
+          <a
+            onClick={handleSwitchToSms}
+            style={isLoading ? { pointerEvents: "none" } : {}}
+            className="text-nextBlack text-sm font-bold text-left hover:underline"
+            href="#"
+          >
+            Send a text message instead
+          </a>
+        </div>
+      )}
+
+      <div className="mt-4 space-y-2"></div>
+      <div>
+        <a
+          onClick={handleTryAnotherMethod}
+          style={isLoading ? { pointerEvents: "none" } : {}}
+            className="text-nextBlack text-sm font-bold text-left hover:underline"
+          href="#"
+        >
+          {voiceChallengeManager.screen.texts.pickAuthenticatorText}
+        </a>
+      </div>
+    </ScreenLayout>
   );
 };

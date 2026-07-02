@@ -1,8 +1,7 @@
 import React from "react";
 import MfaCountryCodes from "@auth0/auth0-acul-js/mfa-country-codes";
 import PhoneInput from "react-country-phone-input";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import { ScreenLayout } from "../../ScreenLayout";
 import "react-country-phone-input/lib/style.css";
 
 const SMSCountryCodesView: React.FC = () => {
@@ -47,64 +46,33 @@ const SMSCountryCodesView: React.FC = () => {
   />;
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {mfaCountryCodes.screen?.texts?.title}
-              </h2>
-              <div className="mt-4 space-y-2"></div>
-              <div className="mb-4">
-                <label
-                  htmlFor="code"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Select country code
-                </label>
-                <PhoneInput
-                  country={code}
-                  enableSearch={true}
-                  countryCodeEditable={false}
-                  disableCountryCode={false}
-                  onChange={handleCountrySelect}
-                />
-              </div>
-              <button
-                onClick={handleGoBack}
-                className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
-              >
-                Go Back
-              </button>
-            </div>
-          </div>
-        </div>
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {mfaCountryCodes.screen?.texts?.title}
+      </h2>
+      <div className="mt-4 space-y-2"></div>
+      <div className="mb-4">
+        <label
+          htmlFor="code"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Select country code
+        </label>
+        <PhoneInput
+          country={code}
+          enableSearch={true}
+          countryCodeEditable={false}
+          disableCountryCode={false}
+          onChange={handleCountrySelect}
+        />
       </div>
-    </div>
+      <button
+        onClick={handleGoBack}
+        className="w-full bg-nextBlack bold text-white py-2 px-4 rounded-md transition duration-300"
+      >
+        Go Back
+      </button>
+    </ScreenLayout>
   );
 };
 

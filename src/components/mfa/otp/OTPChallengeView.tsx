@@ -1,11 +1,10 @@
 // components/LoginView.tsx
 import React, { useRef, useState } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import { ErrorMessageNew } from "../../ErrorMessageNew";
 import Loader from "../../Loader";
 import GreenButton from "../../GreenButton"; // Assuming you have this
 import {FloatLabelInput} from "../../FloatLabelInput"; // Assuming you have this
+import { ScreenLayout } from "../../ScreenLayout";
 
 type OTPChallengeViewProps = {
   otpChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -44,97 +43,66 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {otpChallengeManager.screen.texts.title}
-              </h2>
-              <p>{otpChallengeManager.screen.texts.description}</p>
-              <div className="mt-4 space-y-2"></div>
-              {isLoading && (
-                <div className="flex-grow flex items-center justify-center">
-                  <Loader />
-                </div>
-              )}
-              <ErrorMessage errors={otpChallengeManager.transaction.errors} />
-              <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                  <FloatLabelInput
-                    type="code"
-                    id="code"
-                    label={otpChallengeManager.screen.texts.placeholder}
-                    autoFocus
-                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-                    required
-                    ref={codeRef}
-                  />
-                </div>
-                {otpChallengeManager.screen.data.showRememberDevice && (
-                  <div className="mb-4">
-                    <label
-                      htmlFor="rememberDevice"
-                      className="block text-sm font-medium text-gray-700 mb-2"
-                    >
-                      <input
-                        id="rememberDevice"
-                        name="rememberDevice"
-                        type="checkbox"
-                        ref={rememberDeviceRef}
-                        disabled={isLoading}
-                        className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-                      />
-                      &nbsp;{otpChallengeManager.screen.texts.rememberMeText}
-                    </label>
-                  </div>
-                )}
-                <GreenButton
-                  type="submit"
-                  disabled={isLoading}
-                >
-                  {otpChallengeManager.screen.texts.buttonText}
-                </GreenButton>
-              </form>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {otpChallengeManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {otpChallengeManager.screen.texts.title}
+      </h2>
+      <p>{otpChallengeManager.screen.texts.description}</p>
+      <div className="mt-4 space-y-2"></div>
+      {isLoading && (
+        <div className="flex-grow flex items-center justify-center">
+          <Loader />
         </div>
+      )}
+      <ErrorMessageNew title="An error occurred" errors={otpChallengeManager.transaction.errors} />
+      <form onSubmit={handleSubmit}>
+        <div className="mb-4">
+          <FloatLabelInput
+            type="code"
+            id="code"
+            label={otpChallengeManager.screen.texts.placeholder}
+            autoFocus
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
+            required
+            ref={codeRef}
+          />
+        </div>
+        {otpChallengeManager.screen.data.showRememberDevice && (
+          <div className="mb-4">
+            <label
+              htmlFor="rememberDevice"
+              className="flex items-center gap-2 text-sm font-medium text-gray-700"
+            >
+              <input
+                id="rememberDevice"
+                name="rememberDevice"
+                type="checkbox"
+                ref={rememberDeviceRef}
+                disabled={isLoading}
+                className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+              />
+              {otpChallengeManager.screen.texts.rememberMeText}
+            </label>
+          </div>
+        )}
+        <GreenButton
+          type="submit"
+          disabled={isLoading}
+        >
+          {otpChallengeManager.screen.texts.buttonText}
+        </GreenButton>
+      </form>
+      <div className="mt-4 space-y-2"></div>
+      <div>
+        <a
+          onClick={handleTryAnotherMethod}
+          style={isLoading ? { pointerEvents: "none" } : {}}
+          className="text-nextBlack text-sm font-bold text-left hover:underline"
+          href="#"
+        >
+          {otpChallengeManager.screen.texts.pickAuthenticatorText}
+        </a>
       </div>
-    </div>
+    </ScreenLayout>
   );
 };

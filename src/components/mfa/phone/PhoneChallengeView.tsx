@@ -1,11 +1,10 @@
 // components/LoginView.tsx
 import React, { useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
-import { WelcomeSection } from "../../WelcomeSection";
 import { type ContinueOptions } from "@auth0/auth0-acul-js/mfa-phone-challenge";
-import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
 import GreenButton from "../../GreenButton"; // Assuming you have this
+import ScreenLayout from "../../ScreenLayout";
 
 type PhoneChallengeViewProps = {
   phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -53,90 +52,59 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {phoneChallengeManager.screen.texts.title}
-              </h2>
-            <p>{phoneChallengeManager.screen.texts.description}&nbsp;<b>{phoneChallengeManager.screen.data.phoneNumber}</b></p>
-            {isLoading && (
-              <div className="flex-grow flex items-center justify-center">
-                <Loader />
-              </div>
-            )}
-              <ErrorMessageNew title="Could not verify you" errors={phoneChallengeManager.transaction.errors} />
-              <div className="mt-4 space-y-2"></div>
-              {phoneChallengeManager.user.enrolledPhoneNumbers &&
-                phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
-                  <div style={{ textAlign: "left" }}>
-                    <a
-                      onClick={handlePickPhone}
-                      style={isLoading ? { pointerEvents: "none" } : {}}
-                      className="text-nextBlack hover:underline"
-                      href="#"
-                    >
-                      Use a different phone number
-                    </a>
-                  </div>
-                )}
-              <div className="mt-4 space-y-2"></div>
-
-              <GreenButton
-                onClick={() => handleContinue("voice")}
-                disabled={isLoading}
-              >
-                Receive code via a Voice call
-              </GreenButton>
-              <div className="mt-4 space-y-2"></div>
-
-              <GreenButton
-                onClick={() => handleContinue("sms")}
-                disabled={isLoading}
-              >
-                Receive code via SMS
-              </GreenButton>
-
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {phoneChallengeManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {phoneChallengeManager.screen.texts.title}
+      </h2>
+      <p>{phoneChallengeManager.screen.texts.description} <b>{phoneChallengeManager.screen.data.phoneNumber}</b></p>
+      {isLoading && (
+        <div className="flex-grow flex items-center justify-center">
+          <Loader />
         </div>
+      )}
+      <ErrorMessageNew title="Could not verify you" errors={phoneChallengeManager.transaction.errors} />
+      <div className="mt-4 space-y-2"></div>
+      {phoneChallengeManager.user.enrolledPhoneNumbers &&
+        phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
+          <div>
+            <a
+              onClick={handlePickPhone}
+              style={isLoading ? { pointerEvents: "none" } : {}}
+              className="text-nextBlack hover:underline"
+              href="#"
+            >
+              Use a different phone number
+            </a>
+          </div>
+        )}
+      <div className="mt-4 space-y-2"></div>
+
+      <GreenButton
+        onClick={() => handleContinue("voice")}
+        disabled={isLoading}
+      >
+        Receive code via a Voice call
+      </GreenButton>
+      <div className="mt-4 space-y-2"></div>
+
+      <GreenButton
+        onClick={() => handleContinue("sms")}
+        disabled={isLoading}
+      >
+        Receive code via SMS
+      </GreenButton>
+
+      <div className="mt-4 space-y-2"></div>
+      <div>
+        <a
+          onClick={handleTryAnotherMethod}
+          style={isLoading ? { pointerEvents: "none" } : {}}
+          className="text-nextBlack text-sm font-bold text-left hover:underline"
+          href="#"
+        >
+          {phoneChallengeManager.screen.texts.pickAuthenticatorText}
+        </a>
       </div>
-    </div>
+    </ScreenLayout>
   );
 };

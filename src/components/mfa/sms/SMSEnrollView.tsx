@@ -2,11 +2,10 @@
 import React, { useRef } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import PhoneInput from "react-country-phone-input";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
 import "react-country-phone-input/lib/style.css";
 import GreenButton from "../../GreenButton"; // Assuming you have this
 import {FloatLabelInput} from "../../FloatLabelInput"; // Assuming you have this
+import ScreenLayout from "../../ScreenLayout";
 
 type SMSEnrollViewProps = {
   smsEnrollManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -40,91 +39,60 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
+    <ScreenLayout>
+      <h2 className="text-xl text-center font-bold mb-6">
+        {smsEnrollManager.screen.texts.title}
+      </h2>
+      <p>{smsEnrollManager.screen.texts.description}</p>
+      <div className="mt-4 space-y-2"></div>
+      <ErrorMessageNew title="Could not verify you" errors={smsEnrollManager.transaction.errors} />
 
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://hotelzero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {smsEnrollManager.screen.texts.title}
-              </h2>
-              <p>{smsEnrollManager.screen.texts.description}</p>
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessageNew title="Could not verify you" errors={smsEnrollManager.transaction.errors} />
-
-              <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                  <label
-                    htmlFor="countryCode"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Country Code
-                  </label>
-                  <PhoneInput
-                    country={code}
-                    enableSearch={true}
-                    countryCodeEditable={false}
-                    value={prefix}
-                    inputClass="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    disableCountryCode={true}
-                    onClick={handlePickCountryCode}
-                  />
-                </div>
-
-                <div className="mb-4">
-                  <FloatLabelInput
-                    type="phone"
-                    id="phone"
-                    label="Phone Number"
-                    autoFocus
-                    required
-                    ref={phoneRef}
-                  />
-                </div>
-
-                <GreenButton
-                  type="submit"
-                >
-                  Continue
-                </GreenButton>
-              </form>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {smsEnrollManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-4">
+          <label
+            htmlFor="countryCode"
+            className="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Country Code
+          </label>
+          <PhoneInput
+            country={code}
+            enableSearch={true}
+            countryCodeEditable={false}
+            value={prefix}
+            inputClass="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            disableCountryCode={true}
+            onClick={handlePickCountryCode}
+          />
         </div>
+
+        <div className="mb-4">
+          <FloatLabelInput
+            type="phone"
+            id="phone"
+            label="Phone Number"
+            autoFocus
+            required
+            ref={phoneRef}
+          />
+        </div>
+
+        <GreenButton
+          type="submit"
+        >
+          Continue
+        </GreenButton>
+      </form>
+      <div className="mt-4 space-y-2"></div>
+      <div>
+        <a
+          onClick={handleTryAnotherMethod}
+          className="text-nextBlack text-sm font-bold text-left hover:underline"
+          href="#"
+        >
+          {smsEnrollManager.screen.texts.pickAuthenticatorText}
+        </a>
       </div>
-    </div>
+    </ScreenLayout>
   );
 };

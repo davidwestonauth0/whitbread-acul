@@ -1,205 +1,166 @@
-import React, { useRef, useState, useEffect } from 'react';
-// import Select, { SelectInstance } from "react-select";
+import React, { useRef, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
-import PasswordChecklist from "react-password-checklist"
+import PasswordChecklist from "react-password-checklist";
 import Loader from "../Loader";
-import GreenButton from "../GreenButton"; // Assuming you have this
-import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+import GreenButton from "../GreenButton";
+import { FloatLabelInput } from "../FloatLabelInput";
 
 type SignupPasswordFormProps = {
   signupPasswordManager: any;
 };
 
-export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
-  signupPasswordManager,
-}) => {
+export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPasswordManager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
-
-//   const confirmPasswordRef = useRef<HTMLInputElement>(null);
-//   const firstNameRef = useRef<HTMLInputElement>(null);
-//   const lastNameRef = useRef<HTMLInputElement>(null);
-//   interface Option {
-//     value: string;
-//     label: string;
-//   }
-//   const prefLanguageRef = useRef<SelectInstance<Option> | null>(null);
-
-    useEffect(() => {
-        setIsLoading(false);
-  //       if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
-  //           const username = userNameRef.current?.value ?? "";
-  //           const password = loginPasswordManager.untrustedData.submittedFormData['ulp-password'];
-  //
-  //           const rememberDevice = loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']
-  //           var captcha = "";
-  //           if (loginPasswordManager.screen.isCaptchaAvailable) {
-  //               captcha = (document.getElementById('captcha') as HTMLInputElement).value
-  //           }
-  //           loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
-  //       } else {
-  //         setIsLoading(false);
-  //       }
-    }, []);
-
-//   const options: Option[] = [
-//       { value: 'english', label: 'English' },
-//     { value: 'spanish', label: 'Spanish' },
-//     { value: 'dutch', label: 'Dutch' },
-//     { value: 'german', label: 'German' }]
+  const [password, setPassword] = useState("");
+  const [isValidPassword, setIsValidPassword] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isValidPassword) return;
     setIsLoading(true);
     const email = emailRef.current?.value ?? "";
-    const password = passwordRef.current?.value ?? "";
+    const pwd = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-
-//     const confirmPassword = confirmPasswordRef.current?.value ?? "";
-//     const firstName = firstNameRef.current?.value ?? "";
-//     const lastName = lastNameRef.current?.value ?? "";
-//     const prefLanguage = prefLanguageRef.current?.getValue()[0].value ?? "";
-    var captcha = "";
+    let captcha = "";
     if (signupPasswordManager.screen.isCaptchaAvailable) {
-        captcha = (document.getElementById('captcha') as HTMLInputElement).value
+      captcha = (document.getElementById("captcha") as HTMLInputElement).value;
     }
-
-    if (isValidPassword) {
-        //signupPasswordManager.signup({email, 'ulp-first-name': firstName, 'ulp-last-name': lastName, 'ulp-preferred-language': prefLanguage, password, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
-        signupPasswordManager.signup({email, password, "ulp-remember-me": rememberDevice, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
-
-    }
-    setIsLoading(false)
+    signupPasswordManager.signup({
+      email,
+      password: pwd,
+      "ulp-remember-me": rememberDevice,
+      captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
+    });
+    setIsLoading(false);
   };
 
-      const emailChange = async () => {
-          setIsLoading(true);
-          console.log("in email change")
-          window.location.href=signupPasswordManager.screen.editIdentifierLink
-          //setIsLoading(false);
-      };
-
-  const [password, setPassword] = useState("")
-//   const [passwordAgain, setPasswordAgain] = useState("")
-  const [isValidPassword, setIsValidPassword] = useState(false)
-        const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-//         const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const handleEmailChange = () => {
+    setIsLoading(true);
+    window.location.href = signupPasswordManager.screen.editIdentifierLink;
+  };
 
   return (
-          <>
-          {isLoading && (
-            <div className="flex-grow flex items-center justify-center">
-            <Loader />
-            </div>
-
-          )}
-    <div className="mb-4">
-    <form onSubmit={handleSubmit}>
-      <div className="mb-4">
+    <>
+      {isLoading && (
+        <div className="flex-grow flex items-center justify-center">
+          <Loader />
+        </div>
+      )}
+      <form onSubmit={handleSubmit}>
         <FloatLabelInput
           type="email"
           id="email"
-          placeholder={signupPasswordManager.screen.texts.emailPlaceholder}
-          value={signupPasswordManager.screen.data.email}
           label={signupPasswordManager.screen.texts.emailPlaceholder}
-            onClick={emailChange}
-            onFocus={emailChange}
-          required
+          value={signupPasswordManager.screen.data.email}
           defaultValue={signupPasswordManager.screen.data.email}
+          onClick={handleEmailChange}
+          onFocus={handleEmailChange}
+          required
           ref={emailRef}
         />
-      </div>
 
+        <div className="relative mb-4">
+          <FloatLabelInput
+            type={isPasswordVisible ? "text" : "password"}
+            id="password"
+            value={password}
+            autoComplete="new-password"
+            label="Password"
+            onChange={e => setPassword(e.target.value)}
+            autoFocus
+            required
+            disabled={isLoading}
+            ref={passwordRef}
+          />
+          <button
+            type="button"
+            onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+            className="absolute top-0 right-0 h-[calc(100%-1rem)] flex items-center px-4 text-xs font-bold text-gray-600 border-l border-gray-300 bg-gray-50 rounded-r-md hover:bg-gray-100"
+          >
+            {isPasswordVisible ? "HIDE" : "SHOW"}
+          </button>
+        </div>
 
-          <div className="mb-4">
-            <div className="relative">
-              <FloatLabelInput
-                type={isPasswordVisible ? "text" : "password"}
-                id="password"
-                value={password}
-                autoComplete="new-password"
-                label="Password"
-                onChange={e => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                autoFocus
-                required
-                ref={passwordRef}
-              />
-              <button
-                type="button"
-                onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-                className="absolute inset-y-0 right-0 flex items-center px-4 text-xs font-bold text-gray-600 border-l border-gray-300 bg-gray-50 rounded-r-md hover:bg-gray-100"
-              >
-                {isPasswordVisible ? 'HIDE' : 'SHOW'}
-              </button>
-            </div>
-          </div>
-
-
-        <PasswordChecklist
-                rules={["minLength","number","lowercase","capital"]}
-                minLength={signupPasswordManager.transaction.passwordPolicy.minLength}
-                value={password}
-                onChange={(isValid) => {setIsValidPassword(isValid)}}
-        />
-<div className="mt-4 space-y-2"></div>
-      {signupPasswordManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
-          <AuthChallenge
-            siteKey={signupPasswordManager.screen.captcha.siteKey}
+          <PasswordChecklist
+            rules={["minLength", "number", "lowercase", "capital"]}
+            minLength={signupPasswordManager.transaction.passwordPolicy.minLength}
+            value={password}
+            onChange={(isValid) => setIsValidPassword(isValid)}
           />
         </div>
-      )}
 
+        {signupPasswordManager.screen.isCaptchaAvailable && (
+          <div className="mb-4">
+            <AuthChallenge siteKey={signupPasswordManager.screen.captcha.siteKey} />
+          </div>
+        )}
 
         <div className="mb-4">
-          <label
-            htmlFor="rememberDevice"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
+          <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
             <input
               id="rememberDevice"
               name="rememberDevice"
               type="checkbox"
               ref={rememberDeviceRef}
               disabled={isLoading}
-              className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+              className="h-4 w-4 rounded border-gray-300"
             />
-            &nbsp;Stay logged in on this device?
+            Stay logged in on this device?
           </label>
         </div>
 
-
-
-
         <div className="mb-4">
-          <label
-            htmlFor="terms"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
+          <div className="flex items-start gap-2 text-sm text-gray-700">
             <input
               id="terms"
               name="terms"
               type="checkbox"
               required
               disabled={isLoading}
-              className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+              className="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-gray-300"
             />
-            &nbsp;I have read, understood and agree to the <a href="https://www.premierinn.com/gb/en/terms/booking-terms-and-conditions.html" target="_blank">Terms and Conditions</a> and <a href="https://www.premierinn.com/gb/en/terms/privacy-policy.html" target="_blank">Privacy Policy</a>. Find out more about <a href="https://www.premierinn.com/gb/en/terms/privacy-policy.html" target="_blank">how we use your data</a>.
-          </label>
+            <label htmlFor="terms" className="cursor-pointer leading-relaxed">
+              I have read, understood and agree to the{" "}
+              <a
+                href="https://www.premierinn.com/gb/en/terms/booking-terms-and-conditions.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#00798E] hover:underline"
+              >
+                Terms and Conditions
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.premierinn.com/gb/en/terms/privacy-policy.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#00798E] hover:underline"
+              >
+                Privacy Policy
+              </a>
+              . Find out more about{" "}
+              <a
+                href="https://www.premierinn.com/gb/en/terms/privacy-policy.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#00798E] hover:underline"
+              >
+                how we use your data
+              </a>
+              .
+            </label>
+          </div>
         </div>
 
-      <GreenButton
-        type="submit"
-      >
-        {signupPasswordManager.screen.texts.buttonText}
-      </GreenButton>
-
+        <GreenButton type="submit" disabled={isLoading || !isValidPassword}>
+          {signupPasswordManager.screen.texts.buttonText}
+        </GreenButton>
       </form>
-    </div>
     </>
   );
 };
-

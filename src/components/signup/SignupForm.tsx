@@ -14,19 +14,19 @@ export const SignupForm: React.FC<SignupFormProps> = ({
   const emailRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-    useEffect(() => {
-        const email = signupIdManager.untrustedData.authorizationParams?.login_hint
-            ?? signupIdManager.untrustedData.submittedFormData?.email;
-        if (email) {
-                    var captcha = "";
-                    if (signupIdManager.screen.isCaptchaAvailable) {
-                        captcha = (document.getElementById('captcha') as HTMLInputElement).value
-                    }
-                    signupIdManager.signup({email, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
-        } else {
-            setIsLoading(false);
-        }
-    }, []);
+    // useEffect(() => {
+    //     const email = signupIdManager.untrustedData.authorizationParams?.login_hint
+    //         ?? signupIdManager.untrustedData.submittedFormData?.email;
+    //     if (email) {
+    //                 var captcha = "";
+    //                 if (signupIdManager.screen.isCaptchaAvailable) {
+    //                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
+    //                 }
+    //                 signupIdManager.signup({email, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
+    //     } else {
+    //         setIsLoading(false);
+    //     }
+    // }, []);
 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

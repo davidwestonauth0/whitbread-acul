@@ -4,7 +4,7 @@ import { LoginEmailPasswordlessForm } from "./LoginEmailPasswordlessForm";
 // import { PasskeyButton } from './PasskeyButton';
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { HelpSlideOut } from './HelpSlideOut';
-import ScreenLayout from "../ScreenLayout";
+import { ScreenLayout } from "../ScreenLayout";
 
 
 type LoginEmailPasswordlessViewProps = {

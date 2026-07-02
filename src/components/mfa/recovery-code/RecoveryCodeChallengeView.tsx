@@ -2,7 +2,7 @@
 import React, { useRef, useState } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import Loader from "../../Loader";
-import ScreenLayout from "../../ScreenLayout";
+import { ScreenLayout } from "../../ScreenLayout";
 
 type RecoveryCodeChallengeViewProps = {
   recoveryCodeChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library

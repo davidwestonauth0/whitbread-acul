@@ -5,7 +5,7 @@ import PhoneInput from "react-country-phone-input";
 import "react-country-phone-input/lib/style.css";
 import GreenButton from "../../GreenButton"; // Assuming you have this
 import {FloatLabelInput} from "../../FloatLabelInput"; // Assuming you have this
-import ScreenLayout from "../../ScreenLayout";
+import { ScreenLayout } from "../../ScreenLayout";
 
 type SMSEnrollViewProps = {
   smsEnrollManager: any; // Replace 'any' with proper type from your auth0-acul-js library

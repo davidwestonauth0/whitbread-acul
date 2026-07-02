@@ -15,6 +15,7 @@ export const BrowserCapabilitiesView: React.FC<BrowserCapabilitiesViewProps> = (
 
   return (
     <ScreenLayout showBack={false}>
+      <></>
     </ScreenLayout>
   );
 };

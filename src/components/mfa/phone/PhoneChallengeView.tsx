@@ -4,7 +4,7 @@ import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { type ContinueOptions } from "@auth0/auth0-acul-js/mfa-phone-challenge";
 import Loader from "../../Loader";
 import GreenButton from "../../GreenButton"; // Assuming you have this
-import ScreenLayout from "../../ScreenLayout";
+import { ScreenLayout } from "../../ScreenLayout";
 
 type PhoneChallengeViewProps = {
   phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library

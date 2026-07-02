@@ -1,7 +1,7 @@
 // components/LoginView.tsx
 import React from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
-import ScreenLayout from "../../ScreenLayout";
+import { ScreenLayout } from "../../ScreenLayout";
 
 type SMSListViewProps = {
   smsListManager: any; // Replace 'any' with proper type from your auth0-acul-js library

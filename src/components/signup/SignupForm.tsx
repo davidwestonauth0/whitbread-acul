@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton"; // Assuming you have this

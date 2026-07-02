@@ -12,10 +12,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  const prefillEmail: string | undefined = signupIdManager.screen.data?.email;
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    const email = emailRef.current?.value ?? "";
+    const email = prefillEmail ?? emailRef.current?.value ?? "";
     window.location.replace(
       "https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup&connection=email&login_hint=" +
         email
@@ -34,10 +36,11 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
         <FloatLabelInput
           type="email"
           id="email"
-          autoFocus
+          autoFocus={!prefillEmail}
           label={signupIdManager.screen.texts.emailPlaceholder}
           required
-          disabled={isLoading}
+          disabled={isLoading || !!prefillEmail}
+          defaultValue={prefillEmail}
           ref={emailRef}
         />
 

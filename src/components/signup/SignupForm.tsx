@@ -12,7 +12,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const prefillEmail: string | undefined = signupIdManager.screen.data?.email;
+  const prefillEmail: string | undefined = signupIdManager.untrustedData.submittedFormData?.email;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

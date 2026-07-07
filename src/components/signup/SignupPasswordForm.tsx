@@ -38,11 +38,6 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
     setIsLoading(false);
   };
 
-  const handleEmailChange = () => {
-    setIsLoading(true);
-    window.location.href = signupPasswordManager.screen.editIdentifierLink;
-  };
-
   return (
     <>
       {isLoading && (
@@ -57,11 +52,20 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
           label={signupPasswordManager.screen.texts.emailPlaceholder}
           value={signupPasswordManager.screen.data.email}
           defaultValue={signupPasswordManager.screen.data.email}
-          onClick={handleEmailChange}
-          onFocus={handleEmailChange}
-          required
+          readOnly
           ref={emailRef}
         />
+        {signupPasswordManager.screen.editIdentifierLink && (
+          <div className="-mt-2 mb-4">
+            <a
+              href={signupPasswordManager.screen.editIdentifierLink}
+              className="text-sm font-semibold hover:underline"
+              style={{ color: 'var(--brand-primary)' }}
+            >
+              {signupPasswordManager.screen.texts?.editEmailText ?? 'Change email'}
+            </a>
+          </div>
+        )}
 
         <div className="relative mb-4">
           <FloatLabelInput

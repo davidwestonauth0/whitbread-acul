@@ -13,11 +13,13 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const prefillEmail: string | undefined = signupIdManager.untrustedData.submittedFormData?.email;
+  const org = signupIdManager.organization;
+  const isOrgInvite = !!(org?.displayName ?? org?.name);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    const email = prefillEmail ?? emailRef.current?.value ?? "";
+    const email = (isOrgInvite ? prefillEmail : emailRef.current?.value) ?? "";
     let captcha = "";
     if (signupIdManager.screen.isCaptchaAvailable) {
       captcha = (document.getElementById("captcha") as HTMLInputElement).value;
@@ -40,10 +42,11 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
         <FloatLabelInput
           type="email"
           id="email"
-          autoFocus={!prefillEmail}
+          autoFocus={!isOrgInvite}
           label={signupIdManager.screen.texts.emailPlaceholder}
           required
-          disabled={isLoading || !!prefillEmail}
+          disabled={isLoading || isOrgInvite}
+          readOnly={isOrgInvite}
           defaultValue={prefillEmail}
           ref={emailRef}
         />

@@ -49,11 +49,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
     });
   };
 
-  const emailChange = () => {
-    setIsLoading(true);
-    window.location.href = loginPasswordManager.screen.editIdentifierLink;
-  };
-
   const handleSwitchToOtp = async () => {
     setIsLoading(true);
     try {
@@ -77,12 +72,21 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           id="email"
           required
           value={loginPasswordManager.screen.data.username}
-          disabled={isLoading}
           label={texts.usernamePlaceholder}
-          onClick={emailChange}
-          onFocus={emailChange}
+          readOnly
           ref={userNameRef}
         />
+        {loginPasswordManager.screen.editIdentifierLink && (
+          <div className="-mt-2 mb-4">
+            <a
+              href={loginPasswordManager.screen.editIdentifierLink}
+              className="text-sm font-semibold hover:underline"
+              style={{ color: 'var(--brand-primary)' }}
+            >
+              {texts?.editEmailText ?? 'Change email'}
+            </a>
+          </div>
+        )}
 
         <FloatLabelInput
           id="password"

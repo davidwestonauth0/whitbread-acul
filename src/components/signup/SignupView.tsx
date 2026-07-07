@@ -36,15 +36,18 @@ export const SignupView: React.FC<SignupViewProps> = ({ signupIdManager }) => {
           <img src={logoUrl} alt={orgName ?? ""} className="h-10 w-auto mb-4" />
         )}
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          {isOrgInvite ? "You've been invited" : (signupIdManager.screen.texts?.title ?? 'Create your account')}
+          {isOrgInvite ? {signupIdManager.screen.texts?.invitationTitle ?? "You've been invited"} : (signupIdManager.screen.texts?.title ?? 'Create your account')}
         </h1>
         {isOrgInvite ? (
           <>
             <p className="text-gray-600 mb-1">
-              to join <span className="font-semibold">{orgName}</span>
+              {signupIdManager.screen.texts?.invitationSubtitle ?? 'to join'}{' '}
+              <span className="font-semibold">{orgName}</span>
             </p>
             {inviter && (
-              <p className="text-sm text-gray-500 mb-6">Invited by {inviter}</p>
+              <p className="text-sm text-gray-500 mb-6">
+                {signupIdManager.screen.texts?.invitedByText ?? 'Invited by'} {inviter}
+              </p>
             )}
             {!inviter && <div className="mb-6" />}
           </>

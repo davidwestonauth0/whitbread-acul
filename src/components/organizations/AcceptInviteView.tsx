@@ -22,21 +22,29 @@ export const AcceptInviteView: React.FC<AcceptInviteViewProps> = ({
       {logoUrl && (
         <img src={logoUrl} alt={orgName ?? ''} className="h-12 w-auto mb-6" />
       )}
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">You've been invited</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        {manager.screen?.texts?.title ?? "You've been invited"}
+      </h1>
       {orgName && (
         <p className="text-gray-600 mb-1">
-          to join <span className="font-semibold">{orgName}</span>
+          {manager.screen?.texts?.invitationSubtitle ?? 'to join'}{' '}
+          <span className="font-semibold">{orgName}</span>
         </p>
       )}
       {inviter && (
-        <p className="text-sm text-gray-500 mb-6">Invited by {inviter}</p>
+        <p className="text-sm text-gray-500 mb-6">
+          {manager.screen?.texts?.invitedByText ?? 'Invited by'} {inviter}
+        </p>
       )}
       {email && (
         <div className="bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 mb-6 text-sm text-gray-700">
           {email}
         </div>
       )}
-      <ErrorMessageNew title="Could not accept invitation" errors={manager.transaction.errors} />
+      <ErrorMessageNew
+        title={manager.screen?.texts?.errorText ?? 'Could not accept invitation'}
+        errors={manager.transaction.errors}
+      />
       <GreenButton type="button" onClick={() => manager.acceptInvitation()}>
         {manager.screen.texts?.buttonText ?? 'Accept invitation'}
       </GreenButton>

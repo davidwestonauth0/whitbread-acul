@@ -38,8 +38,8 @@ export const EmailVerificationResultView: React.FC<EmailVerificationResultViewPr
             <GreenButton>{manager.screen?.texts?.backToLoginLinkText ?? 'Continue'}</GreenButton>
           </a>
         ) : (
-          <a href="https://hotelzero.westondemos.co.uk/" className="block w-full">
-            <GreenButton>Return to site</GreenButton>
+          <a href={manager.screen?.links?.back_to_app ?? "/"} className="block w-full">
+            <GreenButton>{manager.screen?.texts?.backToSiteText ?? 'Continue'}</GreenButton>
           </a>
         )}
       </div>

@@ -18,8 +18,8 @@ export const LogoutAbortedView: React.FC<LogoutAbortedViewProps> = ({ logoutAbor
       <p className="text-gray-600 mb-8">
         {logoutAbortedManager.screen?.texts?.description ?? 'Your sign out was cancelled. You are still logged in to your account.'}
       </p>
-      <a href="https://hotelzero.westondemos.co.uk/" className="block w-full">
-        <GreenButton>Return to site</GreenButton>
+      <a href={logoutAbortedManager.screen?.links?.back_to_app ?? "/"} className="block w-full">
+        <GreenButton>{logoutAbortedManager.screen?.texts?.backToSiteText ?? 'Continue'}</GreenButton>
       </a>
     </div>
   </ScreenLayout>

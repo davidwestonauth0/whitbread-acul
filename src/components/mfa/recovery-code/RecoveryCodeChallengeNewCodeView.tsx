@@ -30,7 +30,9 @@ export const RecoveryCodeChallengeNewCodeView: React.FC<RecoveryCodeChallengeNew
 
       {code && (
         <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mb-4">
-          <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 font-semibold">Recovery code</p>
+          <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 font-semibold">
+            {manager.screen?.texts?.recoveryCodeLabel ?? 'Recovery code'}
+          </p>
           <code className="text-xl font-mono font-bold text-gray-900 tracking-widest break-all">{code}</code>
         </div>
       )}
@@ -40,7 +42,7 @@ export const RecoveryCodeChallengeNewCodeView: React.FC<RecoveryCodeChallengeNew
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <p className="text-sm text-amber-700">
-          Keep this code private and store it somewhere secure. It will not be shown again.
+          {manager.screen?.texts?.recoveryCodeWarning ?? 'Keep this code private and store it somewhere secure. It will not be shown again.'}
         </p>
       </div>
 

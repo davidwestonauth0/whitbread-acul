@@ -2,9 +2,9 @@ import React, { useRef, useEffect, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import { AuthLinks } from "../AuthLinks";
 import Loader from "../Loader";
-import GreenButton from "../GreenButton"; // Assuming you have this
-import WhiteButton from "../WhiteButton"; // Assuming you have this
-import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+import GreenButton from "../GreenButton";
+import WhiteButton from "../WhiteButton";
+import { FloatLabelInput } from "../FloatLabelInput";
 
 type LoginPasswordFormProps = {
   loginPasswordManager: any;
@@ -19,37 +19,13 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const texts = loginPasswordManager.screen.texts;
 
   useEffect(() => {
     if (localStorage.getItem("sendOtp")) {
       localStorage.removeItem("sendOtp");
-      var form = document.getElementById(
-        "trigger-email-passwordless"
-      ) as HTMLFormElement;
+      const form = document.getElementById("trigger-email-passwordless") as HTMLFormElement;
       form.submit();
-//     }
-    //setIsLoading(false);
-//     else if (
-//       loginPasswordManager.untrustedData.submittedFormData["ulp-password"] &&
-//       loginPasswordManager.transaction.hasErrors === false
-//     ) {
-//       const username = userNameRef.current?.value ?? "";
-//       const password =
-//         loginPasswordManager.untrustedData.submittedFormData["ulp-password"];
-//
-//       const rememberDevice =
-//         loginPasswordManager.untrustedData.submittedFormData["ulp-remember-me"];
-//       var captcha = "";
-//       if (loginPasswordManager.screen.isCaptchaAvailable) {
-//         captcha = (document.getElementById("captcha") as HTMLInputElement)
-//           .value;
-//       }
-//       loginPasswordManager.login({
-//         username,
-//         password,
-//         "ulp-remember-me": rememberDevice,
-//         captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : "",
-//       });
     } else {
       setIsLoading(false);
     }
@@ -61,7 +37,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
     const username = userNameRef.current?.value ?? "";
     const password = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-    var captcha = "";
+    let captcha = "";
     if (loginPasswordManager.screen.isCaptchaAvailable) {
       captcha = (document.getElementById("captcha") as HTMLInputElement).value;
     }
@@ -71,10 +47,9 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
       "ulp-remember-me": rememberDevice,
       captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : "",
     });
-    //setIsLoading(false);
   };
 
-  const emailChange = async () => {
+  const emailChange = () => {
     setIsLoading(true);
     window.location.href = loginPasswordManager.screen.editIdentifierLink;
   };
@@ -95,105 +70,85 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           <Loader />
         </div>
       )}
-      <div className="mb-4">
-        <div className="mb-4">
-          <form onSubmit={handleSubmit}>
-            <div className="mb-4">
-              <FloatLabelInput
-                type="email"
-                id="email"
-                required
-                value={loginPasswordManager.screen.data.username}
-                disabled={isLoading}
-                label={loginPasswordManager.screen.texts.usernamePlaceholder}
-                onClick={emailChange}
-                onFocus={emailChange}
-                ref={userNameRef}
-              />
-            </div>
 
-            <div className="mb-4">
-                <FloatLabelInput
-                    id="password"
-                    label={loginPasswordManager.screen.texts?.passwordPlaceholder ?? "Password"}
-                    type="password"
-                    autoFocus
-                    autoComplete="current-password"
-                    ref={passwordRef}
-                    disabled={isLoading}
-                    required
-                />
-            </div>
+      <form onSubmit={handleSubmit}>
+        <FloatLabelInput
+          type="email"
+          id="email"
+          required
+          value={loginPasswordManager.screen.data.username}
+          disabled={isLoading}
+          label={texts.usernamePlaceholder}
+          onClick={emailChange}
+          onFocus={emailChange}
+          ref={userNameRef}
+        />
 
-            {loginPasswordManager.screen.links && (
-              <AuthLinks
-                resetPasswordLink={
-                  loginPasswordManager.screen.resetPasswordLink
-                }
-              />
-            )}
-            {loginPasswordManager.screen.isCaptchaAvailable && (
-              <div className="mb-4">
-                <AuthChallenge
-                  siteKey={loginPasswordManager.screen.captcha.siteKey}
-                />
-              </div>
-            )}
+        <FloatLabelInput
+          id="password"
+          label={texts?.passwordPlaceholder ?? "Password"}
+          type="password"
+          autoFocus
+          autoComplete="current-password"
+          ref={passwordRef}
+          disabled={isLoading}
+          required
+        />
 
-            <GreenButton
-              type="submit"
+        {loginPasswordManager.screen.links && (
+          <AuthLinks
+            resetPasswordLink={loginPasswordManager.screen.resetPasswordLink}
+            resetPasswordText={texts?.forgotPasswordText}
+          />
+        )}
+
+        {loginPasswordManager.screen.isCaptchaAvailable && (
+          <div className="mb-4">
+            <AuthChallenge siteKey={loginPasswordManager.screen.captcha.siteKey} />
+          </div>
+        )}
+
+        <GreenButton type="submit" disabled={isLoading}>
+          {texts.buttonText}
+        </GreenButton>
+
+        <div className="mt-3">
+          <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+            <input
+              id="rememberDevice"
+              name="rememberDevice"
+              type="checkbox"
+              ref={rememberDeviceRef}
               disabled={isLoading}
-            >
-              {loginPasswordManager.screen.texts.buttonText}
-            </GreenButton>
-            <div className="mb-4">
-              <label
-                htmlFor="rememberDevice"
-                className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"
-              >
-                <input
-                  id="rememberDevice"
-                  name="rememberDevice"
-                  type="checkbox"
-                  ref={rememberDeviceRef}
-                  disabled={isLoading}
-                  className="h-4 w-4 rounded border-gray-300"
-                />
-                {loginPasswordManager.screen.texts?.rememberDeviceText ?? 'Stay logged in on this device?'}
-              </label>
-            </div>
-          </form>
-
-          {loginPasswordManager.screen.data?.showSwitchToOtpButton && (
-            <>
-              <div className="mt-6">
-                <div className="relative flex items-center">
-                  <div className="flex-1 border-t border-gray-200" />
-                  <span className="px-3 text-sm text-gray-400 bg-white">
-                    {loginPasswordManager.screen.texts?.separatorText ?? 'or'}
-                  </span>
-                  <div className="flex-1 border-t border-gray-200" />
-                </div>
-              </div>
-              <div className="mb-4 mt-4">
-                <h2 className="text-xl font-bold text-left mb-2">
-                  {loginPasswordManager.screen.texts?.otpSectionTitle ?? 'One Time Passcode'}
-                </h2>
-                <p className="text-gray-600 mb-4">
-                  {loginPasswordManager.screen.texts?.otpDescription ?? "We'll send you a one time passcode via text message and email that will allow you to sign in."}
-                </p>
-              </div>
-              <WhiteButton
-                type="button"
-                onClick={handleSwitchToOtp}
-                disabled={isLoading}
-              >
-                {loginPasswordManager.screen.texts?.sendOtpButtonText ?? 'Send One Time Passcode'}
-              </WhiteButton>
-            </>
-          )}
+              className="h-4 w-4 rounded border-gray-300"
+            />
+            {texts?.rememberDeviceText ?? 'Stay logged in on this device?'}
+          </label>
         </div>
-      </div>
+      </form>
+
+      {loginPasswordManager.screen.data?.showSwitchToOtpButton && (
+        <>
+          <div className="relative flex items-center my-6">
+            <div className="flex-1 border-t border-gray-200" />
+            <span className="px-3 text-sm text-gray-400 bg-white">
+              {texts?.separatorText ?? 'or'}
+            </span>
+            <div className="flex-1 border-t border-gray-200" />
+          </div>
+
+          <h2 className="text-base font-semibold text-gray-900 mb-1">
+            {texts?.otpSectionTitle ?? 'One Time Passcode'}
+          </h2>
+          <p className="text-sm text-gray-600 mb-4">
+            {texts?.otpDescription ?? "We'll send you a one time passcode via text message and email that will allow you to sign in."}
+          </p>
+
+          <WhiteButton type="button" onClick={handleSwitchToOtp} disabled={isLoading}>
+            {texts?.sendOtpButtonText ?? 'Send One Time Passcode'}
+          </WhiteButton>
+        </>
+      )}
     </>
   );
 };

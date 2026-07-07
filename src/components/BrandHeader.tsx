@@ -1,5 +1,6 @@
 import React from 'react';
 import { useBrand } from '../context/BrandContext';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 const HotelIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -60,6 +61,7 @@ const BrandHeader: React.FC = () => {
             className="hidden sm:block hover:text-gray-900 transition-colors">
             Hotels
           </a>
+          <LanguageSwitcher />
         </div>
       </div>
     </header>

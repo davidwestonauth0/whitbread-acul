@@ -29,7 +29,7 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
       <div className="flex flex-1">
         <WelcomeSection />
         <div className="w-full md:w-7/12 lg:w-3/5 bg-white flex flex-col">
-          <div className="flex-grow flex justify-center py-10 px-6 sm:px-10">
+          <div className="flex-grow flex items-center justify-center py-10 px-6 sm:px-10">
             <div className="w-full max-w-sm">
               {showBack && (
                 <a

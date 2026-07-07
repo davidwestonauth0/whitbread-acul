@@ -8,7 +8,7 @@ export const LogoutCompleteView: React.FC<LogoutCompleteViewProps> = ({ logoutCo
   <ScreenLayout showBack={false}>
     <div className="text-center py-4">
       <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: "var(--brand-primary-light, #511E61)/10" }}>
-        <svg className="w-8 h-8" style={{ color: "var(--brand-primary)" }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-8 h-8" style={{ color: "var(--brand-primary)" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
         </svg>
       </div>

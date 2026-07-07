@@ -48,7 +48,7 @@ export const ConsentView: React.FC<ConsentViewProps> = ({ manager }) => {
           <ul className="space-y-2">
             {scopes.map((scope: any, i: number) => (
               <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                <svg className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "var(--brand-primary)" }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "var(--brand-primary)" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 {scope.description ?? scope.name}

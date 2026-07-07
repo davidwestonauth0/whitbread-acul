@@ -4,6 +4,7 @@ import { LogoutCompleteView } from '../../components/logout/LogoutCompleteView';
 
 const LogoutComplete: React.FC = () => {
   const [logoutCompleteManager] = useState(() => new LogoutCompleteInstance());
+  console.log(logoutCompleteManager);
   return <LogoutCompleteView logoutCompleteManager={logoutCompleteManager} />;
 };
 

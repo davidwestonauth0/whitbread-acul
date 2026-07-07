@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import DeviceCodeConfirmation from "@auth0/auth0-acul-js/device-code-confirmation";
 import { DeviceCodeConfirmationView } from '../../../components/device-code/DeviceCodeConfirmationView';
 
-const Login: React.FC = () => {
+const DeviceCodeConfirmationScreen: React.FC = () => {
   const [deviceCodeConfirmationManager] = useState(() => new DeviceCodeConfirmation());
   console.log(deviceCodeConfirmationManager);
 
@@ -13,4 +13,4 @@ const Login: React.FC = () => {
   );
 };
 
-export default Login;
+export default DeviceCodeConfirmationScreen;

@@ -46,6 +46,7 @@ export const LanguageSwitcher: React.FC = () => {
       state,
       action: 'change-language',
       language,
+      persist: 'session',
       'acul-sdk': '@auth0/auth0-acul-js@1.5.0',
     };
     Object.entries(fields).forEach(([name, value]) => {

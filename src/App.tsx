@@ -16,7 +16,7 @@ const PasswordlessEmail = React.lazy(() => import("./screens/PasswordlessEmail")
 const PasswordlessSms = React.lazy(() => import("./screens/PasswordlessSms"));
 
 // Identifier verification
-const VerifyEmail = React.lazy(() => import("./screens/VerifyEmail"));
+const EmailIdentifierChallenge = React.lazy(() => import("./screens/EmailIdentifierChallenge"));
 const VerifyPhone = React.lazy(() => import("./screens/VerifyPhone"));
 const PhoneIdentifierEnrollment = React.lazy(() => import("./screens/PhoneIdentifierEnrollment"));
 const EmailOtpChallenge = React.lazy(() => import("./screens/EmailOtpChallenge"));
@@ -103,6 +103,11 @@ const DeviceCodeActivationAllowed = React.lazy(() => import("./screens/device-co
 const DeviceCodeActivationDenied = React.lazy(() => import("./screens/device-code/DeviceCodeActivationDenied"));
 const DeviceCodeConfirmation = React.lazy(() => import("./screens/device-code/DeviceCodeConfirmation"));
 
+// Brute force protection
+const BruteForceProtectionUnblock = React.lazy(() => import("./screens/BruteForceProtectionUnblock"));
+const BruteForceProtectionUnblockFailure = React.lazy(() => import("./screens/BruteForceProtectionUnblockFailure"));
+const BruteForceProtectionUnblockSuccess = React.lazy(() => import("./screens/BruteForceProtectionUnblockSuccess"));
+
 // Passkey
 const PasskeyEnrollment = React.lazy(() => import("./screens/passkey/PasskeyEnrollment"));
 const PasskeyEnrollmentLocal = React.lazy(() => import("./screens/passkey/PasskeyEnrollmentLocal"));
@@ -133,7 +138,7 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
   "login-passwordless-sms-otp": PasswordlessSms,
 
   // Identifier verification
-  "email-identifier-challenge": VerifyEmail,
+  "email-identifier-challenge": EmailIdentifierChallenge,
   "phone-identifier-challenge": VerifyPhone,
   "phone-identifier-enrollment": PhoneIdentifierEnrollment,
   "email-otp-challenge": EmailOtpChallenge,
@@ -205,6 +210,11 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
   "device-code-activation-denied": DeviceCodeActivationDenied,
   "device-code-activation": DeviceCodeActivation,
   "device-code-confirmation": DeviceCodeConfirmation,
+
+  // Brute force protection
+  "brute-force-protection-unblock": BruteForceProtectionUnblock,
+  "brute-force-protection-unblock-failure": BruteForceProtectionUnblockFailure,
+  "brute-force-protection-unblock-success": BruteForceProtectionUnblockSuccess,
 
   // Passkey
   "passkey-enrollment": PasskeyEnrollment,

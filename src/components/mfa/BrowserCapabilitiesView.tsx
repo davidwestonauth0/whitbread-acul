@@ -1,17 +1,15 @@
-
 import React from 'react';
 import { ScreenLayout } from '../ScreenLayout';
 
 type BrowserCapabilitiesViewProps = {
-  browserCapsManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: () => void;
+  manager: any;
 };
 
 export const BrowserCapabilitiesView: React.FC<BrowserCapabilitiesViewProps> = ({
-  onContinue
+  manager
 }) => {
 
-  onContinue();
+  manager.detectCapabilities();
 
   return (
     <ScreenLayout showBack={false}>

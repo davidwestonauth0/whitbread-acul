@@ -3,8 +3,7 @@ import { FloatLabelInput } from "../FloatLabelInput";
 import GreenButton from "../GreenButton";
 
 type LoginSmsPasswordlessFormProps = {
-  onContinue: (username: string, otp: string, captcha: string) => void;
-  onResend: () => void;
+  manager: any;
   isCaptchaAvailable: boolean;
   username: string;
   editLink: string;
@@ -12,8 +11,7 @@ type LoginSmsPasswordlessFormProps = {
 };
 
 export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> = ({
-  onContinue,
-  onResend,
+  manager,
   editLink,
   username,
   isCaptchaAvailable,
@@ -27,7 +25,7 @@ export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> =
     const username = usernameRef.current?.value ?? "";
     const code = codeRef.current?.value ?? "";
     const captcha = captchaRef.current?.value ?? "";
-    onContinue(username, code, captcha);
+    manager.submitOTP({ username, code, captcha: manager.screen.isCaptchaAvailable ? captcha : "" });
   };
 
   return (
@@ -68,7 +66,7 @@ export const LoginSmsPasswordlessForm: React.FC<LoginSmsPasswordlessFormProps> =
         <p>
           <button
             type="button"
-            onClick={onResend}
+            onClick={() => manager.resendOTP()}
             className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
           >
             Resend

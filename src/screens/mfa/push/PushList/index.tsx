@@ -2,10 +2,8 @@ import React, { useState } from "react";
 import MfaPushList from '@auth0/auth0-acul-js/mfa-push-list';
 import { PushListView } from '../../../../components/mfa/push/PushListView';
 
-const Login: React.FC = () => {
+const PushList: React.FC = () => {
   const [pushListManager] = useState(() => new MfaPushList());
-  console.log(pushListManager);
-
   return (
     <PushListView
       pushListManager={pushListManager}
@@ -13,4 +11,4 @@ const Login: React.FC = () => {
   );
 };
 
-export default Login;
+export default PushList;

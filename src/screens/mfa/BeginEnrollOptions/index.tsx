@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import MfaBeginEnrollOptions, {
   type MfaEnrollFactorType,
 } from "@auth0/auth0-acul-js/mfa-begin-enroll-options";
@@ -20,11 +20,9 @@ enum FactorTypeEnum {
 }
 
 const MfaBeginEnrollOptionsScreen: React.FC = () => {
-  const mfaBeginEnrollOptions = new MfaBeginEnrollOptions();
-  console.log(mfaBeginEnrollOptions);
-  const {
-    tenant,
-  } = mfaBeginEnrollOptions;
+  const [manager] = useState(() => new MfaBeginEnrollOptions());
+  console.log(manager);
+  const { tenant } = manager;
 
   /** Dynamically map factor IDs to display names */
   const factorDisplayNames: Record<FactorTypeEnum, string> = {
@@ -43,7 +41,7 @@ const MfaBeginEnrollOptionsScreen: React.FC = () => {
   /** Handles user selection of an MFA factor */
   const handleFactorSelection = useCallback(async (factor: FactorTypeEnum) => {
     try {
-      await mfaBeginEnrollOptions.enroll({
+      await manager.enroll({
         action: factor as MfaEnrollFactorType,
       });
     } catch (error) {

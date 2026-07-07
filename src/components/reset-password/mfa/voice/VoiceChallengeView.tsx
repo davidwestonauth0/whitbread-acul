@@ -5,14 +5,13 @@ import GreenButton from "../../../GreenButton";
 import { FloatLabelInput } from "../../../FloatLabelInput";
 
 type VoiceChallengeViewProps = {
-  voiceChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (code: string, rememberDevice: boolean) => void;
+  manager: any;
 };
 
 export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
-  voiceChallengeManager,
-  onContinue,
+  manager,
 }) => {
+  const voiceChallengeManager = manager;
   const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -25,7 +24,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
     try {
-      await onContinue(code, rememberDevice);
+      await manager.continue({ code, rememberDevice });
     } catch (err) {
     } finally {
       setIsLoading(false);

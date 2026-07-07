@@ -3,21 +3,15 @@ import GreenButton from '../GreenButton';
 import { FloatLabelInput } from '../FloatLabelInput';
 
 type VerifyPhoneFormProps = {
-  onContinue: (code: string) => void;
-  onBack: () => void;
-  onResend: () => void;
+  manager: any;
 };
 
-export const VerifyPhoneForm: React.FC<VerifyPhoneFormProps> = ({
-  onContinue,
-  onResend,
-  onBack
-}) => {
+export const VerifyPhoneForm: React.FC<VerifyPhoneFormProps> = ({ manager }) => {
   const codeRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = () => {
     const code = codeRef.current?.value ?? "";
-    onContinue(code);
+    manager.submitPhoneChallenge({ code });
   };
 
   return (
@@ -32,14 +26,14 @@ export const VerifyPhoneForm: React.FC<VerifyPhoneFormProps> = ({
         />
         <p><button
             type="button"
-            onClick={onBack}
+            onClick={() => manager.returnToPrevious()}
             className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
             Back
         </button></p>
         <p><button
             type="button"
-            onClick={onResend}
+            onClick={() => manager.resendCode()}
             className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
             Resend

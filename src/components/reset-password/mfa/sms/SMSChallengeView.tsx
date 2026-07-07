@@ -5,13 +5,11 @@ import GreenButton from "../../../GreenButton";
 import { FloatLabelInput } from "../../../FloatLabelInput";
 
 type SMSChallengeViewProps = {
-  smsChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (code: string, rememberDevice: boolean) => void;
+  manager: any;
 };
 
 export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
-  smsChallengeManager,
-  onContinue,
+  manager: smsChallengeManager,
 }) => {
   const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
@@ -25,7 +23,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
     try {
-      await onContinue(code, rememberDevice);
+      await smsChallengeManager.continueMfaSmsChallenge({ code, rememberDevice });
     } catch (err) {
     } finally {
       setIsLoading(false);
@@ -39,7 +37,6 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
     setIsLoading(true);
 
     try {
-        console.log("in resend")
       await smsChallengeManager.resendCode();
       // Could set a success message here if needed
     } catch (err) {
@@ -69,7 +66,6 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
     try {
       await smsChallengeManager.pickSms();
     } catch (err) {
-        console.log(err);
       setIsLoading(false);
     }
   };

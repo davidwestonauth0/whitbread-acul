@@ -4,6 +4,7 @@ import { LoginEmailVerificationView } from '../../components/login/LoginEmailVer
 
 const LoginEmailVerification: React.FC = () => {
   const [manager] = useState(() => new LoginEmailVerificationInstance());
+  console.log(manager);
   return <LoginEmailVerificationView manager={manager} />;
 };
 

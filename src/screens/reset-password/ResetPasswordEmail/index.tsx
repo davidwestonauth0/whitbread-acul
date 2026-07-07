@@ -2,10 +2,8 @@ import React, { useState } from "react";
 import ResetPasswordEmail from '@auth0/auth0-acul-js/reset-password-email';
 import { ResetPasswordEmailView } from '../../../components/reset-password/ResetPasswordEmailView';
 
-const Login: React.FC = () => {
+const ResetPasswordEmailScreen: React.FC = () => {
   const [resetPasswordEmailManager] = useState(() => new ResetPasswordEmail());
-  console.log(resetPasswordEmailManager);
-
   return (
     <ResetPasswordEmailView
       resetPasswordEmailManager={resetPasswordEmailManager}
@@ -13,4 +11,4 @@ const Login: React.FC = () => {
   );
 };
 
-export default Login;
+export default ResetPasswordEmailScreen;

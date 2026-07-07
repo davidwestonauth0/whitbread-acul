@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import DeviceCodeActivationDenied from "@auth0/auth0-acul-js/device-code-activation-denied";
+import DeviceCodeActivationDeniedSdk from "@auth0/auth0-acul-js/device-code-activation-denied";
 import { DeviceCodeActivationDeniedView } from '../../../components/device-code/DeviceCodeActivationDeniedView';
 
-const Login: React.FC = () => {
-  const [deviceCodeActivationDeniedManager] = useState(() => new DeviceCodeActivationDenied());
+const DeviceCodeActivationDenied: React.FC = () => {
+  const [deviceCodeActivationDeniedManager] = useState(() => new DeviceCodeActivationDeniedSdk());
   console.log(deviceCodeActivationDeniedManager);
 
   return (
@@ -13,4 +13,4 @@ const Login: React.FC = () => {
   );
 };
 
-export default Login;
+export default DeviceCodeActivationDenied;

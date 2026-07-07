@@ -6,11 +6,11 @@ import GreenButton from "../../GreenButton"; // Assuming you have this
 import { ScreenLayout } from "../../ScreenLayout";
 
 type PhoneChallengeViewProps = {
-  phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  manager: any;
 };
 
 export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
-  phoneChallengeManager,
+  manager,
 }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -20,7 +20,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   const handleContinue = async (type: ContinueOptions["type"]) => {
     setIsLoading(true);
     try {
-      await phoneChallengeManager.continue({ type });
+      await manager.continue({ type });
     } catch (err) {
       setIsLoading(false);
     }
@@ -32,7 +32,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   const handlePickPhone = async (): Promise<void> => {
     setIsLoading(true);
     try {
-      await phoneChallengeManager.pickPhone();
+      await manager.pickPhone();
     } catch (err) {
       setIsLoading(false);
     }
@@ -44,7 +44,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   const handleTryAnotherMethod = async (): Promise<void> => {
     setIsLoading(true);
     try {
-      await phoneChallengeManager.tryAnotherMethod();
+      await manager.tryAnotherMethod();
     } catch (err) {
       setIsLoading(false);
     }
@@ -53,17 +53,17 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   return (
     <ScreenLayout>
       <h2 className="text-2xl font-bold text-gray-900 mb-2">
-        {phoneChallengeManager.screen.texts?.title ?? 'Verify Your Identity'}
+        {manager.screen.texts?.title ?? 'Verify Your Identity'}
       </h2>
-      <p className="text-gray-600 mb-6">{phoneChallengeManager.screen.texts?.description ?? 'Choose how to receive your verification code'} <b>{phoneChallengeManager.screen.data.phoneNumber}</b></p>
+      <p className="text-gray-600 mb-6">{manager.screen.texts?.description ?? 'Choose how to receive your verification code'} <b>{manager.screen.data.phoneNumber}</b></p>
       {isLoading && (
         <div className="flex-grow flex items-center justify-center">
           <Loader />
         </div>
       )}
-      <ErrorMessageNew title={phoneChallengeManager.screen.texts?.errorTitle ?? 'Could not verify you'} errors={phoneChallengeManager.transaction.errors} />
-      {phoneChallengeManager.user.enrolledPhoneNumbers &&
-        phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
+      <ErrorMessageNew title={manager.screen.texts?.errorTitle ?? 'Could not verify you'} errors={manager.transaction.errors} />
+      {manager.user.enrolledPhoneNumbers &&
+        manager.user.enrolledPhoneNumbers.length > 1 && (
           <div>
             <button
               type="button"
@@ -71,7 +71,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               disabled={isLoading}
               className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
             >
-              {phoneChallengeManager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
+              {manager.screen.texts?.pickPhoneText ?? 'Use a different phone number'}
             </button>
           </div>
         )}
@@ -80,14 +80,14 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
         onClick={() => handleContinue("voice")}
         disabled={isLoading}
       >
-        {phoneChallengeManager.screen.texts?.voiceCallText ?? 'Receive code via a Voice call'}
+        {manager.screen.texts?.voiceCallText ?? 'Receive code via a Voice call'}
       </GreenButton>
 
       <GreenButton
         onClick={() => handleContinue("sms")}
         disabled={isLoading}
       >
-        {phoneChallengeManager.screen.texts?.smsText ?? 'Receive code via SMS'}
+        {manager.screen.texts?.smsText ?? 'Receive code via SMS'}
       </GreenButton>
 
       <div>
@@ -97,7 +97,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
           disabled={isLoading}
           className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
-          {phoneChallengeManager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
+          {manager.screen.texts?.pickAuthenticatorText ?? 'Try another method'}
         </button>
       </div>
     </ScreenLayout>

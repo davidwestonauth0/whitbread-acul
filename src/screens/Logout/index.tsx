@@ -4,6 +4,7 @@ import { LogoutView } from '../../components/logout/LogoutView';
 
 const Logout: React.FC = () => {
   const [logoutManager] = useState(() => new LogoutInstance());
+  console.log(logoutManager);
   return <LogoutView logoutManager={logoutManager} />;
 };
 

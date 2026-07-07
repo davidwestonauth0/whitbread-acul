@@ -2,16 +2,15 @@ import React, { useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
 import { LoginView } from '../../components/login/LoginView';
 
-const Login: React.FC = () => {
-  const [loginIdManager] = useState(() => new LoginIdInstance());
-   console.log(loginIdManager);
-  
+const LoginId: React.FC = () => {
+  const [manager] = useState(() => new LoginIdInstance());
+  console.log(manager);
 
   return (
     <LoginView
-      loginIdManager={loginIdManager}
+      manager={manager}
     />
   );
 };
 
-export default Login;
+export default LoginId;

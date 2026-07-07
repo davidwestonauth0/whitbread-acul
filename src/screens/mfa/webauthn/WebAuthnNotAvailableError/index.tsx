@@ -4,7 +4,7 @@ import { WebAuthnNotAvailableErrorView } from '../../../../components/mfa/webaut
 
 const WebAuthnNotAvailableError: React.FC = () => {
   const [manager] = useState(() => new WebAuthnNotAvailableErrorInstance());
-  return <WebAuthnNotAvailableErrorView manager={manager} />;
+return <WebAuthnNotAvailableErrorView manager={manager} />;
 };
 
 export default WebAuthnNotAvailableError;

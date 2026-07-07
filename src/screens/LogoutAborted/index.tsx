@@ -4,6 +4,7 @@ import { LogoutAbortedView } from '../../components/logout/LogoutAbortedView';
 
 const LogoutAborted: React.FC = () => {
   const [logoutAbortedManager] = useState(() => new LogoutAbortedInstance());
+  console.log(logoutAbortedManager);
   return <LogoutAbortedView logoutAbortedManager={logoutAbortedManager} />;
 };
 

@@ -2,10 +2,8 @@ import React, { useState } from "react";
 import OrganizationPicker from "@auth0/auth0-acul-js/organization-picker";
 import { OrgPickerView } from '../../../components/organizations/OrgPickerView';
 
-const Login: React.FC = () => {
+const OrgPicker: React.FC = () => {
   const [orgPickerManager] = useState(() => new OrganizationPicker());
-    console.log(orgPickerManager);
-
   return (
     <OrgPickerView
       orgPickerManager={orgPickerManager}
@@ -13,4 +11,4 @@ const Login: React.FC = () => {
   );
 };
 
-export default Login;
+export default OrgPicker;

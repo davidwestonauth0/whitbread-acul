@@ -5,13 +5,11 @@ import GreenButton from "../../../GreenButton";
 import { FloatLabelInput } from "../../../FloatLabelInput";
 
 type OTPChallengeViewProps = {
-  otpChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (code: string, rememberDevice: boolean) => void;
+  manager: any;
 };
 
 export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
-  otpChallengeManager,
-  onContinue,
+  manager: otpChallengeManager,
 }) => {
   const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
@@ -35,7 +33,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
     try {
-      await onContinue(code, rememberDevice);
+      await otpChallengeManager.continue({ code, rememberDevice });
     } catch (err) {
     } finally {
       setIsLoading(false);

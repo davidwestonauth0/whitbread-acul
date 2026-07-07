@@ -4,6 +4,7 @@ import { CustomizedConsentView } from '../../components/consent/CustomizedConsen
 
 const CustomizedConsent: React.FC = () => {
   const [manager] = useState(() => new CustomizedConsentInstance());
+  console.log(manager);
   return <CustomizedConsentView manager={manager} />;
 };
 

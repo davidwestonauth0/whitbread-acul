@@ -5,45 +5,44 @@ import GreenButton from "../../../GreenButton";
 import { FloatLabelInput } from "../../../FloatLabelInput";
 
 type RecoveryCodeChallengeViewProps = {
-  recoveryCodeChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (code: string) => void;
+  manager: any;
 };
 
 export const RecoveryCodeChallengeView: React.FC<
   RecoveryCodeChallengeViewProps
-> = ({ recoveryCodeChallengeManager, onContinue }) => {
+> = ({ manager }) => {
   const codeRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const code = codeRef.current?.value ?? "";
-    onContinue(code);
+    manager.continue(code);
   };
 
   const handleTryAnotherMethod = async () => {
-    await recoveryCodeChallengeManager.tryAnotherMethod();
+    await manager.tryAnotherMethod();
   };
 
   return (
     <ScreenLayout>
-      <h2 className="text-3xl font-bold mb-6">{recoveryCodeChallengeManager.screen.texts?.title ?? 'Verify your identity'}</h2>
+      <h2 className="text-3xl font-bold mb-6">{manager.screen.texts?.title ?? 'Verify your identity'}</h2>
       <p>
-        {recoveryCodeChallengeManager.screen.texts?.description ?? 'Enter your recovery code.'}
+        {manager.screen.texts?.description ?? 'Enter your recovery code.'}
       </p>
-      <ErrorMessageNew title="An error occurred" errors={recoveryCodeChallengeManager.transaction.errors} />
+      <ErrorMessageNew title="An error occurred" errors={manager.transaction.errors} />
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
           <FloatLabelInput
             type="text"
             id="code"
-            label={recoveryCodeChallengeManager.screen.texts?.recoveryCodeLabel ?? 'Recovery Code'}
+            label={manager.screen.texts?.recoveryCodeLabel ?? 'Recovery Code'}
             ref={codeRef}
             required
             autoFocus
           />
         </div>
         <GreenButton type="submit">
-          {recoveryCodeChallengeManager.screen.texts?.buttonText ?? 'Continue'}
+          {manager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
       </form>
 
@@ -53,7 +52,7 @@ export const RecoveryCodeChallengeView: React.FC<
           onClick={handleTryAnotherMethod}
           className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
-          {recoveryCodeChallengeManager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
+          {manager.screen.texts?.tryAnotherMethodText ?? 'Try another method'}
         </button>
       </div>
     </ScreenLayout>

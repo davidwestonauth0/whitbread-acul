@@ -5,14 +5,12 @@ import GreenButton from "../../../GreenButton";
 import { FloatLabelInput } from "../../../FloatLabelInput";
 
 type EmailChallengeViewProps = {
-  emailChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (code: string, rememberDevice: boolean) => void;
+  manager: any;
 };
 
 export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
-  emailChallengeManager,
-  onContinue,
-    }) => {
+  manager: emailChallengeManager,
+}) => {
   const codeRef = useRef<HTMLInputElement>(null);
     const rememberDeviceRef = useRef<HTMLInputElement>(null);
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -34,7 +32,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
       const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
       try {
-        await onContinue(code, rememberDevice);
+        await emailChallengeManager.continue({ code, rememberDevice });
       } catch (err) {
       } finally {
         setIsLoading(false);

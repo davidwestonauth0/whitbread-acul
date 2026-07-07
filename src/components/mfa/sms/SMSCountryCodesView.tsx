@@ -11,20 +11,17 @@ const SMSCountryCodesView: React.FC = () => {
   code = code.toLowerCase();
 
   const handleCountrySelect = async (
-    value: string,
+    _value: string,
     data: any,
-    event: any,
-    formattedValue: string
+    _event: any,
+    _formattedValue: string
   ) => {
-      console.log(data);
-      console.log(event);
-      console.log(formattedValue);
-      console.log(value);
     try {
       await mfaCountryCodes.selectCountryCode({
         country_code: data.countryCode.toUpperCase(),
         phone_prefix: data.dialCode,
       });
+
     } catch (error) {
       console.error("Failed to select country code:", error);
     }

@@ -2,16 +2,13 @@ import React, { useState } from "react";
 import ResetPasswordError from '@auth0/auth0-acul-js/reset-password-error';
 import { ResetPasswordErrorView } from '../../../components/reset-password/ResetPasswordErrorView';
 
-const Login: React.FC = () => {
-  const [resetPasswordErrorManager] = useState(() => new ResetPasswordError());
-  console.log(resetPasswordErrorManager);
-
-
+const ResetPasswordErrorScreen: React.FC = () => {
+  const [manager] = useState(() => new ResetPasswordError());
   return (
     <ResetPasswordErrorView
-      resetPasswordErrorManager={resetPasswordErrorManager}
+      resetPasswordErrorManager={manager}
     />
   );
 };
 
-export default Login;
+export default ResetPasswordErrorScreen;

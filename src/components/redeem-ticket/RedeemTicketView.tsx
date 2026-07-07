@@ -1,16 +1,15 @@
-// components/LoginView.tsx
 import React from 'react';
 import { ScreenLayout } from '../ScreenLayout';
 
 type RedeemTicketViewProps = {
-  onContinue: () => void;
+  manager: any;
 };
 
 export const RedeemTicketView: React.FC<RedeemTicketViewProps> = ({
-  onContinue
+  manager
 }) => {
 
-  onContinue()
+  manager.continue()
 
   return (
     <ScreenLayout showBack={false}>

@@ -5,12 +5,12 @@ import Loader from "../../Loader";
 import { ScreenLayout } from "../../ScreenLayout";
 
 type RecoveryCodeChallengeViewProps = {
-  recoveryCodeChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  manager: any;
 };
 
 export const RecoveryCodeChallengeView: React.FC<
   RecoveryCodeChallengeViewProps
-> = ({ recoveryCodeChallengeManager }) => {
+> = ({ manager }) => {
   const codeRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -18,23 +18,23 @@ export const RecoveryCodeChallengeView: React.FC<
     e.preventDefault();
     setIsLoading(true)
     const code = codeRef.current?.value ?? "";
-    recoveryCodeChallengeManager.continue({ code: code });
+    manager.continue({ code: code });
   };
 
   const handleTryAnotherMethod = async () => {
     setIsLoading(true);
-    await recoveryCodeChallengeManager.tryAnotherMethod();
+    await manager.tryAnotherMethod();
   };
 
   return (
     <ScreenLayout>
       <h2 className="text-2xl font-bold text-gray-900 mb-2">
-        {recoveryCodeChallengeManager.screen.texts.title}
+        {manager.screen.texts.title}
       </h2>
-      <p className="text-gray-600 mb-6">{recoveryCodeChallengeManager.screen.texts.description}</p>
+      <p className="text-gray-600 mb-6">{manager.screen.texts.description}</p>
       <ErrorMessageNew
         title="An error occurred"
-        errors={recoveryCodeChallengeManager.transaction.errors}
+        errors={manager.transaction.errors}
       />
         {isLoading && (
           <div className="flex-grow flex items-center justify-center">
@@ -47,7 +47,7 @@ export const RecoveryCodeChallengeView: React.FC<
             htmlFor="code"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            {recoveryCodeChallengeManager.screen.texts.placeholder}
+            {manager.screen.texts.placeholder}
           </label>
           <input
             type="code"
@@ -60,7 +60,7 @@ export const RecoveryCodeChallengeView: React.FC<
           />
         </div>
         <GreenButton type="submit" disabled={isLoading}>
-          {recoveryCodeChallengeManager.screen.texts.description}
+          {manager.screen.texts.description}
         </GreenButton>
       </form>
 
@@ -71,7 +71,7 @@ export const RecoveryCodeChallengeView: React.FC<
           disabled={isLoading}
           className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
-          {recoveryCodeChallengeManager.screen.texts.pickAuthenticatorText}
+          {manager.screen.texts.pickAuthenticatorText}
         </button>
       </div>
     </ScreenLayout>

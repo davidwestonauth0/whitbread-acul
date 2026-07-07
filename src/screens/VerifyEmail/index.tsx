@@ -1,19 +1,6 @@
-import React, { useState } from "react";
-import VerifyEmailInstance from "@auth0/auth0-acul-js/email-identifier-challenge";
-import { VerifyEmailView } from '../../components/verify-email/VerifyEmailView';
+import React from "react";
 
-const Login: React.FC = () => {
-  const [verifyEmailManager] = useState(() => new VerifyEmailInstance());
-  console.log(verifyEmailManager);
+// This screen (email-identifier-challenge) has been superseded by the EmailIdentifierChallenge screen.
+const VerifyEmail: React.FC = () => null;
 
-
-
-
-  return (
-    <VerifyEmailView
-      verifyEmailManager={verifyEmailManager}
-    />
-  );
-};
-
-export default Login;
+export default VerifyEmail;

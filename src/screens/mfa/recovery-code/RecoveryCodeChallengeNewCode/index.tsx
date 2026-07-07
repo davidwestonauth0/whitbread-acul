@@ -4,6 +4,7 @@ import { RecoveryCodeChallengeNewCodeView } from '../../../../components/mfa/rec
 
 const RecoveryCodeChallengeNewCode: React.FC = () => {
   const [manager] = useState(() => new RecoveryCodeChallengeNewCodeInstance());
+  console.log(manager);
   return <RecoveryCodeChallengeNewCodeView manager={manager} />;
 };
 

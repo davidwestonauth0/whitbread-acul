@@ -76,9 +76,16 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
   const emailChange = async () => {
     setIsLoading(true);
-    console.log("in email change");
     window.location.href = loginPasswordManager.screen.editIdentifierLink;
-    //setIsLoading(false);
+  };
+
+  const handleSwitchToOtp = async () => {
+    setIsLoading(true);
+    try {
+      await loginPasswordManager.switchToOtp();
+    } catch {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -157,41 +164,34 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             </div>
           </form>
 
-          <div className="mt-6">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
+          {loginPasswordManager.screen.data?.showSwitchToOtpButton && (
+            <>
+              <div className="mt-6">
+                <div className="relative flex items-center">
+                  <div className="flex-1 border-t border-gray-200" />
+                  <span className="px-3 text-sm text-gray-400 bg-white">
+                    {loginPasswordManager.screen.texts?.separatorText ?? 'or'}
+                  </span>
+                  <div className="flex-1 border-t border-gray-200" />
+                </div>
               </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">{loginPasswordManager.screen.texts?.separatorText ?? 'Or continue with'}</span>
+              <div className="mb-4 mt-4">
+                <h2 className="text-xl font-bold text-left mb-2">
+                  {loginPasswordManager.screen.texts?.otpSectionTitle ?? 'One Time Passcode'}
+                </h2>
+                <p className="text-gray-600 mb-4">
+                  {loginPasswordManager.screen.texts?.otpDescription ?? "We'll send you a one time passcode via text message and email that will allow you to sign in."}
+                </p>
               </div>
-            </div>
-          </div>
-          <div className="mb-4">
-            <h2 className="text-xl font-bold text-left mb-2">
-              {loginPasswordManager.screen.texts?.otpSectionTitle ?? 'One Time Passcode'}
-            </h2>
-            <p className="text-gray-600 mb-6">
-              {loginPasswordManager.screen.texts?.otpDescription ?? "We'll send you a one time passcode via text message and email that will allow you to sign in."}
-            </p>
-          </div>
-          <form
-            method="post"
-            id="trigger-email-passwordless"
-            data-form-secondary="true"
-          >
-            <input
-              type="hidden"
-              name="state"
-              value={loginPasswordManager.transaction.state}
-            ></input>
-            <input type="hidden" name="connection" value="email"></input>
-            <WhiteButton
-              type="submit"
-            >
-              {loginPasswordManager.screen.texts?.sendOtpButtonText ?? 'Send One Time Passcode'}
-            </WhiteButton>
-          </form>
+              <WhiteButton
+                type="button"
+                onClick={handleSwitchToOtp}
+                disabled={isLoading}
+              >
+                {loginPasswordManager.screen.texts?.sendOtpButtonText ?? 'Send One Time Passcode'}
+              </WhiteButton>
+            </>
+          )}
         </div>
       </div>
     </>

@@ -1,101 +1,33 @@
 import React, { useRef, useState } from "react";
-//import axios from 'axios'
-// import { AuthLinks } from "../AuthLinks";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
-import GreenButton from "../GreenButton"; // Assuming you have this
-import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+import GreenButton from "../GreenButton";
+import {FloatLabelInput} from "../FloatLabelInput";
 
-
-type LoginFormProps = {
-  loginIdManager: any;
+type Props = {
+  manager: any;
 };
 
-export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
+export const LoginForm: React.FC<Props> = ({ manager }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-
-  //   async function findUserByEmail(email: string) {
-  //
-  //       try {
-  //         // Use await to wait for the axios GET request to complete.
-  //         const response = await axios.get('https://customer-api.threedemos.westondemos.co.uk/check-email?email='+email);
-  //
-  //         // The data from the response is available in the 'data' property.
-  //         console.log('✅ API call successful. Data received:');
-  //         console.log(JSON.stringify(response.data, null, 2));
-  //         console.log(response.data.length);
-  //
-  //         return response.data.length;
-  //       } catch (error: any) {
-  //         if (error.response) {
-  //           // The request was made and the server responded with a non-2xx status code
-  //
-  //         } else if (error.request) {
-  //           // The request was made but no response was received
-  //           console.error('Error: No response received from the server.', error.request);
-  //         } else {
-  //           // Something else happened in setting up the request
-  //           console.error('Error:', error.message);
-  //         }
-  //         return 0;
-  //         }
-  //   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     const username = userNameRef.current?.value ?? "";
 
-    //var length = await findUserByEmail(username);
-
-    //if (length > 0) {
     var captcha = "";
-    if (loginIdManager.screen.isCaptchaAvailable) {
+    if (manager.screen.isCaptchaAvailable) {
       captcha = (document.getElementById("captcha") as HTMLInputElement).value;
     }
-    loginIdManager.login({
+    manager.login({
       username,
-      captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : "",
+      captcha: manager.screen.isCaptchaAvailable ? captcha : "",
     });
 
-    //} else {
-    //
-    //    window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-    //}
     setIsLoading(false);
   };
-
-  //     const handleChange = async () => {
-  //         console.log("in change");
-  //         const username = userNameRef.current?.value ?? "";
-  //             if (username !== "") {
-  //             setIsLoading(true);
-  //             var length = await findUserByEmail(username);
-  //
-  //             if (length > 0) {
-  //                 var captcha = "";
-  //                 if (loginIdManager.screen.isCaptchaAvailable) {
-  //                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
-  //                 }
-  //                 loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
-  //
-  //             } else {
-  //                 window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-  //                 //document.getElementById("dynamic-register").style="display;block"
-  //
-  //             }
-  //             setIsLoading(false)
-  //         }
-  //     };
-
-  //     const switchSignup = async () => {
-  //         const username = userNameRef.current?.value ?? "";
-  //             if (username !== "") {
-  //                 window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-  //             }
-  //
-  //     };
 
   return (
     <>
@@ -110,7 +42,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
             <FloatLabelInput
               type="email"
               id="email"
-              label={loginIdManager.screen.texts.emailPlaceholder}
+              label={manager.screen.texts.emailPlaceholder}
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               required
               autoFocus
@@ -119,10 +51,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
             />
           </div>
 
-
-          {loginIdManager.screen.isCaptchaAvailable && (
+          {manager.screen.isCaptchaAvailable && (
             <div className="mb-4">
-              <AuthChallenge siteKey={loginIdManager.screen.captcha.siteKey} />
+              <AuthChallenge siteKey={manager.screen.captcha.siteKey} />
             </div>
           )}
 
@@ -130,7 +61,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
             type="submit"
             disabled={isLoading}
           >
-            {loginIdManager.screen.texts.buttonText}
+            {manager.screen.texts.buttonText}
           </GreenButton>
         </form>
       </div>

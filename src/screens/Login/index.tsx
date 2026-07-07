@@ -4,8 +4,7 @@ import { LoginAndPasswordView } from '../../components/login/LoginAndPasswordVie
 
 const Login: React.FC = () => {
   const [loginManager] = useState(() => new LoginInstance());
-   console.log(loginManager);
-
+  console.log(loginManager);
   return (
     <LoginAndPasswordView
       loginManager={loginManager}

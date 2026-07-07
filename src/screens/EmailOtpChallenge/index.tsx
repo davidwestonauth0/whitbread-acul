@@ -4,6 +4,7 @@ import { EmailOtpChallengeView } from '../../components/email-otp/EmailOtpChalle
 
 const EmailOtpChallenge: React.FC = () => {
   const [manager] = useState(() => new EmailOtpChallengeInstance());
+  console.log(manager);
   return <EmailOtpChallengeView manager={manager} />;
 };
 

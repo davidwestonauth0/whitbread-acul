@@ -4,6 +4,7 @@ import { ConsentView } from '../../components/consent/ConsentView';
 
 const Consent: React.FC = () => {
   const [manager] = useState(() => new ConsentInstance());
+  console.log(manager);
   return <ConsentView manager={manager} />;
 };
 

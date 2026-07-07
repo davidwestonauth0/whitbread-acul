@@ -4,6 +4,7 @@ import { PhoneIdentifierEnrollmentView } from '../../components/phone/PhoneIdent
 
 const PhoneIdentifierEnrollment: React.FC = () => {
   const [manager] = useState(() => new PhoneIdentifierEnrollmentInstance());
+  console.log(manager);
   return <PhoneIdentifierEnrollmentView manager={manager} />;
 };
 

@@ -4,16 +4,14 @@ import { ErrorMessageNew } from '../ErrorMessageNew';
 import GreenButton from '../GreenButton';
 
 type AcceptInviteViewProps = {
-  acceptInviteManager: any;
-  onContinue: () => void;
+  manager: any;
 };
 
 export const AcceptInviteView: React.FC<AcceptInviteViewProps> = ({
-  acceptInviteManager,
-  onContinue,
+  manager,
 }) => {
-  const org = acceptInviteManager.organization;
-  const screenData = acceptInviteManager.screen.data;
+  const org = manager.organization;
+  const screenData = manager.screen.data;
   const orgName = org?.displayName ?? org?.name;
   const logoUrl = org?.branding?.logoUrl;
   const inviter = screenData?.inviter;
@@ -38,9 +36,9 @@ export const AcceptInviteView: React.FC<AcceptInviteViewProps> = ({
           {email}
         </div>
       )}
-      <ErrorMessageNew title="Could not accept invitation" errors={acceptInviteManager.transaction.errors} />
-      <GreenButton type="button" onClick={onContinue}>
-        {acceptInviteManager.screen.texts?.buttonText ?? 'Accept invitation'}
+      <ErrorMessageNew title="Could not accept invitation" errors={manager.transaction.errors} />
+      <GreenButton type="button" onClick={() => manager.acceptInvitation()}>
+        {manager.screen.texts?.buttonText ?? 'Accept invitation'}
       </GreenButton>
     </ScreenLayout>
   );

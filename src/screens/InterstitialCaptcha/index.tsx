@@ -4,6 +4,7 @@ import { InterstitialCaptchaView } from '../../components/captcha/InterstitialCa
 
 const InterstitialCaptcha: React.FC = () => {
   const [manager] = useState(() => new InterstitialCaptchaInstance());
+  console.log(manager);
   return <InterstitialCaptchaView manager={manager} />;
 };
 

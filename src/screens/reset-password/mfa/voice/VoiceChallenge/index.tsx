@@ -2,21 +2,9 @@ import React, { useState } from "react";
 import MfaVoiceChallenge from '@auth0/auth0-acul-js/reset-password-mfa-voice-challenge';
 import { VoiceChallengeView } from '../../../../../components/reset-password/mfa/voice/VoiceChallengeView';
 
-const Login: React.FC = () => {
-  const [voiceChallengeManager] = useState(() => new MfaVoiceChallenge());
-    console.log(voiceChallengeManager);
-  
-
-  const handleContinue = (code: string, rememberDevice: boolean) => {
-   voiceChallengeManager.continue({code, rememberDevice})
-  };
-
-  return (
-    <VoiceChallengeView
-      voiceChallengeManager={voiceChallengeManager}
-      onContinue={handleContinue}
-    />
-  );
+const VoiceChallenge: React.FC = () => {
+  const [manager] = useState(() => new MfaVoiceChallenge());
+  return <VoiceChallengeView manager={manager} />;
 };
 
-export default Login;
+export default VoiceChallenge;

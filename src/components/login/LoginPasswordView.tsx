@@ -34,7 +34,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPassw
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
+      <a href={loginPasswordManager.screen.signupLink ?? undefined}>
         <WhiteButton>
           {loginPasswordManager.screen.texts?.signupActionLinkText ?? 'Sign up'}
         </WhiteButton>

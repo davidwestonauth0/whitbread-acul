@@ -44,7 +44,7 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <a href="https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup">
+      <a href={manager.screen.signupLink ?? undefined}>
         <WhiteButton>
           {manager.screen.texts.signupActionLinkText}
         </WhiteButton>

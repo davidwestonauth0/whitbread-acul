@@ -12,48 +12,45 @@ export const WelcomeSection: React.FC = () => {
 
   return (
     <div
-      className="hidden md:flex md:w-5/12 lg:w-2/5 flex-col justify-between relative"
+      className="hidden md:flex md:w-5/12 lg:w-2/5 flex-col relative"
       style={{ backgroundColor: brand.panelBg }}
     >
-      <div className="flex flex-col justify-center flex-1 p-10 lg:p-12">
-        <div className="max-w-xs">
-          <h2
-            className="text-2xl lg:text-3xl font-bold mb-3 leading-tight"
-            style={{ color: brand.panelText }}
-          >
-            {brand.promoHeadline}
-          </h2>
-          <p
-            className="text-sm leading-relaxed mb-8"
-            style={{ color: `${brand.panelText}cc` }}
-          >
-            {brand.promoSubline}
-          </p>
+      <div className="flex flex-col justify-center flex-1 px-10 py-16 lg:px-14">
+        <h2
+          className="text-3xl lg:text-4xl font-bold mb-4 leading-tight"
+          style={{ color: brand.panelText }}
+        >
+          {brand.promoHeadline}
+        </h2>
+        <p
+          className="text-sm leading-relaxed mb-10"
+          style={{ color: `${brand.panelText}cc` }}
+        >
+          {brand.promoSubline}
+        </p>
 
-          <ul className="space-y-5">
-            {brand.promoBenefits.map((benefit, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <div
-                  className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                  style={{ backgroundColor: brand.panelMuted, color: brand.panelText }}
-                >
-                  <CheckIcon />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm" style={{ color: brand.panelText }}>
-                    {benefit.title}
-                  </p>
-                  <p className="text-sm mt-0.5" style={{ color: `${brand.panelText}b3` }}>
-                    {benefit.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="space-y-6">
+          {brand.promoBenefits.map((benefit, i) => (
+            <li key={i} className="flex items-start gap-4">
+              <div
+                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
+                style={{ backgroundColor: brand.panelMuted, color: brand.panelText }}
+              >
+                <CheckIcon />
+              </div>
+              <div>
+                <p className="font-semibold text-sm leading-snug" style={{ color: brand.panelText }}>
+                  {benefit.title}
+                </p>
+                <p className="text-sm mt-1 leading-relaxed" style={{ color: `${brand.panelText}b3` }}>
+                  {benefit.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Subtle bottom decoration */}
       <div
         className="h-1.5 w-full opacity-30"
         style={{ background: `linear-gradient(to right, ${brand.panelText}00, ${brand.panelText}, ${brand.panelText}00)` }}

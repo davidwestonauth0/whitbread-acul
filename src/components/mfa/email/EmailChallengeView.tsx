@@ -1,128 +1,137 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
+import OtpInput from "react-otp-input";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import GreenButton from "../../GreenButton";
 import Loader from "../../Loader";
 import { ScreenLayout } from "../../ScreenLayout";
 
 type EmailChallengeViewProps = {
-  emailChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  emailChallengeManager: any;
 };
 
 export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
   emailChallengeManager,
 }) => {
-  const codeRef = useRef<HTMLInputElement>(null);
-  const rememberDeviceRef = useRef<HTMLInputElement>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [otp, setOtp] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const texts = emailChallengeManager.screen.texts;
+  const numInputs = 6;
 
-  const handleTryAnotherMethod = async (): Promise<void> => {
-    setIsLoading(true);
-    try {
-      await emailChallengeManager.tryAnotherMethod();
-    } catch (err) {
-      setIsLoading(false);
-    }
-  };
-
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>
-  ): Promise<void> => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (otp.length < numInputs) return;
     setIsLoading(true);
-    const code = codeRef.current?.value ?? "";
-    const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-
     try {
-      await emailChallengeManager.continue({ code, rememberDevice });
-    } catch (err) {
-    } finally {
+      await emailChallengeManager.continue({ code: otp, rememberDevice: false });
+    } catch {
       setIsLoading(false);
     }
   };
 
-  const handleResendCode = async (): Promise<void> => {
+  const handleResend = async () => {
     setIsLoading(true);
     try {
       await emailChallengeManager.resendCode();
-      // Could set a success message here if needed
-    } catch (err) {
+    } catch {
     } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleTryAnotherMethod = async () => {
+    setIsLoading(true);
+    try {
+      await emailChallengeManager.tryAnotherMethod();
+    } catch {
       setIsLoading(false);
     }
   };
 
   return (
     <ScreenLayout>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">
-        {emailChallengeManager.screen.texts.title}
-      </h2>
-      <p className="text-gray-600 mb-6">
-        {emailChallengeManager.screen.texts.description} <b>{emailChallengeManager.screen.data.email}</b>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        {texts?.title ?? "Check your email"}
+      </h1>
+      <p className="text-gray-600 mb-1">
+        {texts?.description ?? "We've sent a code to"}{" "}
+        <span className="font-semibold text-gray-900">
+          {emailChallengeManager.screen.data?.email}
+        </span>
       </p>
-      <ErrorMessageNew title="An error occurred" errors={emailChallengeManager.transaction.errors} />
-        {isLoading && (
-          <div className="flex-grow flex items-center justify-center">
-            <Loader />
-          </div>
-        )}
+      <p className="text-sm text-gray-500 mb-6">
+        {texts?.checkInboxText ?? "Enter the code below to continue."}
+      </p>
+
+      {isLoading && (
+        <div className="flex justify-center my-2">
+          <Loader />
+        </div>
+      )}
+
+      <ErrorMessageNew
+        title={texts?.errorTitle ?? "Could not verify code"}
+        errors={emailChallengeManager.transaction.errors}
+      />
+
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
-          <label
-            htmlFor="code"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-           {emailChallengeManager.screen.texts.placeholder}
-          </label>
-          <input
-            type="code"
-            id="code"
-            autoFocus
-            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-            required
-            ref={codeRef}
+          <OtpInput
+            value={otp}
+            onChange={setOtp}
+            numInputs={numInputs}
+            inputType="number"
+            renderInput={(props) => (
+              <input
+                {...props}
+                className="flex-1 min-w-0 h-12 text-center border border-gray-300 rounded-lg text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:border-[var(--brand-primary)]"
+              />
+            )}
+            containerStyle={{ display: "flex", gap: "8px" }}
           />
         </div>
-        {emailChallengeManager.screen.data.showRememberDevice && (
+
+        {emailChallengeManager.screen.data?.showRememberDevice && (
           <div className="mb-4">
-            <label
-              htmlFor="rememberDevice"
-              className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
-            >
+            <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
               <input
                 id="rememberDevice"
-                name="rememberDevice"
                 type="checkbox"
-                ref={rememberDeviceRef}
                 disabled={isLoading}
-                className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                className="h-4 w-4 rounded border-gray-300"
               />
-              {emailChallengeManager.screen.texts.rememberMeText}
+              {texts?.rememberMeText ?? "Remember this device for 30 days"}
             </label>
           </div>
         )}
-        <GreenButton type="submit" disabled={isLoading}>
-          {emailChallengeManager.screen.texts.buttonText}
+
+        <GreenButton type="submit" disabled={isLoading || otp.length < numInputs}>
+          {texts?.buttonText ?? "Continue"}
         </GreenButton>
       </form>
-      <div>
-        <button
-          type="button"
-          onClick={handleResendCode}
-          disabled={isLoading}
-          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
-        >
-          {emailChallengeManager.screen.texts?.resendText ?? 'Resend code'}
-        </button>
-      </div>
-      <div>
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={isLoading}
-          className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
-        >
-          {emailChallengeManager.screen.texts.pickAuthenticatorText}
-        </button>
+
+      <div className="mt-4 space-y-2">
+        <div>
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={isLoading}
+            className="text-sm font-semibold hover:underline disabled:opacity-50"
+            style={{ color: "var(--brand-primary)" }}
+          >
+            {texts?.resendActionText ?? "Didn't receive an email?"}
+          </button>
+        </div>
+        <div>
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={isLoading}
+            className="text-sm font-semibold hover:underline disabled:opacity-50"
+            style={{ color: "var(--brand-primary)" }}
+          >
+            {texts?.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        </div>
       </div>
     </ScreenLayout>
   );

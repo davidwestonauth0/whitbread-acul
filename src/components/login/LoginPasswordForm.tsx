@@ -67,25 +67,25 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
       )}
 
       <form onSubmit={handleSubmit}>
-        <FloatLabelInput
-          type="email"
-          id="email"
-          required
-          value={loginPasswordManager.screen.data.username}
-          label={texts.usernamePlaceholder}
-          readOnly
-          ref={userNameRef}
-        />
-        {loginPasswordManager.screen.editIdentifierLink && (
-          <div className="-mt-2 mb-4">
+        <div className="mb-4 px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs text-gray-400 mb-0.5">
+              {texts?.usernamePlaceholder ?? 'Email address'}
+            </p>
+            <p className="text-sm text-gray-700 truncate">
+              {loginPasswordManager.screen.data.username}
+            </p>
+          </div>
+          {loginPasswordManager.screen.editIdentifierLink && (
             <a
               href={loginPasswordManager.screen.editIdentifierLink}
-              className="text-sm font-semibold hover:underline"
+              className="text-xs font-semibold flex-shrink-0 hover:underline"
               style={{ color: 'var(--brand-primary)' }}
             >
-              {texts?.editEmailText ?? 'Change email'}
+              {texts?.editEmailText ?? 'Change'}
             </a>
-          </div>
+          )}
+        </div>
         )}
 
         <FloatLabelInput

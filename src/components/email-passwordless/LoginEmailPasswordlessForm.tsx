@@ -78,10 +78,10 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
             renderInput={(props) => (
               <input
                 {...props}
-                className="!w-12 h-12 text-center border border-gray-300 rounded-lg text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:border-[var(--brand-primary)]"
+                className="flex-1 min-w-0 h-12 text-center border border-gray-300 rounded-lg text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:border-[var(--brand-primary)]"
               />
             )}
-            containerStyle={{ display: "flex", gap: "12px" }}
+            containerStyle={{ display: "flex", gap: "8px" }}
           />
         </div>
 

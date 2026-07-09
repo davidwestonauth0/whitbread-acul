@@ -46,28 +46,27 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
         </div>
       )}
       <form onSubmit={handleSubmit}>
-        <FloatLabelInput
-          type="email"
-          id="email"
-          label={signupPasswordManager.screen.texts.emailPlaceholder}
-          value={signupPasswordManager.screen.data.email}
-          defaultValue={signupPasswordManager.screen.data.email}
-          readOnly
-          ref={emailRef}
-        />
-        {signupPasswordManager.screen.editIdentifierLink && (
-          <div className="-mt-2 mb-4">
+        <div className="mb-4 px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs text-gray-400 mb-0.5">
+              {signupPasswordManager.screen.texts?.emailPlaceholder ?? 'Email address'}
+            </p>
+            <p className="text-sm text-gray-700 truncate">
+              {signupPasswordManager.screen.data.email}
+            </p>
+          </div>
+          {signupPasswordManager.screen.editIdentifierLink && (
             <a
               href={signupPasswordManager.screen.editIdentifierLink}
-              className="text-sm font-semibold hover:underline"
+              className="text-xs font-semibold flex-shrink-0 hover:underline"
               style={{ color: 'var(--brand-primary)' }}
             >
-              {signupPasswordManager.screen.texts?.editEmailText ?? 'Change email'}
+              {signupPasswordManager.screen.texts?.editEmailText ?? 'Change'}
             </a>
-          </div>
-        )}
+          )}
+        </div>
 
-        <div className="relative mb-4">
+        <div className="relative">
           <FloatLabelInput
             type={isPasswordVisible ? "text" : "password"}
             id="password"
@@ -78,14 +77,17 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
             autoFocus
             required
             disabled={isLoading}
+            className="pr-20"
             ref={passwordRef}
           />
           <button
             type="button"
             onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-            className="absolute top-0 right-0 h-[calc(100%-1rem)] flex items-center px-4 text-xs font-bold text-gray-600 border-l border-gray-300 bg-gray-50 rounded-r-md hover:bg-gray-100"
+            className="absolute top-px right-px bottom-px flex items-center px-3 text-xs font-semibold text-gray-500 border-l border-gray-200 bg-gray-50 rounded-r-md hover:bg-gray-100 hover:text-gray-700 transition-colors"
           >
-            {isPasswordVisible ? (signupPasswordManager.screen.texts?.hidePasswordText ?? "HIDE") : (signupPasswordManager.screen.texts?.showPasswordText ?? "SHOW")}
+            {isPasswordVisible
+              ? (signupPasswordManager.screen.texts?.hidePasswordText ?? 'Hide')
+              : (signupPasswordManager.screen.texts?.showPasswordText ?? 'Show')}
           </button>
         </div>
 

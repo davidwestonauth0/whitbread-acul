@@ -10,7 +10,6 @@ type SignupPasswordFormProps = {
 };
 
 export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPasswordManager }) => {
-  const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [password, setPassword] = useState("");
@@ -22,7 +21,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
     e.preventDefault();
     if (!isValidPassword) return;
     setIsLoading(true);
-    const email = emailRef.current?.value ?? "";
+    const email = signupPasswordManager.screen.data.email ?? "";
     const pwd = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
     let captcha = "";

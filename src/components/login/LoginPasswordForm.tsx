@@ -86,7 +86,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             </a>
           )}
         </div>
-        )}
 
         <FloatLabelInput
           id="password"

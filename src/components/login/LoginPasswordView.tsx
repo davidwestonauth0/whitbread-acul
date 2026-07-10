@@ -13,7 +13,7 @@ function detectAccountMismatch(): { show: false } | { show: true; connectionIsB2
   try {
     const ctx = (window as any).universal_login_context;
     const clientName: string = ctx?.client?.name ?? '';
-    const connectionName: string = ctx?.transaction?.connection ?? '';
+    const connectionName: string = ctx?.transaction?.currentConnection.name ?? '';
     if (!connectionName) return { show: false };
     const clientIsB2B = clientName === B2B_CONNECTION;
     const connectionIsB2B = connectionName === B2B_CONNECTION;

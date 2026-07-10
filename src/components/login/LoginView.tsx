@@ -3,6 +3,7 @@ import { LoginForm } from "./LoginForm";
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { ScreenLayout } from "../ScreenLayout";
 import WhiteButton from "../WhiteButton";
+import { B2B_SIGNUP_URL, isB2BClient } from "../../config/brands";
 
 type Props = {
   manager: any;
@@ -44,7 +45,7 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <a href={manager.screen.signupLink ?? undefined}>
+      <a href={isB2BClient() ? B2B_SIGNUP_URL : (manager.screen.signupLink ?? undefined)}>
         <WhiteButton>
           {manager.screen.texts.signupActionLinkText}
         </WhiteButton>

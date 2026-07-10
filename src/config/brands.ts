@@ -62,6 +62,18 @@ export const BRANDS: Record<string, BrandConfig> = {
 
 export const DEFAULT_BRAND = 'consumer';
 
+export const B2B_CONNECTION = 'hotel-zero-b2b';
+export const B2B_SIGNUP_URL = 'https://b2b.hotelzero.westondemos.co.uk/auth/register';
+
+export function isB2BClient(): boolean {
+  try {
+    const ctx = (window as any).universal_login_context;
+    return (ctx?.client?.name ?? '') === B2B_CONNECTION;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Detects the active brand from the Auth0 ACUL context.
  * Falls back to 'consumer' if no match is found.

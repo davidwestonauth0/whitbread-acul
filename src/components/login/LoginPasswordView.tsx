@@ -3,12 +3,11 @@ import { LoginPasswordForm } from "./LoginPasswordForm";
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { ScreenLayout } from "../ScreenLayout";
 import WhiteButton from "../WhiteButton";
+import { B2B_CONNECTION, B2B_SIGNUP_URL, isB2BClient } from "../../config/brands";
 
 type LoginPasswordViewProps = {
   loginPasswordManager: any;
 };
-
-const B2B_CONNECTION = 'hotel-zero-b2b';
 
 function detectAccountMismatch(): { show: false } | { show: true; connectionIsB2B: boolean } {
   try {
@@ -27,6 +26,7 @@ function detectAccountMismatch(): { show: false } | { show: true; connectionIsB2
 
 export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPasswordManager }) => {
   const mismatch = detectAccountMismatch();
+  const signupHref = isB2BClient() ? B2B_SIGNUP_URL : (loginPasswordManager.screen.signupLink ?? undefined);
 
   const handleSocialLogin = async (connection: string) => {
     try {
@@ -69,7 +69,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPassw
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <a href={loginPasswordManager.screen.signupLink ?? undefined}>
+      <a href={signupHref}>
         <WhiteButton>
           {loginPasswordManager.screen.texts?.signupActionLinkText ?? 'Sign up'}
         </WhiteButton>

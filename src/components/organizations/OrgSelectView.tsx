@@ -24,7 +24,7 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
         {manager.screen.texts?.title ?? 'Welcome'}
       </h1>
       <p className="text-gray-600 mb-6">
-        {manager.screen.texts?.description ?? 'Log in to continue'}
+        {manager.screen.texts?.description ?? 'Log in to Okta to continue to hotel-zero-b2b.'}
       </p>
 
       <ErrorMessageNew

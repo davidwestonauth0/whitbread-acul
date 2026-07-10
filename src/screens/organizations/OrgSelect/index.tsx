@@ -4,6 +4,7 @@ import { OrgSelectView } from '../../../components/organizations/OrgSelectView';
 
 const OrgSelect: React.FC = () => {
   const [manager] = useState(() => new OrganizationSelection());
+  console.log(manager);
   return <OrgSelectView manager={manager} />;
 };
 

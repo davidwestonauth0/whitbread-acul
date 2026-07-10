@@ -44,6 +44,18 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
           {manager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
       </form>
+
+      {manager.screen.links?.personal && (
+        <div className="mt-4 text-center">
+          <a
+            href={manager.screen.links.personal}
+            className="text-sm font-semibold hover:underline"
+            style={{ color: 'var(--brand-primary)' }}
+          >
+            {manager.screen.texts?.skipActionText ?? 'Continue with personal account'}
+          </a>
+        </div>
+      )}
     </ScreenLayout>
   );
 };

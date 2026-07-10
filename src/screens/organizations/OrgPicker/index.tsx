@@ -4,6 +4,7 @@ import { OrgPickerView } from '../../../components/organizations/OrgPickerView';
 
 const OrgPicker: React.FC = () => {
   const [orgPickerManager] = useState(() => new OrganizationPicker());
+  console.log(orgPickerManager);
   return (
     <OrgPickerView
       orgPickerManager={orgPickerManager}

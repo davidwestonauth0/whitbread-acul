@@ -8,7 +8,26 @@ type LoginPasswordViewProps = {
   loginPasswordManager: any;
 };
 
+const B2B_CONNECTION = 'hotel-zero-b2b';
+
+function detectAccountMismatch(): { show: false } | { show: true; connectionIsB2B: boolean } {
+  try {
+    const ctx = (window as any).universal_login_context;
+    const clientName: string = ctx?.client?.name ?? '';
+    const connectionName: string = ctx?.transaction?.connection ?? '';
+    if (!connectionName) return { show: false };
+    const clientIsB2B = clientName === B2B_CONNECTION;
+    const connectionIsB2B = connectionName === B2B_CONNECTION;
+    if (clientIsB2B === connectionIsB2B) return { show: false };
+    return { show: true, connectionIsB2B };
+  } catch {
+    return { show: false };
+  }
+}
+
 export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPasswordManager }) => {
+  const mismatch = detectAccountMismatch();
+
   const handleSocialLogin = async (connection: string) => {
     try {
       await loginPasswordManager.federatedLogin({ connection });
@@ -23,6 +42,22 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({ loginPassw
         {loginPasswordManager.screen.texts.title}
       </h1>
       <p className="text-gray-600 mb-6">{loginPasswordManager.screen.texts?.description ?? 'Existing customers'}</p>
+
+      {mismatch.show && (
+        <div
+          className="mb-4 rounded-lg px-4 py-3 text-sm border"
+          style={{
+            background: 'var(--brand-primary-light)',
+            borderColor: 'var(--brand-primary)',
+            color: 'var(--brand-primary)',
+          }}
+        >
+          {mismatch.connectionIsB2B
+            ? "You only have a business account, so you're signing in with that."
+            : "You only have a consumer account, so you're signing in with that."
+          }
+        </div>
+      )}
 
       <ErrorMessageNew title="Trouble logging in?" errors={loginPasswordManager.transaction.errors} />
 

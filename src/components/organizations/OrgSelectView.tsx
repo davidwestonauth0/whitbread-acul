@@ -45,17 +45,15 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
         </GreenButton>
       </form>
 
-      {manager.screen.links?.personal && (
-        <div className="mt-4 text-center">
-          <a
-            href={manager.screen.links.personal}
-            className="text-sm font-semibold hover:underline"
-            style={{ color: 'var(--brand-primary)' }}
-          >
-            {manager.screen.texts?.skipActionText ?? 'Continue with personal account'}
-          </a>
-        </div>
-      )}
+      <div className="mt-4 text-center">
+        <a
+          href="https://hotelzero.westondemos.co.uk/auth/login"
+          className="text-sm font-semibold hover:underline"
+          style={{ color: 'var(--brand-primary)' }}
+        >
+          {manager.screen.texts?.skipActionText ?? 'Continue with personal account'}
+        </a>
+      </div>
     </ScreenLayout>
   );
 };

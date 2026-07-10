@@ -1,15 +1,17 @@
-import { RotatingLines } from "react-loader-spinner";
-
-function Loader() {
+function Loader({ size = 40 }: { size?: number }) {
   return (
-    <RotatingLines
-      strokeColor="grey"
-      strokeWidth="5"
-      animationDuration="0.75"
-      width="96"
-      visible={true}
+    <div
+      className="animate-spin rounded-full"
+      style={{
+        width: size,
+        height: size,
+        border: `3px solid var(--brand-primary-light, #d6eef2)`,
+        borderTopColor: 'var(--brand-primary)',
+      }}
+      role="status"
+      aria-label="Loading"
     />
-  )
+  );
 }
 
 export default Loader;

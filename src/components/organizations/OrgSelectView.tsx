@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { ErrorMessageNew } from '../ErrorMessageNew';
 import { ScreenLayout } from '../ScreenLayout';
 import GreenButton from '../GreenButton';
+import WhiteButton from '../WhiteButton';
 import { FloatLabelInput } from '../FloatLabelInput';
 
 type OrgSelectViewProps = {
@@ -20,10 +21,10 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
   return (
     <ScreenLayout>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">
-        {manager.screen.texts?.title ?? 'Enter your organization'}
+        {manager.screen.texts?.title ?? 'Welcome'}
       </h1>
       <p className="text-gray-600 mb-6">
-        {manager.screen.texts?.description ?? 'Enter your organization name to continue'}
+        {manager.screen.texts?.description ?? 'Log in to continue'}
       </p>
 
       <ErrorMessageNew
@@ -33,9 +34,9 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
 
       <form onSubmit={handleSubmit}>
         <FloatLabelInput
-          type="text"
+          type="email"
           id="org"
-          label={manager.screen.texts?.orgNameLabel ?? 'Organization name'}
+          label={manager.screen.texts?.emailPlaceholder ?? 'Email address'}
           ref={orgRef}
           autoFocus
           required
@@ -44,6 +45,20 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
           {manager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
       </form>
+
+      <div className="relative flex items-center my-6">
+        <div className="flex-1 border-t border-gray-200" />
+        <span className="px-3 text-sm text-gray-400 bg-white">
+          {manager.screen.texts?.signupFooterText ?? 'New customers'}
+        </span>
+        <div className="flex-1 border-t border-gray-200" />
+      </div>
+
+      <a href="https://b2b.hotelzero.westondemos.co.uk/auth/register">
+        <WhiteButton>
+          {manager.screen.texts?.signupActionLinkText ?? 'Sign up'}
+        </WhiteButton>
+      </a>
 
       <div className="mt-4 text-center">
         <a

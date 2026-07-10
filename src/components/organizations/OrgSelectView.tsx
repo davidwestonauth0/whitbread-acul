@@ -8,39 +8,42 @@ type OrgSelectViewProps = {
   manager: any;
 };
 
-export const OrgSelectView: React.FC<OrgSelectViewProps> = ({
-  manager
-}) => {
-     const orgRef = useRef<HTMLInputElement>(null);
-      const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-         const org = orgRef.current?.value ?? "";
-         manager.continueWithOrganizationName({ organizationName: org });
-       };
+export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
+  const orgRef = useRef<HTMLInputElement>(null);
 
-   return (
-  <ScreenLayout>
-          <h2 className="text-3xl font-bold mb-6">{manager.screen.texts?.title ?? 'Organization Name'}</h2>
-          <p className="text-gray-600 mb-6">{manager.screen.texts?.description ?? 'Enter organization name'}</p>
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const org = orgRef.current?.value ?? "";
+    manager.continueWithOrganizationName({ organizationName: org });
+  };
 
-        <ErrorMessageNew title="An error occurred" errors={manager.transaction.errors} />
-        <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-          <FloatLabelInput
-            type="text"
-            id="org"
-            label={manager.screen.texts?.orgCodeLabel ?? 'One time code'}
-            ref={orgRef}
-            autoFocus
-            required
-          />
-        </div>
-      <GreenButton type="submit">
-        {manager.screen.texts?.buttonText ?? 'Continue'}
-      </GreenButton>
+  return (
+    <ScreenLayout>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        {manager.screen.texts?.title ?? 'Enter your organization'}
+      </h1>
+      <p className="text-gray-600 mb-6">
+        {manager.screen.texts?.description ?? 'Enter your organization name to continue'}
+      </p>
+
+      <ErrorMessageNew
+        title={manager.screen.texts?.errorText ?? 'An error occurred'}
+        errors={manager.transaction.errors}
+      />
+
+      <form onSubmit={handleSubmit}>
+        <FloatLabelInput
+          type="text"
+          id="org"
+          label={manager.screen.texts?.orgNameLabel ?? 'Organization name'}
+          ref={orgRef}
+          autoFocus
+          required
+        />
+        <GreenButton type="submit">
+          {manager.screen.texts?.buttonText ?? 'Continue'}
+        </GreenButton>
       </form>
-
-
-  </ScreenLayout>
-);
+    </ScreenLayout>
+  );
 };

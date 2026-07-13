@@ -1,21 +1,55 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ErrorMessageNew } from '../ErrorMessageNew';
 import { ScreenLayout } from '../ScreenLayout';
 import GreenButton from '../GreenButton';
 import WhiteButton from '../WhiteButton';
 import { FloatLabelInput } from '../FloatLabelInput';
+import { isB2BClient } from '../../config/brands';
 
 type OrgSelectViewProps = {
   manager: any;
 };
 
 export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
-  const orgRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const orgNameRef = useRef<HTMLInputElement>(null);
+  const b2b = isB2BClient();
+
+  const discoveryModes: string[] = manager.screen.data?.organization_discovery ?? ['EMAIL'];
+  const showEmail = discoveryModes.includes('EMAIL');
+  const showOrgName = discoveryModes.includes('ORGANIZATION_NAME');
+
+  const handleSkip = () => {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = window.location.href;
+
+    const stateInput = document.createElement('input');
+    stateInput.type = 'hidden';
+    stateInput.name = 'state';
+    stateInput.value = manager.transaction.state;
+    form.appendChild(stateInput);
+
+    const skippedInput = document.createElement('input');
+    skippedInput.type = 'hidden';
+    skippedInput.name = 'organizationSkipped';
+    skippedInput.value = 'true';
+    form.appendChild(skippedInput);
+
+    document.body.appendChild(form);
+    form.submit();
+  };
+
+  useEffect(() => {
+    if (!b2b && manager.transaction.errors?.length > 0) {
+      handleSkip();
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const org = orgRef.current?.value ?? "";
-    manager.continueWithOrganizationName({ organizationName: org });
+    const value = (showEmail ? emailRef.current?.value : orgNameRef.current?.value) ?? "";
+    manager.continueWithOrganizationName({ organizationName: value });
   };
 
   return (
@@ -27,20 +61,34 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
         {manager.screen.texts?.description ?? 'Log in to Okta to continue to hotel-zero-b2b.'}
       </p>
 
-      <ErrorMessageNew
-        title={manager.screen.texts?.errorText ?? 'An error occurred'}
-        errors={manager.transaction.errors}
-      />
+      {b2b && (
+        <ErrorMessageNew
+          title={manager.screen.texts?.errorText ?? 'An error occurred'}
+          errors={manager.transaction.errors}
+        />
+      )}
 
       <form onSubmit={handleSubmit}>
-        <FloatLabelInput
-          type="email"
-          id="org"
-          label={manager.screen.texts?.emailPlaceholder ?? 'Email address'}
-          ref={orgRef}
-          autoFocus
-          required
-        />
+        {showEmail && (
+          <FloatLabelInput
+            type="email"
+            id="email"
+            label={manager.screen.texts?.emailPlaceholder ?? 'Email address'}
+            ref={emailRef}
+            autoFocus={showEmail}
+            required
+          />
+        )}
+        {showOrgName && (
+          <FloatLabelInput
+            type="text"
+            id="org"
+            label={manager.screen.texts?.orgNameLabel ?? 'Organization name'}
+            ref={orgNameRef}
+            autoFocus={!showEmail && showOrgName}
+            required
+          />
+        )}
         <GreenButton type="submit">
           {manager.screen.texts?.buttonText ?? 'Continue'}
         </GreenButton>
@@ -54,21 +102,24 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <a href="https://b2b.hotelzero.westondemos.co.uk/auth/register">
+      <a href={b2b ? 'https://b2b.hotelzero.westondemos.co.uk/auth/register' : 'https://hotelzero.westondemos.co.uk/auth/register'}>
         <WhiteButton>
           {manager.screen.texts?.signupActionLinkText ?? 'Sign up'}
         </WhiteButton>
       </a>
 
-      <div className="mt-4 text-center">
-        <a
-          href="https://hotelzero.westondemos.co.uk/auth/login"
-          className="text-sm font-semibold hover:underline"
-          style={{ color: 'var(--brand-primary)' }}
-        >
-          {manager.screen.texts?.skipActionText ?? 'Continue with personal account'}
-        </a>
-      </div>
+      {b2b && (
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={handleSkip}
+            className="text-sm font-semibold hover:underline"
+            style={{ color: 'var(--brand-primary)' }}
+          >
+            {manager.screen.texts?.skipActionText ?? 'Continue with personal account'}
+          </button>
+        </div>
+      )}
     </ScreenLayout>
   );
 };

@@ -118,7 +118,7 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <a href={b2b ? 'https://b2b.hotelzero.westondemos.co.uk/auth/register' : 'https://hotelzero.westondemos.co.uk/auth/register'}>
+      <a href={b2b ? 'https://b2b.hotelzero.westondemos.co.uk/auth/register' : 'https://hotelzero.westondemos.co.uk/auth/login?screen_hint=signup'}>
         <WhiteButton>
           {manager.screen.texts?.signupActionLinkText ?? 'Sign up'}
         </WhiteButton>

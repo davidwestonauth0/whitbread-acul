@@ -26,8 +26,6 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
   const showOrgName = discoveryModes.includes('ORGANIZATION_NAME');
 
   const handleSkip = () => {
-    const submittedEmail: string = manager.untrustedData?.submittedFormData?.organizationName ?? '';
-
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = window.location.href;
@@ -42,7 +40,6 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
 
     append('state', manager.transaction.state);
     append('organizationSkipped', 'true');
-    if (submittedEmail) append('login_hint', submittedEmail);
 
     document.body.appendChild(form);
     form.submit();
@@ -57,6 +54,7 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const value = (showEmail ? emailRef.current?.value : orgNameRef.current?.value) ?? "";
+    if (showEmail && value) sessionStorage.setItem('org_select_email', value);
     manager.continueWithOrganizationName({ organizationName: value });
   };
 

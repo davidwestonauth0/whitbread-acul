@@ -20,6 +20,12 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
 
   useEffect(() => {
     manager.registerPasskeyAutofill("email");
+    const orgEmail = sessionStorage.getItem('org_select_email');
+    if (orgEmail) {
+      sessionStorage.removeItem('org_select_email');
+      manager.login({ username: orgEmail, captcha: "" });
+      return;
+    }
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("email_override")) {
       manager.login({ username: urlParams.get("email_override"), captcha: "" });

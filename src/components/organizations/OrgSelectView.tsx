@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ErrorMessageNew } from '../ErrorMessageNew';
 import { ScreenLayout } from '../ScreenLayout';
 import GreenButton from '../GreenButton';
 import WhiteButton from '../WhiteButton';
 import { FloatLabelInput } from '../FloatLabelInput';
+import Loader from '../Loader';
 import { isB2BClient } from '../../config/brands';
 
 type OrgSelectViewProps = {
@@ -15,33 +16,40 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
   const orgNameRef = useRef<HTMLInputElement>(null);
   const b2b = isB2BClient();
 
+  const hasErrors = (manager.transaction.errors?.length ?? 0) > 0;
+  const shouldAutoSkip = !b2b && hasErrors;
+
+  const [isAutoSkipping] = useState(shouldAutoSkip);
+
   const discoveryModes: string[] = manager.screen.data?.organization_discovery ?? ['EMAIL'];
   const showEmail = discoveryModes.includes('EMAIL');
   const showOrgName = discoveryModes.includes('ORGANIZATION_NAME');
 
   const handleSkip = () => {
+    const submittedEmail: string = manager.untrustedData?.submittedFormData?.organizationName ?? '';
+
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = window.location.href;
 
-    const stateInput = document.createElement('input');
-    stateInput.type = 'hidden';
-    stateInput.name = 'state';
-    stateInput.value = manager.transaction.state;
-    form.appendChild(stateInput);
+    const append = (name: string, value: string) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    };
 
-    const skippedInput = document.createElement('input');
-    skippedInput.type = 'hidden';
-    skippedInput.name = 'organizationSkipped';
-    skippedInput.value = 'true';
-    form.appendChild(skippedInput);
+    append('state', manager.transaction.state);
+    append('organizationSkipped', 'true');
+    if (submittedEmail) append('login_hint', submittedEmail);
 
     document.body.appendChild(form);
     form.submit();
   };
 
   useEffect(() => {
-    if (!b2b && manager.transaction.errors?.length > 0) {
+    if (shouldAutoSkip) {
       handleSkip();
     }
   }, []);
@@ -51,6 +59,16 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
     const value = (showEmail ? emailRef.current?.value : orgNameRef.current?.value) ?? "";
     manager.continueWithOrganizationName({ organizationName: value });
   };
+
+  if (isAutoSkipping) {
+    return (
+      <ScreenLayout>
+        <div className="flex justify-center py-12">
+          <Loader />
+        </div>
+      </ScreenLayout>
+    );
+  }
 
   return (
     <ScreenLayout>

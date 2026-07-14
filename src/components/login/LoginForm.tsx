@@ -6,10 +6,9 @@ import {FloatLabelInput} from "../FloatLabelInput";
 
 type Props = {
   manager: any;
-  prefillEmail?: string;
 };
 
-export const LoginForm: React.FC<Props> = ({ manager, prefillEmail }) => {
+export const LoginForm: React.FC<Props> = ({ manager }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -48,7 +47,6 @@ export const LoginForm: React.FC<Props> = ({ manager, prefillEmail }) => {
               required
               autoFocus
               disabled={isLoading}
-              defaultValue={prefillEmail}
               ref={userNameRef}
             />
           </div>

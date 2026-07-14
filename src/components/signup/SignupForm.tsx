@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton";
@@ -15,15 +15,25 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const org = signupIdManager.organization;
   const isOrgInvite = !!(org?.displayName ?? org?.name);
 
-  const [prefillEmail] = useState<string | undefined>(() => {
-    if (isOrgInvite) return signupIdManager.untrustedData.submittedFormData?.email;
-    const stored = sessionStorage.getItem('org_select_email');
-    if (stored) {
-      sessionStorage.removeItem('org_select_email');
-      return stored;
-    }
-    return signupIdManager.untrustedData.submittedFormData?.email;
+  const [{ prefillEmail, shouldAutoSubmit }] = useState(() => {
+    if (isOrgInvite) return {
+      prefillEmail: signupIdManager.untrustedData.submittedFormData?.email as string | undefined,
+      shouldAutoSubmit: false,
+    };
+    const stored = sessionStorage.getItem('org_select_email') ?? '';
+    if (stored) sessionStorage.removeItem('org_select_email');
+    return {
+      prefillEmail: (stored || signupIdManager.untrustedData.submittedFormData?.email) as string | undefined,
+      shouldAutoSubmit: !!stored,
+    };
   });
+
+  useEffect(() => {
+    if (shouldAutoSubmit && !signupIdManager.screen.isCaptchaAvailable) {
+      setIsLoading(true);
+      signupIdManager.signup({ email: prefillEmail ?? "", captcha: "" });
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

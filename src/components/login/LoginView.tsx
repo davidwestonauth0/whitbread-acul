@@ -10,12 +10,6 @@ type Props = {
 };
 
 export const LoginView: React.FC<Props> = ({ manager }) => {
-  const [prefillEmail] = React.useState<string>(() => {
-    const email = sessionStorage.getItem('org_select_email') ?? '';
-    if (email) sessionStorage.removeItem('org_select_email');
-    return email;
-  });
-
   const handleSocialLogin = async (connection: string) => {
     try {
       await manager.federatedLogin({ connection });
@@ -26,6 +20,12 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
 
   useEffect(() => {
     manager.registerPasskeyAutofill("email");
+    const orgEmail = sessionStorage.getItem('org_select_email');
+    if (orgEmail) {
+      sessionStorage.removeItem('org_select_email');
+      manager.login({ username: orgEmail, captcha: "" });
+      return;
+    }
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("email_override")) {
       manager.login({ username: urlParams.get("email_override"), captcha: "" });
@@ -43,7 +43,7 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
 
       <ErrorMessageNew title="Trouble logging in?" errors={manager.transaction.errors} />
 
-      <LoginForm manager={manager} prefillEmail={prefillEmail} />
+      <LoginForm manager={manager} />
 
       <div className="relative flex items-center my-6">
         <div className="flex-1 border-t border-gray-200" />

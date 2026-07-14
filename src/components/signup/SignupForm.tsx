@@ -12,9 +12,18 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const prefillEmail: string | undefined = signupIdManager.untrustedData.submittedFormData?.email;
   const org = signupIdManager.organization;
   const isOrgInvite = !!(org?.displayName ?? org?.name);
+
+  const [prefillEmail] = useState<string | undefined>(() => {
+    if (isOrgInvite) return signupIdManager.untrustedData.submittedFormData?.email;
+    const stored = sessionStorage.getItem('org_select_email');
+    if (stored) {
+      sessionStorage.removeItem('org_select_email');
+      return stored;
+    }
+    return signupIdManager.untrustedData.submittedFormData?.email;
+  });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

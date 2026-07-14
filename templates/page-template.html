@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+{% assign resolved_dir = dir | default: "auto" %}
+<html lang="{{locale}}" dir="{{resolved_dir}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if client.name == 'hotel-zero-b2b' %}HotelZero Business{% else %}HotelZero{% endif %}</title>
+  {%- auth0:head -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  {% if client.name == 'hotel-zero-b2b' %}
+  <style>
+    :root {
+      --brand-primary:       #0891B2;
+      --brand-primary-hover: #0E7490;
+      --brand-panel-bg:      #0E4F5C;
+    }
+  </style>
+  {% else %}
+  <style>
+    :root {
+      --brand-primary:       #3730A3;
+      --brand-primary-hover: #312E81;
+      --brand-panel-bg:      #3730A3;
+    }
+  </style>
+  {% endif %}
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    .header {
+      height: 64px;
+      background: #ffffff;
+      border-bottom: 1px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #111827;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .header-logo-badge {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      color: #fff;
+      letter-spacing: 0;
+    }
+
+    /* ── Two-panel layout ────────────────────────────── */
+    .layout {
+      display: flex;
+      flex: 1;
+    }
+
+    /* ── Left panel ──────────────────────────────────── */
+    .left-panel {
+      display: none;
+      width: 40%;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 56px;
+      background: var(--brand-panel-bg);
+      color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .left-panel { display: flex; }
+    }
+
+    .left-panel h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .left-panel .subline {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      opacity: 0.85;
+      margin-bottom: 40px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .benefit-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .benefit-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .benefit-body {
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      opacity: 0.75;
+    }
+
+    /* ── Right panel ─────────────────────────────────── */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    /* ── Auth0 Lock overrides ────────────────────────── */
+
+    /* Remove card chrome — blend into our panel */
+    .auth0-lock.auth0-lock .auth0-lock-widget {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 100% !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-cred-pane,
+    .auth0-lock.auth0-lock .auth0-lock-content-wrapper {
+      background: transparent !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-center {
+      padding: 0 !important;
+    }
+
+    /* Hide the Lock header (we provide our own) */
+    .auth0-lock.auth0-lock .auth0-lock-header {
+      display: none !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-content {
+      padding: 0 !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-form {
+      padding: 0 !important;
+    }
+
+    /* Inputs */
+    .auth0-lock.auth0-lock .auth0-lock-input-wrap {
+      border-radius: 8px !important;
+      border-color: #d1d5db !important;
+      background: #ffffff !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-input-wrap.auth0-lock-focused {
+      border-color: var(--brand-primary) !important;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-input {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.9375rem !important;
+      color: #111827 !important;
+    }
+
+    /* Primary submit button */
+    .auth0-lock.auth0-lock .auth0-lock-submit {
+      background: var(--brand-primary) !important;
+      border-radius: 8px !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.9375rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0 !important;
+      height: 48px !important;
+      transition: background 0.15s !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-submit:hover {
+      background: var(--brand-primary-hover) !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-submit .auth0-label-submit {
+      font-size: 0.9375rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* Social buttons */
+    .auth0-lock.auth0-lock .auth0-lock-social-button {
+      border-radius: 8px !important;
+    }
+
+    /* Tabs */
+    .auth0-lock.auth0-lock .auth0-lock-tabs li.auth0-lock-tabs-current span {
+      color: var(--brand-primary) !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-tabs li.auth0-lock-tabs-current {
+      border-bottom-color: var(--brand-primary) !important;
+    }
+
+    /* Links */
+    .auth0-lock.auth0-lock a {
+      color: var(--brand-primary) !important;
+    }
+
+    /* Error / alert */
+    .auth0-lock.auth0-lock .auth0-global-message.auth0-global-message-error {
+      border-radius: 8px !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="{% if client.name == 'hotel-zero-b2b' %}https://b2b.hotelzero.westondemos.co.uk{% else %}https://hotelzero.westondemos.co.uk{% endif %}" class="header-logo">
+      HotelZero
+      {% if client.name == 'hotel-zero-b2b' %}
+        <span class="header-logo-badge">Business</span>
+      {% endif %}
+    </a>
+  </header>
+
+  <div class="layout">
+
+    <aside class="left-panel">
+      {% if client.name == 'hotel-zero-b2b' %}
+
+        <h2>Business Travel, Simplified</h2>
+        <p class="subline">Centralised billing, team management and negotiated rates for your organisation.</p>
+
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Centralised Billing</p>
+            <p class="benefit-body">Consolidate all travel spend with one invoice per month for your finance team.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Team Management</p>
+            <p class="benefit-body">Add travellers, set budgets, and approve bookings from a single dashboard.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Negotiated Rates</p>
+            <p class="benefit-body">Access exclusive business rates and volume discounts across all properties.</p>
+          </div>
+        </div>
+
+      {% else %}
+
+        <h2>Create a free account</h2>
+        <p class="subline">Exclusive prices, easy booking management and a faster checkout experience.</p>
+
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Faster Bookings</p>
+            <p class="benefit-body">Save your details and preferences to book your next stay in just a few clicks.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Manage Your Stays</p>
+            <p class="benefit-body">View all your upcoming and past bookings in one easy dashboard.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Unlock Member Deals</p>
+            <p class="benefit-body">Get member-only prices and be first to know about special offers.</p>
+          </div>
+        </div>
+
+      {% endif %}
+    </aside>
+
+    <section class="right-panel">
+      <div class="widget-wrap">
+        {%- auth0:widget -%}
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

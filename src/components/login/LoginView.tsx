@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { LoginForm } from "./LoginForm";
 import { ErrorMessageNew } from "../ErrorMessageNew";
 import { ScreenLayout } from "../ScreenLayout";
 import WhiteButton from "../WhiteButton";
+import Loader from "../Loader";
 import { B2B_SIGNUP_URL, isB2BClient } from "../../config/brands";
 
 type Props = {
@@ -10,6 +11,12 @@ type Props = {
 };
 
 export const LoginView: React.FC<Props> = ({ manager }) => {
+  const [autoEmail] = useState<string>(() => {
+    const email = sessionStorage.getItem('org_select_email') ?? '';
+    if (email) sessionStorage.removeItem('org_select_email');
+    return email;
+  });
+
   const handleSocialLogin = async (connection: string) => {
     try {
       await manager.federatedLogin({ connection });
@@ -20,10 +27,8 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
 
   useEffect(() => {
     manager.registerPasskeyAutofill("email");
-    const orgEmail = sessionStorage.getItem('org_select_email');
-    if (orgEmail) {
-      sessionStorage.removeItem('org_select_email');
-      manager.login({ username: orgEmail, captcha: "" });
+    if (autoEmail) {
+      manager.login({ username: autoEmail, captcha: "" });
       return;
     }
     const urlParams = new URLSearchParams(window.location.search);
@@ -33,6 +38,16 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
       manager.login({ username: localStorage.getItem("sendOtp"), captcha: "" });
     }
   }, []);
+
+  if (autoEmail) {
+    return (
+      <ScreenLayout>
+        <div className="flex justify-center py-12">
+          <Loader />
+        </div>
+      </ScreenLayout>
+    );
+  }
 
   return (
     <ScreenLayout>

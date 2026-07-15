@@ -15,22 +15,21 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const org = signupIdManager.organization;
   const isOrgInvite = !!(org?.displayName ?? org?.name);
 
-  const [{ prefillEmail, shouldAutoSubmit }] = useState(() => {
+  const [{ prefillEmail, isAutoSubmitting }] = useState(() => {
     if (isOrgInvite) return {
       prefillEmail: signupIdManager.untrustedData.submittedFormData?.email as string | undefined,
-      shouldAutoSubmit: false,
+      isAutoSubmitting: false,
     };
     const stored = sessionStorage.getItem('org_select_email') ?? '';
     if (stored) sessionStorage.removeItem('org_select_email');
     return {
       prefillEmail: (stored || signupIdManager.untrustedData.submittedFormData?.email) as string | undefined,
-      shouldAutoSubmit: !!stored,
+      isAutoSubmitting: !!stored && !signupIdManager.screen.isCaptchaAvailable,
     };
   });
 
   useEffect(() => {
-    if (shouldAutoSubmit && !signupIdManager.screen.isCaptchaAvailable) {
-      setIsLoading(true);
+    if (isAutoSubmitting) {
       signupIdManager.signup({ email: prefillEmail ?? "", captcha: "" });
     }
   }, []);
@@ -49,6 +48,14 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
     });
     setIsLoading(false);
   };
+
+  if (isAutoSubmitting) {
+    return (
+      <div className="flex-grow flex items-center justify-center">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <>

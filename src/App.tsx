@@ -42,6 +42,9 @@ const OrgPicker = React.lazy(() => import("./screens/organizations/OrgPicker"));
 const OrgSelect = React.lazy(() => import("./screens/organizations/OrgSelect"));
 const AcceptOrgInvite = React.lazy(() => import("./screens/organizations/AcceptOrgInvite"));
 
+// Confirmation
+const ConfirmationScreen = React.lazy(() => import("./screens/Confirmation"));
+
 // Consent
 const Consent = React.lazy(() => import("./screens/Consent"));
 const CustomizedConsent = React.lazy(() => import("./screens/CustomizedConsent"));
@@ -163,6 +166,7 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
   "organization-selection": OrgSelect,
   "organization-picker": OrgPicker,
   "accept-invitation": AcceptOrgInvite,
+  "confirmation": ConfirmationScreen,
 
   // Consent
   "consent": Consent,

@@ -35,10 +35,10 @@ export const ConfirmationView: React.FC<ConfirmationViewProps> = ({ manager }) =
   return (
     <ScreenLayout showBack={false}>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">
-        {manager.screen?.texts?.title ?? 'Confirm your details'}
+        {manager.screen?.texts?.title ?? 'Create Your Account'}
       </h1>
       <p className="text-gray-600 mb-6">
-        {manager.screen?.texts?.description ?? 'Please confirm the details below before continuing.'}
+        {manager.screen?.texts?.description ?? "You don't have an account yet. Please confirm to sign up:"}
       </p>
 
       {email && (
@@ -49,7 +49,6 @@ export const ConfirmationView: React.FC<ConfirmationViewProps> = ({ manager }) =
 
       {orgName && (
         <p className="text-sm text-gray-500 mb-6">
-          {manager.screen?.texts?.organizationText ?? 'Organisation:'}{' '}
           <span className="font-semibold">{orgName}</span>
         </p>
       )}
@@ -58,12 +57,18 @@ export const ConfirmationView: React.FC<ConfirmationViewProps> = ({ manager }) =
 
       <div className="space-y-3">
         <GreenButton onClick={handleProceed} disabled={isLoading}>
-          {manager.screen?.texts?.buttonText ?? 'Proceed to sign up'}
+          {manager.screen?.texts?.confirmButtonText ?? 'Confirm'}
         </GreenButton>
         <WhiteButton onClick={handleBack} disabled={isLoading}>
-          {manager.screen?.texts?.backButtonText ?? 'Go back'}
+          {manager.screen?.texts?.cancelButtonText ?? 'Cancel'}
         </WhiteButton>
       </div>
+
+      {(manager.screen?.texts?.bottomText) && (
+        <p className="mt-6 text-sm text-gray-500 text-center">
+          {manager.screen.texts.bottomText}
+        </p>
+      )}
     </ScreenLayout>
   );
 };

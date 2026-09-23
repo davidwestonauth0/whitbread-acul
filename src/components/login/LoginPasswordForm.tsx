@@ -13,9 +13,6 @@ type LoginPasswordFormProps = {
 export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   loginPasswordManager,
 }) => {
-  const userNameRef = useRef<HTMLInputElement>(
-    loginPasswordManager.screen.data.username
-  );
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -34,7 +31,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    const username = userNameRef.current?.value ?? "";
+    const username = loginPasswordManager.screen.data.username ?? "";
     const password = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
     let captcha = "";

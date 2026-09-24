@@ -3,6 +3,7 @@ import AuthChallenge from "../AuthChallenge";
 import PasswordChecklist from "react-password-checklist";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton";
+import WhiteButton from "../WhiteButton";
 import { FloatLabelInput } from "../FloatLabelInput";
 
 type SignupPasswordFormProps = {
@@ -16,6 +17,8 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
   const [isValidPassword, setIsValidPassword] = useState(false);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  const showSkipPassword = !!signupPasswordManager.screen.data?.showSkipPassword;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,6 +38,22 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
       captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
     });
     setIsLoading(false);
+  };
+
+  const handleSkipPassword = async () => {
+    setIsLoading(true);
+    try {
+      let captcha = "";
+      if (signupPasswordManager.screen.isCaptchaAvailable) {
+        captcha = (document.getElementById("captcha") as HTMLInputElement).value;
+      }
+      await signupPasswordManager.skipPassword({
+        captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
+      });
+    } catch (error) {
+      console.error('Skip password failed:', error);
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -166,6 +185,14 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
           {signupPasswordManager.screen.texts.buttonText}
         </GreenButton>
       </form>
+
+      {showSkipPassword && (
+        <div className="mt-4">
+          <WhiteButton type="button" onClick={handleSkipPassword} disabled={isLoading}>
+            {signupPasswordManager.screen.texts?.skipPasswordText ?? 'Continue without a password'}
+          </WhiteButton>
+        </div>
+      )}
     </>
   );
 };

@@ -25,24 +25,12 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
   const showEmail = discoveryModes.includes('EMAIL');
   const showOrgName = discoveryModes.includes('ORGANIZATION_NAME');
 
-  const handleSkip = () => {
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = window.location.href;
-
-    const append = (name: string, value: string) => {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = name;
-      input.value = value;
-      form.appendChild(input);
-    };
-
-    append('state', manager.transaction.state);
-    append('organizationSkipped', 'true');
-
-    document.body.appendChild(form);
-    form.submit();
+  const handleSkip = async () => {
+    try {
+      await manager.skipOrganizationSelection();
+    } catch (error) {
+      console.error('Skip organization selection failed:', error);
+    }
   };
 
   useEffect(() => {
@@ -128,7 +116,7 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({ manager }) => {
         <div className="mt-4 text-center">
           <button
             type="button"
-            onClick={handleSkip}
+            onClick={() => handleSkip()}
             className="text-sm font-semibold hover:underline"
             style={{ color: 'var(--brand-primary)' }}
           >

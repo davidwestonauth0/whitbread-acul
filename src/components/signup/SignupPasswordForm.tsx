@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
-import PasswordChecklist from "react-password-checklist";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton";
 import WhiteButton from "../WhiteButton";
 import { FloatLabelInput } from "../FloatLabelInput";
+import { PasswordPolicyRules } from "../PasswordPolicyRules";
+import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 type SignupPasswordFormProps = {
   signupPasswordManager: any;
@@ -14,11 +15,19 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [password, setPassword] = useState("");
-  const [isValidPassword, setIsValidPassword] = useState(false);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const showSkipPassword = !!signupPasswordManager.screen.data?.showSkipPassword;
+
+  const validation = password
+    ? evaluatePasswordPolicy(
+        password,
+        signupPasswordManager.transaction.passwordPolicy,
+        signupPasswordManager.transaction.passwordComplexityPolicy,
+      )
+    : null;
+  const isValidPassword = validation?.isValid ?? false;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -109,14 +118,11 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
           </button>
         </div>
 
-        <div className="mb-4">
-          <PasswordChecklist
-            rules={["minLength", "number", "lowercase", "capital"]}
-            minLength={signupPasswordManager.transaction.passwordPolicy.minLength}
-            value={password}
-            onChange={(isValid) => setIsValidPassword(isValid)}
-          />
-        </div>
+        <PasswordPolicyRules
+          policy={signupPasswordManager.transaction.passwordPolicy}
+          complexityPolicy={signupPasswordManager.transaction.passwordComplexityPolicy}
+          validation={validation}
+        />
 
         {signupPasswordManager.screen.isCaptchaAvailable && (
           <div className="mb-4">

@@ -1,9 +1,10 @@
 import React, { useRef, useEffect, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
-import PasswordChecklist from "react-password-checklist"
 import GreenButton from "../GreenButton"; // Assuming you have this
 import {FloatLabelInput} from "../FloatLabelInput"; // Assuming you have this
+import { PasswordPolicyRules } from "../PasswordPolicyRules";
+import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 type ResetPasswordFormProps = {
   resetPasswordManager: any;
@@ -16,7 +17,15 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(true);
     const [password, setPassword] = useState("")
       const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-    const [isValidPassword, setIsValidPassword] = useState(false)
+
+  const validation = password
+    ? evaluatePasswordPolicy(
+        password,
+        resetPasswordManager.transaction.passwordPolicy,
+        resetPasswordManager.transaction.passwordComplexityPolicy,
+      )
+    : null;
+  const isValidPassword = validation?.isValid ?? false;
 
       useEffect(() => {
             setIsLoading(false);
@@ -71,11 +80,10 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
             </div>
           </div>
 
-        <PasswordChecklist
-                rules={["minLength","lowercase","number","capital"]}
-                minLength={resetPasswordManager.transaction.passwordPolicy.minLength}
-                value={password}
-                onChange={(isValid) => {setIsValidPassword(isValid)}}
+        <PasswordPolicyRules
+          policy={resetPasswordManager.transaction.passwordPolicy}
+          complexityPolicy={resetPasswordManager.transaction.passwordComplexityPolicy}
+          validation={validation}
         />
 
       {resetPasswordManager.screen.isCaptchaAvailable && (
@@ -88,6 +96,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
 
       <GreenButton
         type="submit"
+        disabled={isLoading || !isValidPassword}
       >
         Set New Password
       </GreenButton>

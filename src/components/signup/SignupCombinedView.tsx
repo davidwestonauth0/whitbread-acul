@@ -1,27 +1,71 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ScreenLayout } from '../ScreenLayout';
 import { ErrorMessageNew } from '../ErrorMessageNew';
 import { FloatLabelInput } from '../FloatLabelInput';
 import GreenButton from '../GreenButton';
 import Loader from '../Loader';
 import AuthChallenge from '../AuthChallenge';
+import {
+  IdentifierType,
+  getCountryCodeOptions,
+  getIdentifierFieldMeta,
+  getRecommendedCountryCode,
+} from '../../lib/identifiers';
 
 type SignupCombinedViewProps = { manager: any };
 
 export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const usernameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const enabledIdentifiers = useMemo<IdentifierType[]>(() => {
+    const identifiers = manager.getSignupIdentifiers?.() ?? null;
+    if (!identifiers || identifiers.length === 0) return ["email"];
+    return identifiers.map((identifier: { type: IdentifierType }) => identifier.type);
+  }, [manager]);
+
+  const requiredIdentifiers = useMemo<Set<IdentifierType>>(() => {
+    const identifiers = manager.getSignupIdentifiers?.() ?? null;
+    if (!identifiers) return new Set(["email"]);
+    return new Set(
+      identifiers
+        .filter((identifier: { required: boolean }) => identifier.required)
+        .map((identifier: { type: IdentifierType }) => identifier.type)
+    );
+  }, [manager]);
+
+  const showPhone = enabledIdentifiers.includes("phone");
+  const showUsername = enabledIdentifiers.includes("username");
+
+  const countryCodeOptions = useMemo(() => getCountryCodeOptions(manager), [manager]);
+  const [countryCode, setCountryCode] = useState<string>(() => {
+    const recommended = getRecommendedCountryCode(manager);
+    if (recommended) return recommended;
+    return countryCodeOptions?.[0]?.code ?? "";
+  });
+
+  const phoneMeta = getIdentifierFieldMeta("phone");
+  const usernameMeta = getIdentifierFieldMeta("username");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     const email = emailRef.current?.value ?? '';
+    const phoneNumber = showPhone ? (phoneRef.current?.value ?? '') : '';
+    const username = showUsername ? (usernameRef.current?.value ?? '') : '';
     let captcha = '';
     if (manager.screen?.isCaptchaAvailable) {
       captcha = (document.getElementById('captcha') as HTMLInputElement)?.value ?? '';
     }
     try {
-      await manager.signup({ email, captcha });
+      await manager.signup({
+        email,
+        ...(showUsername ? { username } : {}),
+        ...(showPhone ? { phoneNumber, ...(countryCode ? { phoneCountryCode: countryCode } : {}) } : {}),
+        captcha,
+      });
     } catch {
       setIsLoading(false);
     }
@@ -51,10 +95,52 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
           id="email"
           label={manager.screen?.texts?.emailPlaceholder ?? 'Email address'}
           autoFocus
-          required
+          required={requiredIdentifiers.has("email")}
           disabled={isLoading}
           ref={emailRef}
         />
+
+        {showUsername && (
+          <FloatLabelInput
+            type="text"
+            id="username"
+            autoComplete={usernameMeta.autoComplete}
+            label={manager.screen?.texts?.[usernameMeta.textKey] ?? usernameMeta.fallbackLabel}
+            required={requiredIdentifiers.has("username")}
+            disabled={isLoading}
+            ref={usernameRef}
+          />
+        )}
+
+        {showPhone && (
+          <div className="flex gap-2">
+            {countryCodeOptions && countryCodeOptions.length > 0 && (
+              <select
+                value={countryCode}
+                onChange={e => setCountryCode(e.target.value)}
+                disabled={isLoading}
+                className="px-2 py-2 border border-black-300 rounded-md focus:outline-none bg-white text-sm"
+                aria-label="Country code"
+              >
+                {countryCodeOptions.map(option => (
+                  <option key={`${option.code}-${option.dialCode}`} value={option.code}>
+                    {option.dialCode} {option.label}
+                  </option>
+                ))}
+              </select>
+            )}
+            <FloatLabelInput
+              type="tel"
+              id="phoneNumber"
+              autoComplete={phoneMeta.autoComplete}
+              label={manager.screen?.texts?.[phoneMeta.textKey] ?? phoneMeta.fallbackLabel}
+              required={requiredIdentifiers.has("phone")}
+              disabled={isLoading}
+              ref={phoneRef}
+            />
+          </div>
+        )}
+
         {manager.screen?.isCaptchaAvailable && (
           <AuthChallenge siteKey={manager.screen.captcha.siteKey} />
         )}

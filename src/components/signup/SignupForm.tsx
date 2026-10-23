@@ -1,8 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton";
 import { FloatLabelInput } from "../FloatLabelInput";
+import {
+  IdentifierType,
+  getCountryCodeOptions,
+  getIdentifierFieldMeta,
+  getRecommendedCountryCode,
+} from "../../lib/identifiers";
 
 type SignupFormProps = {
   signupIdManager: any;
@@ -10,6 +16,8 @@ type SignupFormProps = {
 
 export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const usernameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const org = signupIdManager.organization;
@@ -28,6 +36,32 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
     };
   });
 
+  const enabledIdentifiers = useMemo<IdentifierType[]>(() => {
+    const identifiers = signupIdManager.getSignupIdentifiers?.() ?? null;
+    if (!identifiers || identifiers.length === 0) return ["email"];
+    return identifiers.map((identifier: { type: IdentifierType }) => identifier.type);
+  }, [signupIdManager]);
+
+  const requiredIdentifiers = useMemo<Set<IdentifierType>>(() => {
+    const identifiers = signupIdManager.getSignupIdentifiers?.() ?? null;
+    if (!identifiers) return new Set(["email"]);
+    return new Set(
+      identifiers
+        .filter((identifier: { required: boolean }) => identifier.required)
+        .map((identifier: { type: IdentifierType }) => identifier.type)
+    );
+  }, [signupIdManager]);
+
+  const showPhone = enabledIdentifiers.includes("phone");
+  const showUsername = enabledIdentifiers.includes("username");
+
+  const countryCodeOptions = useMemo(() => getCountryCodeOptions(signupIdManager), [signupIdManager]);
+  const [countryCode, setCountryCode] = useState<string>(() => {
+    const recommended = getRecommendedCountryCode(signupIdManager);
+    if (recommended) return recommended;
+    return countryCodeOptions?.[0]?.code ?? "";
+  });
+
   useEffect(() => {
     if (isAutoSubmitting) {
       signupIdManager.signup({ email: prefillEmail ?? "", captcha: "" });
@@ -38,12 +72,16 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
     e.preventDefault();
     setIsLoading(true);
     const email = (isOrgInvite ? prefillEmail : emailRef.current?.value) ?? "";
+    const phone = showPhone ? (phoneRef.current?.value ?? "") : "";
+    const username = showUsername ? (usernameRef.current?.value ?? "") : "";
     let captcha = "";
     if (signupIdManager.screen.isCaptchaAvailable) {
       captcha = (document.getElementById("captcha") as HTMLInputElement).value;
     }
     signupIdManager.signup({
       email,
+      ...(showUsername ? { username } : {}),
+      ...(showPhone ? { phone, ...(countryCode ? { phoneCountryCode: countryCode } : {}) } : {}),
       captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : "",
     });
     setIsLoading(false);
@@ -56,6 +94,9 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
       </div>
     );
   }
+
+  const phoneMeta = getIdentifierFieldMeta("phone");
+  const usernameMeta = getIdentifierFieldMeta("username");
 
   return (
     <>
@@ -70,12 +111,53 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
           id="email"
           autoFocus={!isOrgInvite}
           label={signupIdManager.screen.texts.emailPlaceholder}
-          required
+          required={requiredIdentifiers.has("email")}
           disabled={isLoading || isOrgInvite}
           readOnly={isOrgInvite}
           defaultValue={prefillEmail}
           ref={emailRef}
         />
+
+        {showUsername && (
+          <FloatLabelInput
+            type="text"
+            id="username"
+            autoComplete={usernameMeta.autoComplete}
+            label={signupIdManager.screen.texts?.[usernameMeta.textKey] ?? usernameMeta.fallbackLabel}
+            required={requiredIdentifiers.has("username")}
+            disabled={isLoading}
+            ref={usernameRef}
+          />
+        )}
+
+        {showPhone && (
+          <div className="mb-4 flex gap-2">
+            {countryCodeOptions && countryCodeOptions.length > 0 && (
+              <select
+                value={countryCode}
+                onChange={e => setCountryCode(e.target.value)}
+                disabled={isLoading}
+                className="px-2 py-2 border border-black-300 rounded-md focus:outline-none bg-white text-sm"
+                aria-label="Country code"
+              >
+                {countryCodeOptions.map(option => (
+                  <option key={`${option.code}-${option.dialCode}`} value={option.code}>
+                    {option.dialCode} {option.label}
+                  </option>
+                ))}
+              </select>
+            )}
+            <FloatLabelInput
+              type="tel"
+              id="phone"
+              autoComplete={phoneMeta.autoComplete}
+              label={signupIdManager.screen.texts?.[phoneMeta.textKey] ?? phoneMeta.fallbackLabel}
+              required={requiredIdentifiers.has("phone")}
+              disabled={isLoading}
+              ref={phoneRef}
+            />
+          </div>
+        )}
 
         {signupIdManager.screen.isCaptchaAvailable && (
           <div className="mb-4">

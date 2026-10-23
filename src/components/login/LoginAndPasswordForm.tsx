@@ -1,7 +1,16 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import GreenButton from "../GreenButton";
 import { FloatLabelInput } from "../FloatLabelInput";
+import IdentifierToggle from "../IdentifierToggle";
+import {
+  IdentifierType,
+  dedupeIdentifiers,
+  getCountryCodeOptions,
+  getDefaultIdentifierType,
+  getIdentifierFieldMeta,
+  getRecommendedCountryCode,
+} from "../../lib/identifiers";
 
 type LoginAndPasswordFormProps = {
   loginManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -13,15 +22,40 @@ export const LoginAndPasswordForm: React.FC<LoginAndPasswordFormProps> = ({
   const userNameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
+  const allowedIdentifiers = useMemo<IdentifierType[]>(() => {
+    const identifiers = loginManager.getLoginIdentifiers?.() ?? null;
+    if (!identifiers || identifiers.length === 0) return ["email"];
+    return dedupeIdentifiers(identifiers);
+  }, [loginManager]);
+
+  const [activeType, setActiveType] = useState<IdentifierType>(() =>
+    getDefaultIdentifierType(allowedIdentifiers, loginManager.screen.data?.activeIdentifierType)
+  );
+
+  const countryCodeOptions = useMemo(() => getCountryCodeOptions(loginManager), [loginManager]);
+  const [countryCode, setCountryCode] = useState<string>(() => {
+    const recommended = getRecommendedCountryCode(loginManager);
+    if (recommended) return recommended;
+    return countryCodeOptions?.[0]?.code ?? "";
+  });
+
+  const fieldMeta = getIdentifierFieldMeta(activeType);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const username = userNameRef.current?.value ?? "";
+    const identifier = userNameRef.current?.value ?? "";
     const password = passwordRef.current?.value ?? "";
     var captcha = "";
     if (loginManager.screen.isCaptchaAvailable) {
         captcha = (document.getElementById('captcha') as HTMLInputElement).value
     }
-    loginManager.login({username, password, captcha: loginManager.screen.isCaptchaAvailable ? captcha : ""})
+    loginManager.login({
+      identifier,
+      identifierType: activeType,
+      ...(activeType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
+      password,
+      captcha: loginManager.screen.isCaptchaAvailable ? captcha : "",
+    })
   };
 
   return (
@@ -29,13 +63,43 @@ export const LoginAndPasswordForm: React.FC<LoginAndPasswordFormProps> = ({
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
         <p>{loginManager.screen.texts.description}</p>
-        <FloatLabelInput
-          type="email"
-          id="email"
-          label={loginManager.screen.texts.emailPlaceholder}
-          ref={userNameRef}
-          required
-        />
+
+        {allowedIdentifiers.length > 1 && (
+          <IdentifierToggle
+            options={allowedIdentifiers.map(type => ({
+              value: type,
+              label: loginManager.screen.texts?.[getIdentifierFieldMeta(type).textKey] ?? getIdentifierFieldMeta(type).fallbackLabel,
+            }))}
+            value={activeType}
+            onChange={value => setActiveType(value as IdentifierType)}
+          />
+        )}
+
+        <div className="flex gap-2">
+          {activeType === "phone" && countryCodeOptions && countryCodeOptions.length > 0 && (
+            <select
+              value={countryCode}
+              onChange={e => setCountryCode(e.target.value)}
+              className="px-2 py-2 border border-black-300 rounded-md focus:outline-none bg-white text-sm"
+              aria-label="Country code"
+            >
+              {countryCodeOptions.map(option => (
+                <option key={`${option.code}-${option.dialCode}`} value={option.code}>
+                  {option.dialCode} {option.label}
+                </option>
+              ))}
+            </select>
+          )}
+          <FloatLabelInput
+            key={activeType}
+            type={fieldMeta.inputType}
+            id="username"
+            autoComplete={fieldMeta.autoComplete}
+            label={loginManager.screen.texts?.[fieldMeta.textKey] ?? fieldMeta.fallbackLabel}
+            ref={userNameRef}
+            required
+          />
+        </div>
       </div>
 
         <div className="mb-4">

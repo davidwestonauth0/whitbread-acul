@@ -11,6 +11,7 @@ import {
   getIdentifierFieldMeta,
   getRecommendedCountryCode,
 } from '../../lib/identifiers';
+import { countryCodeToFlagEmoji } from '../../lib/countryFlag';
 
 type SignupCombinedViewProps = { manager: any };
 
@@ -124,7 +125,7 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
               >
                 {countryCodeOptions.map(option => (
                   <option key={`${option.code}-${option.dialCode}`} value={option.code}>
-                    {option.dialCode} {option.label}
+                    {countryCodeToFlagEmoji(option.code)} {option.dialCode}
                   </option>
                 ))}
               </select>

@@ -20,6 +20,8 @@ export default function AuthChallenge({ siteKey }: IAuthChallenge) {
         <Turnstile
           sitekey={siteKey}
           onVerify={setToken}
+          appearance="interaction-only"
+          theme="light"
         />
         <input
           type="hidden"

@@ -12,10 +12,23 @@ export const WelcomeSection: React.FC = () => {
 
   return (
     <div
-      className="hidden md:flex md:w-5/12 lg:w-2/5 flex-col relative"
+      className="hidden md:flex md:w-5/12 lg:w-2/5 flex-col relative overflow-hidden"
       style={{ backgroundColor: brand.panelBg }}
     >
-      <div className="flex flex-col justify-center flex-1 px-10 py-16 lg:px-14">
+      <img
+        src="/images/hotel-hero.jpg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(180deg, ${brand.panelBg}e6 0%, ${brand.panelBg}f2 45%, ${brand.panelBg}fa 100%)`,
+        }}
+      />
+
+      <div className="relative flex flex-col justify-center flex-1 px-10 py-16 lg:px-14">
         <h2
           className="text-3xl lg:text-4xl font-bold mb-4 leading-tight"
           style={{ color: brand.panelText }}
@@ -33,7 +46,7 @@ export const WelcomeSection: React.FC = () => {
           {brand.promoBenefits.map((benefit, i) => (
             <li key={i} className="flex items-start gap-4">
               <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
+                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5 backdrop-blur-sm"
                 style={{ backgroundColor: brand.panelMuted, color: brand.panelText }}
               >
                 <CheckIcon />
@@ -52,7 +65,7 @@ export const WelcomeSection: React.FC = () => {
       </div>
 
       <div
-        className="h-1.5 w-full opacity-30"
+        className="relative h-1.5 w-full opacity-30"
         style={{ background: `linear-gradient(to right, ${brand.panelText}00, ${brand.panelText}, ${brand.panelText}00)` }}
       />
     </div>

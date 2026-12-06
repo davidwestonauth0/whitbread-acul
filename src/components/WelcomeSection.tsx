@@ -1,6 +1,8 @@
 import React from 'react';
 import { useBrand } from '../context/BrandContext';
 
+const heroImageUrl = new URL('/images/hotel-hero.jpg', import.meta.url).href;
+
 const CheckIcon: React.FC = () => (
   <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -16,7 +18,7 @@ export const WelcomeSection: React.FC = () => {
       style={{ backgroundColor: brand.panelBg }}
     >
       <img
-        src={`${brand.siteUrl}/images/hotel-hero.jpg`}
+        src={heroImageUrl}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"

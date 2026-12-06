@@ -48,11 +48,11 @@ export const WelcomeSection: React.FC = () => {
       <div
         className="absolute inset-0"
         style={{
-          background: `linear-gradient(180deg, ${brand.panelBg}e6 0%, ${brand.panelBg}f2 45%, ${brand.panelBg}fa 100%)`,
+          background: `linear-gradient(180deg, ${brand.panelBg}66 0%, ${brand.panelBg}b8 50%, ${brand.panelBg}e6 100%)`,
         }}
       />
 
-      <div className="relative flex flex-col justify-center flex-1 px-10 py-16 lg:px-14">
+      <div className="relative flex flex-col justify-center flex-1 px-10 py-16 lg:px-14 drop-shadow">
         <h2
           className="text-3xl lg:text-4xl font-bold mb-4 leading-tight"
           style={{ color: brand.panelText }}
@@ -61,7 +61,7 @@ export const WelcomeSection: React.FC = () => {
         </h2>
         <p
           className="text-sm leading-relaxed mb-10"
-          style={{ color: `${brand.panelText}cc` }}
+          style={{ color: `${brand.panelText}e6` }}
         >
           {brand.promoSubline}
         </p>
@@ -79,7 +79,7 @@ export const WelcomeSection: React.FC = () => {
                 <p className="font-semibold text-sm leading-snug" style={{ color: brand.panelText }}>
                   {benefit.title}
                 </p>
-                <p className="text-sm mt-1 leading-relaxed" style={{ color: `${brand.panelText}b3` }}>
+                <p className="text-sm mt-1 leading-relaxed" style={{ color: `${brand.panelText}d9` }}>
                   {benefit.body}
                 </p>
               </div>

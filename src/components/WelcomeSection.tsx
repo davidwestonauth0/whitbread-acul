@@ -1,7 +1,29 @@
 import React from 'react';
 import { useBrand } from '../context/BrandContext';
 
-const heroImageUrl = new URL('/images/hotel-hero.jpg', import.meta.url).href;
+const ACUL_ORIGIN = (() => {
+  if (typeof document !== 'undefined') {
+    const currentSrc = (document.currentScript as HTMLScriptElement | null)?.src;
+    if (currentSrc) {
+      try {
+        return new URL(currentSrc).origin;
+      } catch {
+        // ignore invalid URL
+      }
+    }
+    const scriptEl = document.querySelector<HTMLScriptElement>('script[src*="whitbread-acul"]');
+    if (scriptEl?.src) {
+      try {
+        return new URL(scriptEl.src).origin;
+      } catch {
+        // ignore invalid URL
+      }
+    }
+  }
+  return 'https://whitbread-acul.westondemos.co.uk';
+})();
+
+const heroImageUrl = `${ACUL_ORIGIN}/images/hotel-hero.jpg`;
 
 const CheckIcon: React.FC = () => (
   <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

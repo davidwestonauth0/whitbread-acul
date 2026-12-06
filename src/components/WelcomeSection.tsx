@@ -16,7 +16,7 @@ export const WelcomeSection: React.FC = () => {
       style={{ backgroundColor: brand.panelBg }}
     >
       <img
-        src="/images/hotel-hero.jpg"
+        src={`${brand.siteUrl}/images/hotel-hero.jpg`}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"

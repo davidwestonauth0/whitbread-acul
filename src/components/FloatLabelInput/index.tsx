@@ -7,7 +7,7 @@ interface FloatLabelInputProps extends React.InputHTMLAttributes<HTMLInputElemen
 
 export const FloatLabelInput = forwardRef<HTMLInputElement, FloatLabelInputProps>(
   ({ label, id, disabled, required, className, ...props }, ref) => (
-    <div className="relative mb-4">
+    <div className="relative mb-4 w-full flex-1 min-w-0">
       <input
         {...props}
         id={id}

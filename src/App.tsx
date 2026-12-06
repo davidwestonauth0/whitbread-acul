@@ -1,5 +1,6 @@
 import React, { useEffect, Suspense } from "react";
 import { getCurrentScreen } from "@auth0/auth0-acul-js";
+import { ExperimentDebugWidget } from "./components/ui/ExperimentDebugWidget";
 import "./index.css";
 
 // Auth screens
@@ -48,6 +49,7 @@ const ConfirmationScreen = React.lazy(() => import("./screens/Confirmation"));
 // Consent
 const Consent = React.lazy(() => import("./screens/Consent"));
 const CustomizedConsent = React.lazy(() => import("./screens/CustomizedConsent"));
+const PendingConsent = React.lazy(() => import("./screens/consent/PendingConsent"));
 
 // Captcha
 const InterstitialCaptcha = React.lazy(() => import("./screens/InterstitialCaptcha"));
@@ -153,8 +155,8 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
   // Reset password
   "reset-password": ResetPassword,
   "reset-password-request": ResetPasswordRequest,
-  "reset-password-email": ResetPasswordEmail,
   "reset-password-success": ResetPasswordSuccess,
+  "reset-password-email": ResetPasswordEmail,
   "reset-password-error": ResetPasswordError,
 
   // Logout
@@ -166,40 +168,57 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
   "organization-selection": OrgSelect,
   "organization-picker": OrgPicker,
   "accept-invitation": AcceptOrgInvite,
+
+  // Confirmation
   "confirmation": ConfirmationScreen,
 
   // Consent
   "consent": Consent,
   "customized-consent": CustomizedConsent,
+  "pending-consent": PendingConsent,
 
   // Captcha
   "interstitial-captcha": InterstitialCaptcha,
 
-  // MFA
+  // MFA - enroll/options
   "mfa-detect-browser-capabilities": BrowserCapabilities,
   "mfa-login-options": ChallengeOptions,
   "mfa-enroll-result": EnrollResult,
   "mfa-begin-enroll-options": BeginEnrollOptions,
+
+  // MFA - email
   "mfa-email-challenge": EmailChallenge,
   "mfa-email-list": EmailList,
-  "mfa-otp-enrollment-qr": OTPEnrollQR,
-  "mfa-otp-enrollment-code": OTPEnrollCode,
+
+  // MFA - OTP
   "mfa-otp-challenge": OTPChallenge,
-  "mfa-sms-enrollment": SMSEnroll,
+  "mfa-otp-enrollment-code": OTPEnrollCode,
+  "mfa-otp-enrollment-qr": OTPEnrollQR,
+
+  // MFA - SMS
   "mfa-sms-challenge": SMSChallenge,
   "mfa-sms-list": SMSList,
+  "mfa-sms-enrollment": SMSEnroll,
   "mfa-country-codes": SMSCountryCodes,
-  "mfa-voice-enrollment": VoiceEnroll,
+
+  // MFA - voice/phone
   "mfa-voice-challenge": VoiceChallenge,
-  "mfa-phone-enrollment": PhoneEnroll,
+  "mfa-voice-enrollment": VoiceEnroll,
   "mfa-phone-challenge": PhoneChallenge,
-  "mfa-recovery-code-enrollment": RecoveryCodeEnroll,
+  "mfa-phone-enrollment": PhoneEnroll,
+
+  // MFA - recovery code
   "mfa-recovery-code-challenge": RecoveryCodeChallenge,
+  "mfa-recovery-code-enrollment": RecoveryCodeEnroll,
   "mfa-recovery-code-challenge-new-code": RecoveryCodeChallengeNewCode,
-  "mfa-push-welcome": PushWelcome,
-  "mfa-push-enrollment-qr": PushEnrollQR,
+
+  // MFA - push
   "mfa-push-challenge-push": PushChallenge,
+  "mfa-push-enrollment-qr": PushEnrollQR,
   "mfa-push-list": PushList,
+  "mfa-push-welcome": PushWelcome,
+
+  // MFA - WebAuthn
   "mfa-webauthn-roaming-enrollment": MfaWebAuthnRoamingEnrollment,
   "mfa-webauthn-roaming-challenge": MfaWebAuthnRoamingChallenge,
   "mfa-webauthn-platform-enrollment": MfaWebAuthnPlatformEnrollment,
@@ -210,9 +229,9 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
   "mfa-webauthn-not-available-error": MfaWebAuthnNotAvailableError,
 
   // Device code
+  "device-code-activation": DeviceCodeActivation,
   "device-code-activation-allowed": DeviceCodeActivationAllowed,
   "device-code-activation-denied": DeviceCodeActivationDenied,
-  "device-code-activation": DeviceCodeActivation,
   "device-code-confirmation": DeviceCodeConfirmation,
 
   // Brute force protection
@@ -237,7 +256,7 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.FC>> = {
 };
 
 const App: React.FC = () => {
-  const [screen, setScreen] = React.useState("login-id");
+  const [screen, setScreen] = React.useState<string>("login-id");
 
   useEffect(() => {
     const current = getCurrentScreen();
@@ -247,9 +266,18 @@ const App: React.FC = () => {
   const ScreenComponent = SCREEN_MAP[screen] ?? LoginId;
 
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-gray-400">Loading...</div>}>
-      <ScreenComponent />
-    </Suspense>
+    <div className="min-h-screen app-container">
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center text-gray-400">
+            Loading...
+          </div>
+        }
+      >
+        <ScreenComponent />
+      </Suspense>
+      <ExperimentDebugWidget />
+    </div>
   );
 };
 

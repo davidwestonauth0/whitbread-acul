@@ -5,14 +5,11 @@ export type ExperimentContext = {
   is_control: boolean;
 };
 
-declare global {
-  interface Window {
-    universal_login_context?: {
-      experiment?: ExperimentContext;
-      [key: string]: unknown;
-    };
-  }
-}
+type WindowWithExperimentContext = Window & {
+  universal_login_context?: {
+    experiment?: ExperimentContext | null;
+  };
+};
 
 /**
  * Returns the active Experiment Center context assigned to the current screen,
@@ -20,7 +17,9 @@ declare global {
  * "experiment" in context_configuration.
  */
 export function getExperiment(): ExperimentContext | undefined {
-  return typeof window !== "undefined" ? window.universal_login_context?.experiment : undefined;
+  if (typeof window === "undefined") return undefined;
+  const exp = (window as WindowWithExperimentContext).universal_login_context?.experiment;
+  return exp ?? undefined;
 }
 
 /**

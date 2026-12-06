@@ -1,24 +1,25 @@
 import React, { useEffect, useState } from "react";
 import PendingConsentInstance from "@auth0/auth0-acul-js/pending-consent";
-import { AuthScreen, Button } from "../../components/ui";
+import { ScreenLayout } from "../../components/ScreenLayout";
+import { ErrorMessageNew } from "../../components/ErrorMessageNew";
+import GreenButton from "../../components/GreenButton";
 
 const POLL_INTERVAL_MS = 5000;
 
 const PendingConsent: React.FC = () => {
   const [manager] = useState(() => new PendingConsentInstance());
-  console.log(manager);
-  const [submitting, setSubmitting] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [pollError, setPollError] = useState<string | null>(null);
 
-  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const texts = (manager.screen?.texts ?? {}) as Record<string, string>;
 
   useEffect(() => {
     const polling = manager.pollingManager({
       intervalMs: POLL_INTERVAL_MS,
       onCompleted: () => {
-        setSubmitting(true);
+        setIsLoading(true);
         manager.continue().catch(() => {
-          setSubmitting(false);
+          setIsLoading(false);
         });
       },
       onError: (error: { message?: string; responseText?: string }) => {
@@ -36,52 +37,51 @@ const PendingConsent: React.FC = () => {
   }, [manager, texts.pollingErrorText]);
 
   const handleContinue = async () => {
-    setSubmitting(true);
+    setIsLoading(true);
     try {
       await manager.continue();
-    } finally {
-      setSubmitting(false);
+    } catch {
+      setIsLoading(false);
     }
   };
 
   const combinedErrors = [
-    ...(manager.transaction.errors ?? []),
+    ...(manager.transaction?.errors ?? []),
     ...(pollError ? [{ message: pollError }] : []),
   ];
 
   return (
-    <AuthScreen
-      manager={manager}
-      eyebrow={texts.logoAltText ?? manager.client.name ?? "Authorization"}
-      title={texts.title ?? "Waiting for your approval"}
-      subtitle={
-        texts.description ??
-        "Please review and approve or deny this request in your account portal."
-      }
-      errors={combinedErrors}
-    >
-      <div className="space-y-6">
-        <div
-          className="flex items-center gap-3 p-4 rounded border border-border bg-card text-sm text-muted-foreground"
-          role="status"
-          aria-live="polite"
-        >
-          <span className="inline-block w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin shrink-0" />
-          <span>
-            {texts.waitingText ?? "Waiting for you to complete the authorization request…"}
-          </span>
-        </div>
+    <ScreenLayout showBack={false}>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        {texts.title ?? "Waiting for your approval"}
+      </h1>
+      <p className="text-gray-600 mb-6">
+        {texts.description ??
+          "Please review and approve or deny this request in your account portal."}
+      </p>
 
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={handleContinue}
-          loading={submitting}
-        >
-          {texts.buttonText ?? texts.continueButtonText ?? "Continue"}
-        </Button>
+      <ErrorMessageNew errors={combinedErrors} />
+
+      <div
+        className="flex items-center gap-3 p-4 mb-6 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-600"
+        role="status"
+        aria-live="polite"
+      >
+        <span
+          className="inline-block w-4 h-4 border-2 border-t-transparent rounded-full animate-spin flex-shrink-0"
+          style={{ borderColor: "var(--brand-primary)", borderTopColor: "transparent" }}
+        />
+        <span>
+          {texts.waitingText ?? "Waiting for you to complete the authorization request…"}
+        </span>
       </div>
-    </AuthScreen>
+
+      <div className="space-y-3">
+        <GreenButton type="button" onClick={handleContinue} disabled={isLoading}>
+          {texts.buttonText ?? texts.continueButtonText ?? "Continue"}
+        </GreenButton>
+      </div>
+    </ScreenLayout>
   );
 };
 

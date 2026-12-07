@@ -7,6 +7,27 @@ export const SIGNUP_PASSWORD_EXPERIMENT = {
   },
 } as const;
 
+export type VariantMeta = {
+  name: string;
+  description: string;
+};
+
+export const EXPERIMENT_VARIANTS: Record<string, VariantMeta> = {
+  [SIGNUP_PASSWORD_EXPERIMENT.variants.optimised]: {
+    name: "optimised",
+    description: "Skips password input and shows a single Continue button.",
+  },
+  [SIGNUP_PASSWORD_EXPERIMENT.variants.control]: {
+    name: "control",
+    description: "Standard signup flow with password input and policy rules.",
+  },
+};
+
+export function getVariantMeta(variationId?: string): VariantMeta | undefined {
+  if (!variationId) return undefined;
+  return EXPERIMENT_VARIANTS[variationId];
+}
+
 export type ExperimentContext = {
   experiment_id: string;
   variation_id: string;

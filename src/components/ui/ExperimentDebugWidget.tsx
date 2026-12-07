@@ -1,15 +1,6 @@
 import React, { useState } from "react";
-import { getExperiment } from "../../lib/experiment";
+import { getExperiment, getVariantMeta } from "../../lib/experiment";
 
-/**
- * Floating widget showing the Experiment Center variant assigned to the
- * current screen, read via lib/experiment.ts's getExperiment() — surfaces
- * what's already injected onto window.universal_login_context.experiment so
- * a tester doesn't have to open devtools to confirm which variant rendered.
- *
- * Hidden entirely when VITE_SHOW_DEBUG_WIDGETS is "false". Also renders
- * nothing when no experiment is active for this screen.
- */
 const SHOW_DEBUG_WIDGETS = import.meta.env.VITE_SHOW_DEBUG_WIDGETS !== "false";
 
 export const ExperimentDebugWidget: React.FC = () => {
@@ -17,6 +8,11 @@ export const ExperimentDebugWidget: React.FC = () => {
   const experiment = getExperiment();
 
   if (!SHOW_DEBUG_WIDGETS || !experiment) return null;
+
+  const variantMeta = getVariantMeta(experiment.variation_id);
+  const variantLabel =
+    variantMeta?.name ??
+    (experiment.is_control ? "control" : experiment.variation_id);
 
   return (
     <div className="fixed bottom-4 left-4 z-50 font-mono text-xs">
@@ -35,10 +31,14 @@ export const ExperimentDebugWidget: React.FC = () => {
           <dl className="space-y-1.5">
             <div>
               <dt className="text-purple-700">variant</dt>
-              <dd className="break-all font-semibold">
-                {experiment.is_control ? "control" : experiment.variation_id}
-              </dd>
+              <dd className="break-all font-semibold">{variantLabel}</dd>
             </div>
+            {variantMeta?.description && (
+              <div>
+                <dt className="text-purple-700">description</dt>
+                <dd className="break-words">{variantMeta.description}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-purple-700">experiment_id</dt>
               <dd className="break-all">{experiment.experiment_id}</dd>
@@ -47,22 +47,23 @@ export const ExperimentDebugWidget: React.FC = () => {
               <dt className="text-purple-700">variation_id</dt>
               <dd className="break-all">{experiment.variation_id}</dd>
             </div>
-            {Object.keys(experiment.config ?? {}).length > 0 && (
-              <div>
-                <dt className="text-purple-700">config</dt>
-                <dd>
-                  <pre className="mt-1 overflow-x-auto rounded bg-purple-950 p-2 text-purple-50">
-                    {JSON.stringify(
-                      Object.fromEntries(
-                        Object.entries(experiment.config).map(([key, { value }]) => [key, value])
-                      ),
-                      null,
-                      2
-                    )}
-                  </pre>
-                </dd>
-              </div>
-            )}
+            <div>
+              <dt className="text-purple-700">config</dt>
+              <dd>
+                <pre className="mt-1 overflow-x-auto rounded bg-purple-950 p-2 text-purple-50">
+                  {JSON.stringify(
+                    Object.fromEntries(
+                      Object.entries(experiment.config).map(([key, { value }]) => [
+                        key,
+                        value,
+                      ]),
+                    ),
+                    null,
+                    2,
+                  )}
+                </pre>
+              </dd>
+            </div>
           </dl>
         </div>
       ) : (
@@ -71,7 +72,7 @@ export const ExperimentDebugWidget: React.FC = () => {
           onClick={() => setOpen(true)}
           className="rounded-full border border-purple-300 bg-purple-50 px-3 py-1.5 text-purple-950 shadow-lg hover:bg-purple-100"
         >
-          🧪 {experiment.is_control ? "control" : experiment.variation_id}
+          🧪 {variantLabel}
         </button>
       )}
     </div>

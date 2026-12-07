@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton";
@@ -6,31 +6,67 @@ import WhiteButton from "../WhiteButton";
 import { FloatLabelInput } from "../FloatLabelInput";
 import { PasswordPolicyRules } from "../PasswordPolicyRules";
 import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
+import {
+  isVariationActive,
+  SIGNUP_PASSWORD_EXPERIMENT,
+} from "../../lib/experiment";
 
 type SignupPasswordFormProps = {
   signupPasswordManager: any;
 };
 
-export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPasswordManager }) => {
+export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
+  signupPasswordManager,
+}) => {
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [password, setPassword] = useState("");
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const showSkipPassword = !!signupPasswordManager.screen.data?.showSkipPassword;
+  const isOptimisedVariant = isVariationActive(
+    SIGNUP_PASSWORD_EXPERIMENT.experimentId,
+    SIGNUP_PASSWORD_EXPERIMENT.variants.optimised,
+    signupPasswordManager,
+  );
 
-  const validation = password
-    ? evaluatePasswordPolicy(
-        password,
-        signupPasswordManager.transaction.passwordPolicy,
-        signupPasswordManager.transaction.passwordComplexityPolicy,
-      )
-    : null;
+  const showSkipPassword =
+    !isOptimisedVariant && !!signupPasswordManager.screen.data?.showSkipPassword;
+
+  const validation =
+    !isOptimisedVariant && password
+      ? evaluatePasswordPolicy(
+          password,
+          signupPasswordManager.transaction.passwordPolicy,
+          signupPasswordManager.transaction.passwordComplexityPolicy,
+        )
+      : null;
   const isValidPassword = validation?.isValid ?? false;
+
+  const handleSkipPassword = async () => {
+    setIsLoading(true);
+    try {
+      let captcha = "";
+      if (signupPasswordManager.screen.isCaptchaAvailable) {
+        captcha = (document.getElementById("captcha") as HTMLInputElement).value;
+      }
+      await signupPasswordManager.skipPassword({
+        captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
+      });
+    } catch (error) {
+      console.error("Skip password failed:", error);
+      setIsLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (isOptimisedVariant) {
+      await handleSkipPassword();
+      return;
+    }
+
     if (!isValidPassword) return;
     setIsLoading(true);
     const email = signupPasswordManager.screen.data.email ?? "";
@@ -49,22 +85,6 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
     setIsLoading(false);
   };
 
-  const handleSkipPassword = async () => {
-    setIsLoading(true);
-    try {
-      let captcha = "";
-      if (signupPasswordManager.screen.isCaptchaAvailable) {
-        captcha = (document.getElementById("captcha") as HTMLInputElement).value;
-      }
-      await signupPasswordManager.skipPassword({
-        captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
-      });
-    } catch (error) {
-      console.error('Skip password failed:', error);
-      setIsLoading(false);
-    }
-  };
-
   return (
     <>
       {isLoading && (
@@ -76,7 +96,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
         <div className="mb-4 px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs text-gray-400 mb-0.5">
-              {signupPasswordManager.screen.texts?.emailPlaceholder ?? 'Email address'}
+              {signupPasswordManager.screen.texts?.emailPlaceholder ?? "Email address"}
             </p>
             <p className="text-sm text-gray-700 truncate">
               {signupPasswordManager.screen.data.email}
@@ -86,43 +106,47 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
             <a
               href={signupPasswordManager.screen.editIdentifierLink}
               className="text-xs font-semibold flex-shrink-0 hover:underline"
-              style={{ color: 'var(--brand-primary)' }}
+              style={{ color: "var(--brand-primary)" }}
             >
-              {signupPasswordManager.screen.texts?.editEmailText ?? 'Change'}
+              {signupPasswordManager.screen.texts?.editEmailText ?? "Change"}
             </a>
           )}
         </div>
 
-        <div className="relative">
-          <FloatLabelInput
-            type={isPasswordVisible ? "text" : "password"}
-            id="password"
-            value={password}
-            autoComplete="new-password"
-            label={signupPasswordManager.screen.texts?.passwordPlaceholder ?? "Password"}
-            onChange={e => setPassword(e.target.value)}
-            autoFocus
-            required
-            disabled={isLoading}
-            className="pr-20"
-            ref={passwordRef}
-          />
-          <button
-            type="button"
-            onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-            className="absolute top-px right-px bottom-px flex items-center px-3 text-xs font-semibold text-gray-500 border-l border-gray-200 bg-gray-50 rounded-r-md hover:bg-gray-100 hover:text-gray-700 transition-colors"
-          >
-            {isPasswordVisible
-              ? (signupPasswordManager.screen.texts?.hidePasswordText ?? 'Hide')
-              : (signupPasswordManager.screen.texts?.showPasswordText ?? 'Show')}
-          </button>
-        </div>
+        {!isOptimisedVariant && (
+          <>
+            <div className="relative">
+              <FloatLabelInput
+                type={isPasswordVisible ? "text" : "password"}
+                id="password"
+                value={password}
+                autoComplete="new-password"
+                label={signupPasswordManager.screen.texts?.passwordPlaceholder ?? "Password"}
+                onChange={(e) => setPassword(e.target.value)}
+                autoFocus
+                required
+                disabled={isLoading}
+                className="pr-20"
+                ref={passwordRef}
+              />
+              <button
+                type="button"
+                onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+                className="absolute top-px right-px bottom-px flex items-center px-3 text-xs font-semibold text-gray-500 border-l border-gray-200 bg-gray-50 rounded-r-md hover:bg-gray-100 hover:text-gray-700 transition-colors"
+              >
+                {isPasswordVisible
+                  ? (signupPasswordManager.screen.texts?.hidePasswordText ?? "Hide")
+                  : (signupPasswordManager.screen.texts?.showPasswordText ?? "Show")}
+              </button>
+            </div>
 
-        <PasswordPolicyRules
-          policy={signupPasswordManager.transaction.passwordPolicy}
-          complexityPolicy={signupPasswordManager.transaction.passwordComplexityPolicy}
-          validation={validation}
-        />
+            <PasswordPolicyRules
+              policy={signupPasswordManager.transaction.passwordPolicy}
+              complexityPolicy={signupPasswordManager.transaction.passwordComplexityPolicy}
+              validation={validation}
+            />
+          </>
+        )}
 
         {signupPasswordManager.screen.isCaptchaAvailable && (
           <div className="mb-4">
@@ -140,7 +164,8 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
               disabled={isLoading}
               className="h-4 w-4 rounded border-gray-300"
             />
-            {signupPasswordManager.screen.texts?.rememberMeText ?? "Stay logged in on this device?"}
+            {signupPasswordManager.screen.texts?.rememberMeText ??
+              "Stay logged in on this device?"}
           </label>
         </div>
 
@@ -187,15 +212,19 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({ signupPa
           </div>
         </div>
 
-        <GreenButton type="submit" disabled={isLoading || !isValidPassword}>
-          {signupPasswordManager.screen.texts.buttonText}
+        <GreenButton
+          type="submit"
+          disabled={isLoading || (!isOptimisedVariant && !isValidPassword)}
+        >
+          {isOptimisedVariant ? "Continue" : signupPasswordManager.screen.texts.buttonText}
         </GreenButton>
       </form>
 
       {showSkipPassword && (
         <div className="mt-4">
           <WhiteButton type="button" onClick={handleSkipPassword} disabled={isLoading}>
-            {signupPasswordManager.screen.texts?.skipPasswordText ?? 'Continue without a password'}
+            {signupPasswordManager.screen.texts?.skipPasswordText ??
+              "Continue without a password"}
           </WhiteButton>
         </div>
       )}

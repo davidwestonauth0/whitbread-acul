@@ -10,34 +10,41 @@ export const SIGNUP_PASSWORD_EXPERIMENT = {
 export type ExperimentContext = {
   experiment_id: string;
   variation_id: string;
-  config?: Record<string, { value: unknown }>;
-  is_control?: boolean;
+  config: Record<string, { value: unknown }>;
+  is_control: boolean;
 };
 
-declare global {
-  interface Window {
-    universal_login_context?: {
-      experiment?: ExperimentContext;
-      [key: string]: unknown;
-    };
-  }
-}
-
 export function getExperiment(manager?: any): ExperimentContext | undefined {
-  // Prefer raw universal_login_context.experiment (snake_case), fall back to
-  // @auth0/auth0-acul-js manager.experiment (camelCase) if present.
-  if (typeof window !== "undefined" && window.universal_login_context?.experiment) {
-    return window.universal_login_context.experiment;
+  // Read window.universal_login_context.experiment without redeclaring Window
+  // (avoids colliding with LanguageSwitcher.tsx's global Window declaration).
+  if (typeof window !== "undefined") {
+    const raw = (
+      window as unknown as {
+        universal_login_context?: { experiment?: Partial<ExperimentContext> };
+      }
+    ).universal_login_context?.experiment;
+
+    if (raw?.experiment_id && raw?.variation_id) {
+      return {
+        experiment_id: raw.experiment_id,
+        variation_id: raw.variation_id,
+        config: raw.config ?? {},
+        is_control: Boolean(raw.is_control),
+      };
+    }
   }
+
+  // Fallback to @auth0/auth0-acul-js manager.experiment (camelCase) if present.
   const sdkExp = manager?.experiment;
   if (sdkExp?.experimentId && sdkExp?.variationId) {
     return {
       experiment_id: sdkExp.experimentId,
       variation_id: sdkExp.variationId,
-      config: sdkExp.config,
-      is_control: sdkExp.isControl,
+      config: sdkExp.config ?? {},
+      is_control: Boolean(sdkExp.isControl),
     };
   }
+
   return undefined;
 }
 

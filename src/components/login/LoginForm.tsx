@@ -21,6 +21,12 @@ type Props = {
 export const LoginForm: React.FC<Props> = ({ manager }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [captchaToken, setCaptchaToken] = useState<string>("");
+
+  const requiresCaptcha = Boolean(
+    manager.screen?.isCaptchaAvailable && manager.screen?.captcha?.siteKey
+  );
+  const captchaPending = requiresCaptcha && !captchaToken;
 
   const allowedIdentifiers = useMemo<IdentifierType[]>(() => {
     const identifiers = manager.getLoginIdentifiers?.() ?? null;
@@ -43,18 +49,15 @@ export const LoginForm: React.FC<Props> = ({ manager }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setIsLoading(true);
     const identifier = userNameRef.current?.value ?? "";
 
-    var captcha = "";
-    if (manager.screen.isCaptchaAvailable) {
-      captcha = (document.getElementById("captcha") as HTMLInputElement).value;
-    }
     manager.login({
       identifier,
       identifierType: activeType,
       ...(activeType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
-      captcha: manager.screen.isCaptchaAvailable ? captcha : "",
+      captcha: requiresCaptcha ? captchaToken : "",
     });
 
     setIsLoading(false);
@@ -111,15 +114,18 @@ export const LoginForm: React.FC<Props> = ({ manager }) => {
             />
           </div>
 
-          {manager.screen.isCaptchaAvailable && (
+          {requiresCaptcha && (
             <div className="mb-4">
-              <AuthChallenge siteKey={manager.screen.captcha.siteKey} />
+              <AuthChallenge
+                siteKey={manager.screen.captcha.siteKey}
+                onTokenChange={setCaptchaToken}
+              />
             </div>
           )}
 
           <GreenButton
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || captchaPending}
           >
             {manager.screen.texts.buttonText}
           </GreenButton>

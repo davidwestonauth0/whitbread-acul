@@ -20,6 +20,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
   const phoneRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [captchaToken, setCaptchaToken] = useState<string>("");
+
+  const requiresCaptcha = Boolean(
+    signupIdManager.screen?.isCaptchaAvailable && signupIdManager.screen?.captcha?.siteKey
+  );
+  const captchaPending = requiresCaptcha && !captchaToken;
 
   const org = signupIdManager.organization;
   const isOrgInvite = !!(org?.displayName ?? org?.name);
@@ -29,8 +35,8 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
       prefillEmail: signupIdManager.untrustedData.submittedFormData?.email as string | undefined,
       isAutoSubmitting: false,
     };
-    const stored = sessionStorage.getItem('org_select_email') ?? '';
-    if (stored) sessionStorage.removeItem('org_select_email');
+    const stored = sessionStorage.getItem("org_select_email") ?? "";
+    if (stored) sessionStorage.removeItem("org_select_email");
     return {
       prefillEmail: (stored || signupIdManager.untrustedData.submittedFormData?.email) as string | undefined,
       isAutoSubmitting: !!stored && !signupIdManager.screen.isCaptchaAvailable,
@@ -71,19 +77,16 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setIsLoading(true);
     const email = (isOrgInvite ? prefillEmail : emailRef.current?.value) ?? "";
     const phone = showPhone ? (phoneRef.current?.value ?? "") : "";
     const username = showUsername ? (usernameRef.current?.value ?? "") : "";
-    let captcha = "";
-    if (signupIdManager.screen.isCaptchaAvailable) {
-      captcha = (document.getElementById("captcha") as HTMLInputElement).value;
-    }
     signupIdManager.signup({
       email,
       ...(showUsername ? { username } : {}),
       ...(showPhone ? { phone, ...(countryCode ? { phoneCountryCode: countryCode } : {}) } : {}),
-      captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : "",
+      captcha: requiresCaptcha ? captchaToken : "",
     });
     setIsLoading(false);
   };
@@ -160,13 +163,16 @@ export const SignupForm: React.FC<SignupFormProps> = ({ signupIdManager }) => {
           </div>
         )}
 
-        {signupIdManager.screen.isCaptchaAvailable && (
+        {requiresCaptcha && (
           <div className="mb-4">
-            <AuthChallenge siteKey={signupIdManager.screen.captcha.siteKey} />
+            <AuthChallenge
+              siteKey={signupIdManager.screen.captcha.siteKey}
+              onTokenChange={setCaptchaToken}
+            />
           </div>
         )}
 
-        <GreenButton type="submit" disabled={isLoading}>
+        <GreenButton type="submit" disabled={isLoading || captchaPending}>
           {signupIdManager.screen.texts.buttonText}
         </GreenButton>
       </form>

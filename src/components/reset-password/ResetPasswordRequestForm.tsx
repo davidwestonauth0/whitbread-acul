@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
 import GreenButton from "../GreenButton";
@@ -16,36 +16,40 @@ function getPrefillValue(manager: any): string {
     manager.untrustedData.submittedFormData?.email ??
     manager.untrustedData.submittedFormData?.username ??
     manager.untrustedData.authorizationParams?.login_hint ??
-    ''
+    ""
   );
 }
 
 export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> = ({
-  resetPasswordRequestManager
+  resetPasswordRequestManager,
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
 
   const prefill = getPrefillValue(resetPasswordRequestManager);
+  const requiresCaptcha = Boolean(
+    resetPasswordRequestManager.screen?.isCaptchaAvailable &&
+      resetPasswordRequestManager.screen?.captcha?.siteKey
+  );
+  const captchaPending = requiresCaptcha && !captchaToken;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setIsLoading(true);
-    const username = userNameRef.current?.value ?? '';
-    const captcha = resetPasswordRequestManager.screen.isCaptchaAvailable
-      ? (document.getElementById('captcha') as HTMLInputElement)?.value ?? ''
-      : '';
+    const username = userNameRef.current?.value ?? "";
     resetPasswordRequestManager.resetPassword({
       username,
-      captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : '',
+      captcha: requiresCaptcha ? captchaToken : "",
     });
   };
 
   const handleSendOtp = async () => {
-    const username = userNameRef.current?.value ?? '';
+    const username = userNameRef.current?.value ?? "";
     if (!username) return;
     setIsLoading(true);
-    localStorage.setItem('sendOtp', username);
+    localStorage.setItem("sendOtp", username);
     resetPasswordRequestManager?.backToLogin();
   };
 
@@ -72,9 +76,12 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           ref={userNameRef}
         />
 
-        {resetPasswordRequestManager.screen.isCaptchaAvailable && (
+        {requiresCaptcha && (
           <div className="mb-4">
-            <AuthChallenge siteKey={resetPasswordRequestManager.screen.captcha.siteKey} />
+            <AuthChallenge
+              siteKey={resetPasswordRequestManager.screen.captcha.siteKey}
+              onTokenChange={setCaptchaToken}
+            />
           </div>
         )}
 
@@ -85,7 +92,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           </p>
         </div>
 
-        <GreenButton type="submit" disabled={isLoading}>
+        <GreenButton type="submit" disabled={isLoading || captchaPending}>
           {resetPasswordRequestManager.screen.texts.buttonText}
         </GreenButton>
 

@@ -1,139 +1,155 @@
-import React, { useEffect, Suspense } from "react";
+import React, { useEffect } from "react";
 import { getCurrentScreen } from "@auth0/auth0-acul-js";
 import { ExperimentDebugWidget } from "./components/ui/ExperimentDebugWidget";
 import "./index.css";
 
 // Auth screens
-const LoginPassword = React.lazy(() => import("./screens/LoginPassword"));
-const LoginId = React.lazy(() => import("./screens/LoginId"));
-const Login = React.lazy(() => import("./screens/Login"));
-const SignupId = React.lazy(() => import("./screens/SignupId"));
-const Signup = React.lazy(() => import("./screens/Signup"));
-const SignupPassword = React.lazy(() => import("./screens/SignupPassword"));
-const RedeemTicket = React.lazy(() => import("./screens/RedeemTicket"));
+import LoginPassword from "./screens/LoginPassword";
+import LoginId from "./screens/LoginId";
+import Login from "./screens/Login";
+import SignupId from "./screens/SignupId";
+import Signup from "./screens/Signup";
+import SignupPassword from "./screens/SignupPassword";
+import RedeemTicket from "./screens/RedeemTicket";
 
 // Passwordless
-const PasswordlessEmail = React.lazy(() => import("./screens/PasswordlessEmail"));
-const PasswordlessSms = React.lazy(() => import("./screens/PasswordlessSms"));
+import PasswordlessEmail from "./screens/PasswordlessEmail";
+import PasswordlessSms from "./screens/PasswordlessSms";
 
 // Identifier verification
-const EmailIdentifierChallenge = React.lazy(() => import("./screens/EmailIdentifierChallenge"));
-const VerifyPhone = React.lazy(() => import("./screens/VerifyPhone"));
-const PhoneIdentifierEnrollment = React.lazy(() => import("./screens/PhoneIdentifierEnrollment"));
-const EmailOtpChallenge = React.lazy(() => import("./screens/EmailOtpChallenge"));
+import EmailIdentifierChallenge from "./screens/EmailIdentifierChallenge";
+import VerifyPhone from "./screens/VerifyPhone";
+import PhoneIdentifierEnrollment from "./screens/PhoneIdentifierEnrollment";
+import EmailOtpChallenge from "./screens/EmailOtpChallenge";
 
 // Email verification
-const LoginEmailVerification = React.lazy(() => import("./screens/LoginEmailVerification"));
-const EmailVerificationResult = React.lazy(() => import("./screens/EmailVerificationResult"));
+import LoginEmailVerification from "./screens/LoginEmailVerification";
+import EmailVerificationResult from "./screens/EmailVerificationResult";
 
 // Reset password
-const ResetPassword = React.lazy(() => import("./screens/reset-password/ResetPassword"));
-const ResetPasswordRequest = React.lazy(() => import("./screens/reset-password/ResetPasswordRequest"));
-const ResetPasswordSuccess = React.lazy(() => import("./screens/reset-password/ResetPasswordSuccess"));
-const ResetPasswordEmail = React.lazy(() => import("./screens/reset-password/ResetPasswordEmail"));
-const ResetPasswordError = React.lazy(() => import("./screens/reset-password/ResetPasswordError"));
+import ResetPassword from "./screens/reset-password/ResetPassword";
+import ResetPasswordRequest from "./screens/reset-password/ResetPasswordRequest";
+import ResetPasswordSuccess from "./screens/reset-password/ResetPasswordSuccess";
+import ResetPasswordEmail from "./screens/reset-password/ResetPasswordEmail";
+import ResetPasswordError from "./screens/reset-password/ResetPasswordError";
 
 // Logout
-const Logout = React.lazy(() => import("./screens/Logout"));
-const LogoutAborted = React.lazy(() => import("./screens/LogoutAborted"));
-const LogoutComplete = React.lazy(() => import("./screens/LogoutComplete"));
+import Logout from "./screens/Logout";
+import LogoutAborted from "./screens/LogoutAborted";
+import LogoutComplete from "./screens/LogoutComplete";
 
 // Organizations
-const OrgPicker = React.lazy(() => import("./screens/organizations/OrgPicker"));
-const OrgSelect = React.lazy(() => import("./screens/organizations/OrgSelect"));
-const AcceptOrgInvite = React.lazy(() => import("./screens/organizations/AcceptOrgInvite"));
+import OrgPicker from "./screens/organizations/OrgPicker";
+import OrgSelect from "./screens/organizations/OrgSelect";
+import AcceptOrgInvite from "./screens/organizations/AcceptOrgInvite";
 
 // Confirmation
-const ConfirmationScreen = React.lazy(() => import("./screens/Confirmation"));
+import ConfirmationScreen from "./screens/Confirmation";
 
 // Consent
-const Consent = React.lazy(() => import("./screens/Consent"));
-const CustomizedConsent = React.lazy(() => import("./screens/CustomizedConsent"));
-const PendingConsent = React.lazy(() => import("./screens/Consent/PendingConsent"));
+import Consent from "./screens/Consent";
+import CustomizedConsent from "./screens/CustomizedConsent";
+import PendingConsent from "./screens/Consent/PendingConsent";
 
 // Captcha
-const InterstitialCaptcha = React.lazy(() => import("./screens/InterstitialCaptcha"));
+import InterstitialCaptcha from "./screens/InterstitialCaptcha";
 
 // MFA - enroll/options
-const BeginEnrollOptions = React.lazy(() => import("./screens/mfa/BeginEnrollOptions"));
-const BrowserCapabilities = React.lazy(() => import("./screens/mfa/BrowserCapabilities"));
-const ChallengeOptions = React.lazy(() => import("./screens/mfa/ChallengeOptions"));
-const EnrollResult = React.lazy(() => import("./screens/mfa/EnrollResult"));
+import BeginEnrollOptions from "./screens/mfa/BeginEnrollOptions";
+import BrowserCapabilities from "./screens/mfa/BrowserCapabilities";
+import ChallengeOptions from "./screens/mfa/ChallengeOptions";
+import EnrollResult from "./screens/mfa/EnrollResult";
 
 // MFA - email
-const EmailChallenge = React.lazy(() => import("./screens/mfa/email/EmailChallenge"));
-const EmailList = React.lazy(() => import("./screens/mfa/email/EmailList"));
+import EmailChallenge from "./screens/mfa/email/EmailChallenge";
+import EmailList from "./screens/mfa/email/EmailList";
 
 // MFA - OTP
-const OTPChallenge = React.lazy(() => import("./screens/mfa/otp/OTPChallenge"));
-const OTPEnrollCode = React.lazy(() => import("./screens/mfa/otp/OTPEnrollCode"));
-const OTPEnrollQR = React.lazy(() => import("./screens/mfa/otp/OTPEnrollQR"));
+import OTPChallenge from "./screens/mfa/otp/OTPChallenge";
+import OTPEnrollCode from "./screens/mfa/otp/OTPEnrollCode";
+import OTPEnrollQR from "./screens/mfa/otp/OTPEnrollQR";
 
 // MFA - SMS
-const SMSChallenge = React.lazy(() => import("./screens/mfa/sms/SMSChallenge"));
-const SMSList = React.lazy(() => import("./screens/mfa/sms/SMSList"));
-const SMSEnroll = React.lazy(() => import("./screens/mfa/sms/SMSEnroll"));
-const SMSCountryCodes = React.lazy(() => import("./screens/mfa/sms/SMSCountryCodes"));
+import SMSChallenge from "./screens/mfa/sms/SMSChallenge";
+import SMSList from "./screens/mfa/sms/SMSList";
+import SMSEnroll from "./screens/mfa/sms/SMSEnroll";
+import SMSCountryCodes from "./screens/mfa/sms/SMSCountryCodes";
 
 // MFA - voice/phone
-const VoiceChallenge = React.lazy(() => import("./screens/mfa/voice/VoiceChallenge"));
-const VoiceEnroll = React.lazy(() => import("./screens/mfa/voice/VoiceEnroll"));
-const PhoneChallenge = React.lazy(() => import("./screens/mfa/phone/PhoneChallenge"));
-const PhoneEnroll = React.lazy(() => import("./screens/mfa/phone/PhoneEnroll"));
+import VoiceChallenge from "./screens/mfa/voice/VoiceChallenge";
+import VoiceEnroll from "./screens/mfa/voice/VoiceEnroll";
+import PhoneChallenge from "./screens/mfa/phone/PhoneChallenge";
+import PhoneEnroll from "./screens/mfa/phone/PhoneEnroll";
 
 // MFA - recovery code
-const RecoveryCodeChallenge = React.lazy(() => import("./screens/mfa/recovery-code/RecoveryCodeChallenge"));
-const RecoveryCodeEnroll = React.lazy(() => import("./screens/mfa/recovery-code/RecoveryCodeEnrollment"));
-const RecoveryCodeChallengeNewCode = React.lazy(() => import("./screens/mfa/recovery-code/RecoveryCodeChallengeNewCode"));
+import RecoveryCodeChallenge from "./screens/mfa/recovery-code/RecoveryCodeChallenge";
+import RecoveryCodeEnroll from "./screens/mfa/recovery-code/RecoveryCodeEnrollment";
+import RecoveryCodeChallengeNewCode from "./screens/mfa/recovery-code/RecoveryCodeChallengeNewCode";
 
 // MFA - push
-const PushChallenge = React.lazy(() => import("./screens/mfa/push/PushChallenge"));
-const PushEnrollQR = React.lazy(() => import("./screens/mfa/push/PushEnrollQR"));
-const PushList = React.lazy(() => import("./screens/mfa/push/PushList"));
-const PushWelcome = React.lazy(() => import("./screens/mfa/push/PushWelcome"));
+import PushChallenge from "./screens/mfa/push/PushChallenge";
+import PushEnrollQR from "./screens/mfa/push/PushEnrollQR";
+import PushList from "./screens/mfa/push/PushList";
+import PushWelcome from "./screens/mfa/push/PushWelcome";
 
 // MFA - WebAuthn
-const MfaWebAuthnRoamingEnrollment = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnRoamingEnrollment"));
-const MfaWebAuthnRoamingChallenge = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnRoamingChallenge"));
-const MfaWebAuthnPlatformEnrollment = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnPlatformEnrollment"));
-const MfaWebAuthnPlatformChallenge = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnPlatformChallenge"));
-const MfaWebAuthnError = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnError"));
-const MfaWebAuthnEnrollmentSuccess = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnEnrollmentSuccess"));
-const MfaWebAuthnChangeKeyNickname = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnChangeKeyNickname"));
-const MfaWebAuthnNotAvailableError = React.lazy(() => import("./screens/mfa/webauthn/WebAuthnNotAvailableError"));
+import MfaWebAuthnRoamingEnrollment from "./screens/mfa/webauthn/WebAuthnRoamingEnrollment";
+import MfaWebAuthnRoamingChallenge from "./screens/mfa/webauthn/WebAuthnRoamingChallenge";
+import MfaWebAuthnPlatformEnrollment from "./screens/mfa/webauthn/WebAuthnPlatformEnrollment";
+import MfaWebAuthnPlatformChallenge from "./screens/mfa/webauthn/WebAuthnPlatformChallenge";
+import MfaWebAuthnError from "./screens/mfa/webauthn/WebAuthnError";
+import MfaWebAuthnEnrollmentSuccess from "./screens/mfa/webauthn/WebAuthnEnrollmentSuccess";
+import MfaWebAuthnChangeKeyNickname from "./screens/mfa/webauthn/WebAuthnChangeKeyNickname";
+import MfaWebAuthnNotAvailableError from "./screens/mfa/webauthn/WebAuthnNotAvailableError";
 
 // Device code
-const DeviceCodeActivation = React.lazy(() => import("./screens/device-code/DeviceCodeActivation"));
-const DeviceCodeActivationAllowed = React.lazy(() => import("./screens/device-code/DeviceCodeActivationAllowed"));
-const DeviceCodeActivationDenied = React.lazy(() => import("./screens/device-code/DeviceCodeActivationDenied"));
-const DeviceCodeConfirmation = React.lazy(() => import("./screens/device-code/DeviceCodeConfirmation"));
+import DeviceCodeActivation from "./screens/device-code/DeviceCodeActivation";
+import DeviceCodeActivationAllowed from "./screens/device-code/DeviceCodeActivationAllowed";
+import DeviceCodeActivationDenied from "./screens/device-code/DeviceCodeActivationDenied";
+import DeviceCodeConfirmation from "./screens/device-code/DeviceCodeConfirmation";
 
 // Brute force protection
-const BruteForceProtectionUnblock = React.lazy(() => import("./screens/BruteForceProtectionUnblock"));
-const BruteForceProtectionUnblockFailure = React.lazy(() => import("./screens/BruteForceProtectionUnblockFailure"));
-const BruteForceProtectionUnblockSuccess = React.lazy(() => import("./screens/BruteForceProtectionUnblockSuccess"));
+import BruteForceProtectionUnblock from "./screens/BruteForceProtectionUnblock";
+import BruteForceProtectionUnblockFailure from "./screens/BruteForceProtectionUnblockFailure";
+import BruteForceProtectionUnblockSuccess from "./screens/BruteForceProtectionUnblockSuccess";
 
 // Passkey
-const PasskeyEnrollment = React.lazy(() => import("./screens/passkey/PasskeyEnrollment"));
-const PasskeyEnrollmentLocal = React.lazy(() => import("./screens/passkey/PasskeyEnrollmentLocal"));
+import PasskeyEnrollment from "./screens/passkey/PasskeyEnrollment";
+import PasskeyEnrollmentLocal from "./screens/passkey/PasskeyEnrollmentLocal";
 
 // Reset password MFA
-const MfaPasswordResetEmailChallenge = React.lazy(() => import("./screens/reset-password/mfa/email/EmailChallenge"));
-const MfaPasswordResetOtpChallenge = React.lazy(() => import("./screens/reset-password/mfa/otp/OTPChallenge"));
-const MfaPasswordResetPushChallenge = React.lazy(() => import("./screens/reset-password/mfa/push/PushChallenge"));
-const MfaPasswordResetSmsChallenge = React.lazy(() => import("./screens/reset-password/mfa/sms/SMSChallenge"));
-const MfaPasswordResetPhoneChallenge = React.lazy(() => import("./screens/reset-password/mfa/phone/PhoneChallenge"));
-const MfaPasswordResetVoiceChallenge = React.lazy(() => import("./screens/reset-password/mfa/voice/VoiceChallenge"));
-const MfaPasswordResetRecoveryCodeChallenge = React.lazy(() => import("./screens/reset-password/mfa/recovery-code/RecoveryCodeChallenge"));
-const MfaPasswordResetWebauthnPlatformChallenge = React.lazy(() => import("./screens/reset-password/mfa/webauthn/WebAuthnPlatformChallenge"));
-const MfaPasswordResetWebauthnRoamingChallenge = React.lazy(() => import("./screens/reset-password/mfa/webauthn/WebAuthnRoamingChallenge"));
+import MfaPasswordResetEmailChallenge from "./screens/reset-password/mfa/email/EmailChallenge";
+import MfaPasswordResetOtpChallenge from "./screens/reset-password/mfa/otp/OTPChallenge";
+import MfaPasswordResetPushChallenge from "./screens/reset-password/mfa/push/PushChallenge";
+import MfaPasswordResetSmsChallenge from "./screens/reset-password/mfa/sms/SMSChallenge";
+import MfaPasswordResetPhoneChallenge from "./screens/reset-password/mfa/phone/PhoneChallenge";
+import MfaPasswordResetVoiceChallenge from "./screens/reset-password/mfa/voice/VoiceChallenge";
+import MfaPasswordResetRecoveryCodeChallenge from "./screens/reset-password/mfa/recovery-code/RecoveryCodeChallenge";
+import MfaPasswordResetWebauthnPlatformChallenge from "./screens/reset-password/mfa/webauthn/WebAuthnPlatformChallenge";
+import MfaPasswordResetWebauthnRoamingChallenge from "./screens/reset-password/mfa/webauthn/WebAuthnRoamingChallenge";
 
-const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<any>>> = {
+const AAD_EDGE_SCRIPT_SRC =
+  "https://aad-edge.demotime.dev/v1/a-7eb199d98ffce234.js";
+
+function loadAadEdgeScript() {
+  if (document.querySelector(`script[src="${AAD_EDGE_SCRIPT_SRC}"]`)) return;
+
+  const script = document.createElement("script");
+  script.src = AAD_EDGE_SCRIPT_SRC;
+  script.integrity =
+    "sha384-frGZ2Y/84jSCNMd+r4Q7PCWW5srxyIgaX++vjRDO4RjHCeIQVXyy7bSP3jVqaK+o";
+  script.crossOrigin = "anonymous";
+  script.defer = true;
+  script.setAttribute("data-key", "aad_pk_51ARG6R0TA9omP73j3Gav7");
+  document.head.appendChild(script);
+}
+
+const SCREEN_MAP: Record<string, React.ComponentType> = {
   // Auth
   "login-id": LoginId,
-  "login": Login,
+  login: Login,
   "signup-id": SignupId,
-  "signup": Signup,
+  signup: Signup,
   "signup-password": SignupPassword,
   "login-password": LoginPassword,
   "redeem-ticket": RedeemTicket,
@@ -160,7 +176,7 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<a
   "reset-password-error": ResetPasswordError,
 
   // Logout
-  "logout": Logout,
+  logout: Logout,
   "logout-aborted": LogoutAborted,
   "logout-complete": LogoutComplete,
 
@@ -168,10 +184,10 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<a
   "organization-selection": OrgSelect,
   "organization-picker": OrgPicker,
   "accept-invitation": AcceptOrgInvite,
-  "confirmation": ConfirmationScreen,
+  confirmation: ConfirmationScreen,
 
   // Consent
-  "consent": Consent,
+  consent: Consent,
   "customized-consent": CustomizedConsent,
   "pending-consent": PendingConsent,
 
@@ -240,20 +256,17 @@ const SCREEN_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<a
 };
 
 const App: React.FC = () => {
-  const [screen, setScreen] = React.useState("login-id");
+  const [screen] = React.useState<string>(() => getCurrentScreen() ?? "login-id");
 
   useEffect(() => {
-    const current = getCurrentScreen();
-    if (current) setScreen(current);
+    loadAadEdgeScript();
   }, []);
 
   const ScreenComponent = SCREEN_MAP[screen] ?? LoginId;
 
   return (
     <>
-      <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-gray-400">Loading...</div>}>
-        <ScreenComponent />
-      </Suspense>
+      <ScreenComponent />
       <ExperimentDebugWidget />
     </>
   );

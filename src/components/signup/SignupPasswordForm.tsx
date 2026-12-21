@@ -23,6 +23,12 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
   const [password, setPassword] = useState("");
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+
+  const requiresCaptcha = Boolean(
+    signupPasswordManager.screen?.isCaptchaAvailable && signupPasswordManager.screen?.captcha?.siteKey
+  );
+  const captchaPending = requiresCaptcha && !captchaToken;
 
   const isOptimisedVariant = isVariationActive(
     SIGNUP_PASSWORD_EXPERIMENT.experimentId,
@@ -44,14 +50,11 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
   const isValidPassword = validation?.isValid ?? false;
 
   const handleSkipPassword = async () => {
+    if (captchaPending) return;
     setIsLoading(true);
     try {
-      let captcha = "";
-      if (signupPasswordManager.screen.isCaptchaAvailable) {
-        captcha = (document.getElementById("captcha") as HTMLInputElement).value;
-      }
       await signupPasswordManager.skipPassword({
-        captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
+        captcha: requiresCaptcha ? captchaToken : "",
       });
     } catch (error) {
       console.error("Skip password failed:", error);
@@ -61,6 +64,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
 
     if (isOptimisedVariant) {
       await handleSkipPassword();
@@ -72,15 +76,11 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     const email = signupPasswordManager.screen.data.email ?? "";
     const pwd = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-    let captcha = "";
-    if (signupPasswordManager.screen.isCaptchaAvailable) {
-      captcha = (document.getElementById("captcha") as HTMLInputElement).value;
-    }
     signupPasswordManager.signup({
       email,
       password: pwd,
       "ulp-remember-me": rememberDevice,
-      captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : "",
+      captcha: requiresCaptcha ? captchaToken : "",
     });
     setIsLoading(false);
   };
@@ -148,9 +148,12 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           </>
         )}
 
-        {signupPasswordManager.screen.isCaptchaAvailable && (
+        {requiresCaptcha && (
           <div className="mb-4">
-            <AuthChallenge siteKey={signupPasswordManager.screen.captcha.siteKey} />
+            <AuthChallenge
+              siteKey={signupPasswordManager.screen.captcha.siteKey}
+              onTokenChange={setCaptchaToken}
+            />
           </div>
         )}
 
@@ -214,7 +217,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
         <GreenButton
           type="submit"
-          disabled={isLoading || (!isOptimisedVariant && !isValidPassword)}
+          disabled={isLoading || captchaPending || (!isOptimisedVariant && !isValidPassword)}
         >
           {isOptimisedVariant ? "Continue" : signupPasswordManager.screen.texts.buttonText}
         </GreenButton>
@@ -222,7 +225,11 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
       {showSkipPassword && (
         <div className="mt-4">
-          <WhiteButton type="button" onClick={handleSkipPassword} disabled={isLoading}>
+          <WhiteButton
+            type="button"
+            onClick={handleSkipPassword}
+            disabled={isLoading || captchaPending}
+          >
             {signupPasswordManager.screen.texts?.skipPasswordText ??
               "Continue without a password"}
           </WhiteButton>

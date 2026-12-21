@@ -1,17 +1,17 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { ScreenLayout } from '../ScreenLayout';
-import { ErrorMessageNew } from '../ErrorMessageNew';
-import { FloatLabelInput } from '../FloatLabelInput';
-import GreenButton from '../GreenButton';
-import Loader from '../Loader';
-import AuthChallenge from '../AuthChallenge';
+import React, { useMemo, useRef, useState } from "react";
+import { ScreenLayout } from "../ScreenLayout";
+import { ErrorMessageNew } from "../ErrorMessageNew";
+import { FloatLabelInput } from "../FloatLabelInput";
+import GreenButton from "../GreenButton";
+import Loader from "../Loader";
+import AuthChallenge from "../AuthChallenge";
 import {
   IdentifierType,
   getCountryCodeOptions,
   getIdentifierFieldMeta,
   getRecommendedCountryCode,
-} from '../../lib/identifiers';
-import { countryCodeToFlagEmoji } from '../../lib/countryFlag';
+} from "../../lib/identifiers";
+import { countryCodeToFlagEmoji } from "../../lib/countryFlag";
 
 type SignupCombinedViewProps = { manager: any };
 
@@ -20,6 +20,12 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
   const phoneRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+
+  const requiresCaptcha = Boolean(
+    manager.screen?.isCaptchaAvailable && manager.screen?.captcha?.siteKey
+  );
+  const captchaPending = requiresCaptcha && !captchaToken;
 
   const enabledIdentifiers = useMemo<IdentifierType[]>(() => {
     const identifiers = manager.getSignupIdentifiers?.() ?? null;
@@ -52,20 +58,17 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setIsLoading(true);
-    const email = emailRef.current?.value ?? '';
-    const phoneNumber = showPhone ? (phoneRef.current?.value ?? '') : '';
-    const username = showUsername ? (usernameRef.current?.value ?? '') : '';
-    let captcha = '';
-    if (manager.screen?.isCaptchaAvailable) {
-      captcha = (document.getElementById('captcha') as HTMLInputElement)?.value ?? '';
-    }
+    const email = emailRef.current?.value ?? "";
+    const phoneNumber = showPhone ? (phoneRef.current?.value ?? "") : "";
+    const username = showUsername ? (usernameRef.current?.value ?? "") : "";
     try {
       await manager.signup({
         email,
         ...(showUsername ? { username } : {}),
         ...(showPhone ? { phoneNumber, ...(countryCode ? { phoneCountryCode: countryCode } : {}) } : {}),
-        captcha,
+        captcha: requiresCaptcha ? captchaToken : "",
       });
     } catch {
       setIsLoading(false);
@@ -76,17 +79,17 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
     try {
       await manager.federatedSignup({ connection });
     } catch {
-      console.error('Social signup failed');
+      console.error("Social signup failed");
     }
   };
 
   return (
     <ScreenLayout>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">
-        {manager.screen?.texts?.title ?? 'Create your account'}
+        {manager.screen?.texts?.title ?? "Create your account"}
       </h1>
       <p className="text-gray-600 mb-6">
-        {manager.screen?.texts?.description ?? 'Sign up for free to manage your bookings and access exclusive deals.'}
+        {manager.screen?.texts?.description ?? "Sign up for free to manage your bookings and access exclusive deals."}
       </p>
       <ErrorMessageNew title="Could not create your account" errors={manager.transaction?.errors} />
       {isLoading && <div className="flex justify-center my-4"><Loader /></div>}
@@ -94,7 +97,7 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
         <FloatLabelInput
           type="email"
           id="email"
-          label={manager.screen?.texts?.emailPlaceholder ?? 'Email address'}
+          label={manager.screen?.texts?.emailPlaceholder ?? "Email address"}
           autoFocus
           required={requiredIdentifiers.has("email")}
           disabled={isLoading}
@@ -142,11 +145,14 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
           </div>
         )}
 
-        {manager.screen?.isCaptchaAvailable && (
-          <AuthChallenge siteKey={manager.screen.captcha.siteKey} />
+        {requiresCaptcha && (
+          <AuthChallenge
+            siteKey={manager.screen.captcha.siteKey}
+            onTokenChange={setCaptchaToken}
+          />
         )}
-        <GreenButton type="submit" disabled={isLoading}>
-          {manager.screen?.texts?.buttonText ?? 'Create account'}
+        <GreenButton type="submit" disabled={isLoading || captchaPending}>
+          {manager.screen?.texts?.buttonText ?? "Create account"}
         </GreenButton>
       </form>
 
@@ -154,7 +160,7 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
         <div className="mt-6">
           <div className="relative flex items-center my-4">
             <div className="flex-1 border-t border-gray-300" />
-            <span className="px-3 text-sm text-gray-500 bg-white">{manager.screen?.texts?.separatorText ?? 'Or continue with'}</span>
+            <span className="px-3 text-sm text-gray-500 bg-white">{manager.screen?.texts?.separatorText ?? "Or continue with"}</span>
             <div className="flex-1 border-t border-gray-300" />
           </div>
           <div className="space-y-2">
@@ -173,9 +179,9 @@ export const SignupCombinedView: React.FC<SignupCombinedViewProps> = ({ manager 
       )}
 
       <p className="mt-6 text-sm text-center text-gray-600">
-        {manager.screen?.texts?.footerText ?? 'Already have an account?'}{' '}
+        {manager.screen?.texts?.footerText ?? "Already have an account?"}{" "}
         <a href={manager.screen?.links?.login} className="text-[#00798E] font-semibold hover:underline">
-          {manager.screen?.texts?.loginActionLinkText ?? 'Sign in'}
+          {manager.screen?.texts?.loginActionLinkText ?? "Sign in"}
         </a>
       </p>
     </ScreenLayout>

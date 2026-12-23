@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ErrorMessageNew } from "../../ErrorMessageNew";
 import { ScreenLayout } from "../../ScreenLayout";
 import Loader from "../../Loader";
 import WhiteButton from "../../WhiteButton"; // Assuming you have this
-
 
 type PushChallengeViewProps = {
   pushChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -14,31 +13,38 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [rememberDevice, setRememberDevice] = useState(false);
-  const pollInterval: React.MutableRefObject<number> = useRef(0);
+  const [pollError, setPollError] = useState<string | null>(null);
+  const rememberDeviceRef = useRef(rememberDevice);
+  rememberDeviceRef.current = rememberDevice;
+
   const { deviceName, showRememberDevice } =
     pushChallengeManager.screen.data || {};
 
   // Initialize form values from untrustedData
   useEffect(() => {
     // Use untrustedData to prepopulate form fields if available
-    const savedFormData = pushChallengeManager.untrustedData.submittedFormData;
+    const savedFormData = pushChallengeManager.untrustedData?.submittedFormData;
     if (savedFormData?.rememberDevice !== undefined) {
       setRememberDevice(savedFormData.rememberDevice);
     }
-  }, []);
-
-  const startPolling = useCallback(async () => {
-    pushChallengeManager.continue({ rememberDevice });
-  }, [pushChallengeManager, rememberDevice]);
+  }, [pushChallengeManager]);
 
   useEffect(() => {
-    clearInterval(pollInterval.current);
-    pollInterval.current = setInterval(startPolling, 5000);
-
-    return () => {
-      clearInterval(pollInterval.current);
-    };
-  }, [startPolling]);
+    const polling = pushChallengeManager.pollingManager({
+      onCompleted: () => {
+        pushChallengeManager.continue({
+          rememberDevice: rememberDeviceRef.current,
+        });
+      },
+      onError: (error: { message?: string }) => {
+        setPollError(
+          error?.message ?? "Something went wrong while checking for approval."
+        );
+      },
+    });
+    polling.startPolling();
+    return () => polling.stopPolling();
+  }, [pushChallengeManager]);
 
   const handleResend = async () => {
     setIsLoading(true);
@@ -82,7 +88,10 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         {pushChallengeManager.screen.texts.description} <b>{deviceName}</b>
       </p>
 
-      <ErrorMessageNew title="Check your mobile app" errors={pushChallengeManager.transaction.errors} />
+      <ErrorMessageNew
+        title="Check your mobile app"
+        errors={pushChallengeManager.transaction.errors}
+      />
 
       <p>{pushChallengeManager.screen.texts.placeholder}</p>
       <div>
@@ -92,7 +101,8 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
           disabled={isLoading}
           className="text-[#00798E] text-sm font-semibold hover:underline disabled:opacity-50"
         >
-          {pushChallengeManager.screen.texts.resendText} {pushChallengeManager.screen.texts.resendActionText}
+          {pushChallengeManager.screen.texts.resendText}{" "}
+          {pushChallengeManager.screen.texts.resendActionText}
         </button>
       </div>
 
@@ -105,8 +115,12 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500" />
       </div>
       <p className="text-center text-sm text-gray-500">
-        {pushChallengeManager.screen.texts?.approveRequestText ?? 'Approve the request in the App'}
+        {pushChallengeManager.screen.texts?.approveRequestText ??
+          "Approve the request in the App"}
       </p>
+      {pollError && (
+        <p className="mt-2 text-center text-sm text-red-600">{pollError}</p>
+      )}
 
       {showRememberDevice && (
         <div className="mb-4">
@@ -118,6 +132,8 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
               id="rememberDevice"
               name="rememberDevice"
               type="checkbox"
+              checked={rememberDevice}
+              onChange={(e) => setRememberDevice(e.target.checked)}
               disabled={isLoading}
               className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
             />
@@ -126,12 +142,9 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         </div>
       )}
 
-
-      <WhiteButton
-        onClick={handleEnterCodeManually}
-        disabled={isLoading}
-      >
-        {pushChallengeManager.screen.texts?.enterCodeInsteadText ?? 'Enter code instead'}
+      <WhiteButton onClick={handleEnterCodeManually} disabled={isLoading}>
+        {pushChallengeManager.screen.texts?.enterCodeInsteadText ??
+          "Enter code instead"}
       </WhiteButton>
 
       <div>

@@ -43,6 +43,9 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
     | string
     | undefined;
 
+  // Immediate auto-submit when CAPTCHA is not required.
+  // When CAPTCHA IS enabled, LoginForm renders Turnstile and auto-submits once
+  // the #captcha token resolves.
   const [autoSubmitPending] = useState(
     () =>
       Boolean(loginHint) &&
@@ -50,6 +53,7 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
       !hasAutoSubmitted(AUTO_SUBMIT_SCREEN_NAME, manager.transaction?.state)
   );
   const autoSubmitFiredRef = useRef(false);
+  const passkeyRegisteredRef = useRef(false);
   const [autoSubmitFailed, setAutoSubmitFailed] = useState(false);
 
   const handleSocialLogin = async (connection: string) => {
@@ -64,28 +68,41 @@ export const LoginView: React.FC<Props> = ({ manager }) => {
     if (!autoSubmitPending || autoSubmitFiredRef.current) return;
     autoSubmitFiredRef.current = true;
     markAutoSubmitted(AUTO_SUBMIT_SCREEN_NAME, manager.transaction?.state);
-    manager
-      .login({
+    Promise.resolve(
+      manager.login({
         username: loginHint as string,
       })
-      .catch(() => {
-        setAutoSubmitFailed(true);
-      });
+    ).catch(() => {
+      setAutoSubmitFailed(true);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoSubmitPending]);
 
   useEffect(() => {
     if (autoSubmitPending) return;
-    manager.registerPasskeyAutofill("email");
+
     if (autoEmail) {
       manager.login({ username: autoEmail, captcha: "" });
       return;
     }
+
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("email_override")) {
       manager.login({ username: urlParams.get("email_override"), captcha: "" });
-    } else if (localStorage.getItem("sendOtp")) {
+      return;
+    }
+    if (localStorage.getItem("sendOtp")) {
       manager.login({ username: localStorage.getItem("sendOtp"), captcha: "" });
+      return;
+    }
+
+    // Register passkey autofill against the actual input id ("username") once
+    // per mount, swallowing rejections in browsers that disallow conditional UI.
+    if (!passkeyRegisteredRef.current && document.getElementById("username")) {
+      passkeyRegisteredRef.current = true;
+      Promise.resolve(manager.registerPasskeyAutofill("username")).catch(() => {
+        // Conditional WebAuthn not permitted or unsupported in this browser
+      });
     }
   }, [autoSubmitPending, autoEmail, manager]);
 
